@@ -2,6 +2,8 @@
 
 This folder contains the frontend workspace for CivicStep.
 
+- **Live UI Prototype:** https://civicstep-prototype.vercel.app
+
 > [!NOTE]
 > Only edit files inside `frontend/` (and `prototype/` for reference UI) on the `frontend` branch so we don't cause merge conflicts with `backend/` or `sarvam-ai/`.
 

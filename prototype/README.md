@@ -1,5 +1,7 @@
 # CivicStep UI Prototype
 
+**Live Prototype:** https://civicstep-prototype.vercel.app
+
 Initial React 19 + TypeScript + Vite + Tailwind v4 UI prototype for CivicStep.
 
 ## Run Locally
