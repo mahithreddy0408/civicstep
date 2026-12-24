@@ -1,0 +1,21 @@
+{
+  "name": "CivicStep",
+  "short_name": "CivicStep",
+  "description": "Every Document. One Visit. Multilingual civic service readiness and offline document guide.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#0E2A47",
+  "background_color": "#F6F8F7",
+  "lang": "en",
+  "categories": ["government", "utilities", "productivity"],
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
