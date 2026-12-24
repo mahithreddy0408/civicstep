@@ -2,6 +2,7 @@
 
 **Version:** `v1` (branch: `frontend`)  
 **Repository:** https://github.com/mahithreddy0408/civicstep  
+**Live v1 App:** https://civicstep-v1.vercel.app  
 **Stack:** React 19, TypeScript, Vite 6, Tailwind CSS v4, React Router v7, Framer Motion, Lucide Icons  
 **Design System:** Civic Trust & Governance shell with Light/Dark theme, Plain Words toggle, Simple Mode, and responsive sidebar/mobile drawer  
 **Status:** Production build verified (`tsc --noEmit` + `vite build` pass cleanly)

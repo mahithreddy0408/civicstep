@@ -1,55 +1,59 @@
-# CivicStep Frontend
+# CivicStep Frontend (v1)
 
-This folder contains the frontend workspace for CivicStep.
+The production-ready frontend workspace for **CivicStep**.
 
-- **Live UI Prototype:** https://civicstep-prototype.vercel.app
+- **Live v1 App:** https://civicstep-v1.vercel.app
+- **Live UI Prototype (reference):** https://civicstep-prototype.vercel.app
+- **v1 Brief & Team Handoff (K & M):** [BRIEF_v1.md](./BRIEF_v1.md)
 
 > [!NOTE]
 > Only edit files inside `frontend/` (and `prototype/` for reference UI) on the `frontend` branch so we don't cause merge conflicts with `backend/` or `sarvam-ai/`.
+
+## What's Included in v1
+
+- **13 lazy-loaded screens** across 3 auth routes (`/login`, `/signup`, `/forgot-password`) and 10 protected app routes (`/`, `/services`, `/schemes`, `/voice`, `/docscan`, `/office-ready`, `/form-helper`, `/copilot`, `/tracker`, `/insights`).
+- **11 Indian languages** compatible with Sarvam AI (`en-IN`, `hi-IN`, `bn-IN`, `gu-IN`, `kn-IN`, `ml-IN`, `mr-IN`, `od-IN`, `pa-IN`, `ta-IN`, `te-IN`).
+- **Local-only DocScan** — document pre-checks run entirely in the browser (zero files uploaded).
+- **Graceful fallbacks** — local dev auth, Web Speech API TTS/STT, and local CoPilot answers when `VITE_API_URL` is unset or unreachable.
+- **Vercel SPA routing** via `vercel.json` rewrites.
 
 ## Folder Structure
 
 ```text
 frontend/
-├── public/                 # Static icons, images, manifest, fonts
+├── public/                 # Static assets (logo, icons)
 ├── src/
-│   ├── assets/             # Bundled images, SVGs, media
 │   ├── components/
-│   │   ├── ui/             # Reusable buttons, cards, badges, modals
-│   │   ├── layout/         # Shell, header, nav, footer
-│   │   └── features/       # Feature-specific screens & widgets
-│   ├── pages/              # Top-level route/view components
-│   ├── hooks/              # Custom React hooks (e.g. useVoice, useApi)
-│   ├── services/           # API client helpers calling M's server endpoints
-│   ├── context/            # React context / global app state
-│   ├── types/              # Shared TypeScript interfaces/types
-│   ├── data/               # Mock JSON data, translations, static lists
-│   ├── utils/              # Pure helper functions (formatting, storage)
-│   └── styles/             # Global CSS & design tokens
+│   │   ├── ui/             # Reusable buttons, cards, badges, modals, inputs
+│   │   ├── layout/         # AppShell, Sidebar, Topbar, MobileDrawer, ProtectedRoute
+│   │   └── features/       # ActionCardsGrid, AuthBrandPanel, HeroResumeCard
+│   ├── pages/              # 13 lazy-loaded route screens
+│   ├── services/           # api.ts, authService.ts, voiceService.ts
+│   ├── context/            # AppContext, AuthContext
+│   ├── types/              # Shared TypeScript interfaces (civic.ts)
+│   ├── data/               # 11-language locales, translations & mockCivicData.ts
+│   └── styles/             # Tailwind v4 globals & design tokens
+├── BRIEF_v1.md             # v1 brief + separate notes for Backend (K) & Server (M)
+├── vercel.json             # SPA rewrite rules for Vercel
+├── .vercelignore           # Excludes templates/ and node_modules/
 ├── .env.example            # Template for frontend env vars (copy to .env.local)
 └── README.md               # This guide
 ```
 
-## Daily Frontend Workflow
-
-1. **Pull latest changes** from GitHub (`git checkout frontend && git pull origin main`).
-2. **Build one small UI piece** inside `frontend/src/`.
-3. **Use mock JSON** in `src/data/` until M's server endpoints are ready, then call them from `src/services/`.
-4. **Test locally** in your browser (desktop + mobile viewport).
-5. **Commit & push** to the `frontend` branch, then open a Pull Request into `main`.
-
-## Team Responsibilities
-
-- **Frontend (You)** — `frontend/` (UI, forms, layout, loading/error states, calling APIs via `fetch`)
-- **Server Handler (M)** — API routes / request handling & connecting frontend to backend
-- **Backend (K)** — `backend/` & `sarvam-ai/` (database, eligibility logic, AI/voice services)
-
-## Environment Variables
-
-Copy `.env.example` to `.env.local` and fill in your local server URL:
+## Local Development
 
 ```bash
-cp .env.example .env.local
+cp .env.example .env.local   # Set VITE_API_URL once M's server is live
+npm install
+npm run dev                  # http://localhost:5173
+npm run typecheck            # TypeScript check
+npm run build                # Production build to dist/
 ```
 
 Never commit `.env.local` or any API keys to GitHub.
+
+## Team Responsibilities
+
+- **Frontend (v1 Live)** — `frontend/` (UI, 11-lang i18n, local DocScan, API client & fallbacks)
+- **Server Handler (M)** — API routes (`/api/auth/*`, `/api/tts`, `/api/stt`, `/api/chat`), CORS & connecting frontend to backend
+- **Backend (K)** — `backend/` & `sarvam-ai/` (database, eligibility engine, Sarvam AI voice/chat services)
