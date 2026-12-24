@@ -1,24 +1,18 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
-import { Sparkles } from 'lucide-react';
 import { AppShell, ProtectedRoute } from '@/components/layout';
-import { EmptyState } from '@/components/ui';
-import { useApp } from '@/context/AppContext';
-import type { NavLabelKey } from '@/components/layout/navItems';
 import { LoginPage } from '@/pages/LoginPage';
 import { SignupPage } from '@/pages/SignupPage';
 import { ForgotPasswordPage } from '@/pages/ForgotPasswordPage';
 import { HomePage } from '@/pages/HomePage';
-
-function RoutePlaceholder({ labelKey }: { labelKey: NavLabelKey }) {
-  const { t } = useApp();
-  return (
-    <EmptyState
-      icon={<Sparkles className="h-5 w-5" />}
-      title={t.nav[labelKey]}
-      description="This module route is wired inside the protected Style 11 AppShell and will be implemented in Phase 5."
-    />
-  );
-}
+import { ServicesPage } from '@/pages/ServicesPage';
+import { SchemesPage } from '@/pages/SchemesPage';
+import { VoicePage } from '@/pages/VoicePage';
+import { DocScanPage } from '@/pages/DocScanPage';
+import { OfficeReadyPage } from '@/pages/OfficeReadyPage';
+import { FormHelperPage } from '@/pages/FormHelperPage';
+import { CoPilotPage } from '@/pages/CoPilotPage';
+import { TrackerPage } from '@/pages/TrackerPage';
+import { InsightsPage } from '@/pages/InsightsPage';
 
 export default function App() {
   return (
@@ -37,15 +31,15 @@ export default function App() {
         }
       >
         <Route index element={<HomePage />} />
-        <Route path="/services" element={<RoutePlaceholder labelKey="services" />} />
-        <Route path="/schemes" element={<RoutePlaceholder labelKey="schemes" />} />
-        <Route path="/voice" element={<RoutePlaceholder labelKey="voice" />} />
-        <Route path="/docscan" element={<RoutePlaceholder labelKey="docscan" />} />
-        <Route path="/office-ready" element={<RoutePlaceholder labelKey="officeReady" />} />
-        <Route path="/form-helper" element={<RoutePlaceholder labelKey="formHelper" />} />
-        <Route path="/copilot" element={<RoutePlaceholder labelKey="copilot" />} />
-        <Route path="/tracker" element={<RoutePlaceholder labelKey="tracker" />} />
-        <Route path="/insights" element={<RoutePlaceholder labelKey="insights" />} />
+        <Route path="/services" element={<ServicesPage />} />
+        <Route path="/schemes" element={<SchemesPage />} />
+        <Route path="/voice" element={<VoicePage />} />
+        <Route path="/docscan" element={<DocScanPage />} />
+        <Route path="/office-ready" element={<OfficeReadyPage />} />
+        <Route path="/form-helper" element={<FormHelperPage />} />
+        <Route path="/copilot" element={<CoPilotPage />} />
+        <Route path="/tracker" element={<TrackerPage />} />
+        <Route path="/insights" element={<InsightsPage />} />
       </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />

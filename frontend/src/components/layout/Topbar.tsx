@@ -2,7 +2,7 @@ import { Globe, Menu, Moon, ShieldAlert, Sun, Wifi, WifiOff } from 'lucide-react
 import { useApp } from '@/context/AppContext';
 import { SUPPORTED_LOCALES } from '@/data/locales';
 import type { LocaleCode } from '@/types/civic';
-import { TogglePill } from '@/components/ui';
+import { BrandLogo, TogglePill } from '@/components/ui';
 
 export interface TopbarProps {
   onOpenMobileMenu: () => void;
@@ -42,11 +42,7 @@ export function Topbar({ onOpenMobileMenu }: TopbarProps) {
           </div>
 
           <div className="flex items-center gap-2 lg:hidden">
-            <img
-              src="/civicstep-logo.png"
-              alt="CivicStep"
-              className="h-7 w-7 rounded-lg object-contain bg-[var(--surface-subtle)] border border-[var(--border)] p-0.5"
-            />
+            <BrandLogo size="sm" />
             <span className="font-display text-sm font-bold text-[var(--text)]">{t.appName}</span>
           </div>
         </div>

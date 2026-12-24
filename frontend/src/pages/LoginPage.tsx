@@ -5,7 +5,7 @@ import { useAuth } from '@/context/AuthContext';
 import { useApp } from '@/context/AppContext';
 import { SUPPORTED_LOCALES } from '@/data/locales';
 import type { LocaleCode } from '@/types/civic';
-import { Button, Input } from '@/components/ui';
+import { BrandLogo, Button, Input } from '@/components/ui';
 import { AuthBrandPanel } from '@/components/features/AuthBrandPanel';
 
 export function LoginPage() {
@@ -48,11 +48,7 @@ export function LoginPage() {
         {/* Top utility row */}
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 lg:hidden">
-            <img
-              src="/civicstep-logo.png"
-              alt="CivicStep"
-              className="h-9 w-9 rounded-xl border border-[var(--border)] bg-[var(--surface)] object-contain p-1"
-            />
+            <BrandLogo size="md" />
             <span className="font-display text-sm font-bold">{t.appName}</span>
           </div>
           <div className="ml-auto flex items-center gap-2">

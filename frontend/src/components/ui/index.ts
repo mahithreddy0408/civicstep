@@ -8,3 +8,4 @@ export { ListenButton, type ListenButtonProps } from './ListenButton';
 export { ProgressSteps, type ProgressStepsProps } from './ProgressSteps';
 export { TogglePill, type TogglePillProps } from './TogglePill';
 export { EmptyState, type EmptyStateProps } from './EmptyState';
+export { BrandLogo, type BrandLogoProps } from './BrandLogo';

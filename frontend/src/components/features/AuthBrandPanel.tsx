@@ -1,5 +1,6 @@
 import { CheckCircle2, Globe, Lock, Mic, ShieldCheck } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
+import { BrandLogo } from '@/components/ui';
 
 export function AuthBrandPanel() {
   const { t } = useApp();
@@ -35,11 +36,7 @@ export function AuthBrandPanel() {
       />
 
       <div className="relative flex items-center gap-3">
-        <img
-          src="/civicstep-logo.png"
-          alt="CivicStep"
-          className="h-11 w-11 rounded-2xl bg-white/95 object-contain p-1.5 shadow-sm"
-        />
+        <BrandLogo size="lg" className="border-white/20" />
         <div>
           <div className="font-display text-lg font-bold text-white leading-tight">{t.appName}</div>
           <div className="text-xs text-white/75">Civic Trust Platform</div>

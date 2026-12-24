@@ -2,6 +2,7 @@ import { NavLink } from 'react-router-dom';
 import { LogIn, LogOut, ShieldCheck, X } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import { useAuth } from '@/context/AuthContext';
+import { BrandLogo } from '@/components/ui';
 import { NAV_GROUPS } from './navItems';
 
 export interface SidebarProps {
@@ -32,11 +33,7 @@ export function Sidebar({ onNavigate, onCloseMobile }: SidebarProps) {
           onClick={onNavigate}
           className="flex items-center gap-2.5 min-w-0 rounded-lg focus-visible:outline-none"
         >
-          <img
-            src="/civicstep-logo.png"
-            alt="CivicStep"
-            className="h-9 w-9 shrink-0 rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] object-contain p-1"
-          />
+          <BrandLogo size="md" />
           <div className="min-w-0">
             <div className="truncate font-display text-sm font-bold tracking-tight text-[var(--text)]">
               {t.appName}

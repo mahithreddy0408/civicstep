@@ -5,7 +5,7 @@ import { useAuth } from '@/context/AuthContext';
 import { useApp } from '@/context/AppContext';
 import { SUPPORTED_LOCALES } from '@/data/locales';
 import type { LocaleCode } from '@/types/civic';
-import { Button, Input, Select } from '@/components/ui';
+import { BrandLogo, Button, Input, Select } from '@/components/ui';
 import { AuthBrandPanel } from '@/components/features/AuthBrandPanel';
 
 const INDIAN_STATES = [
@@ -81,11 +81,7 @@ export function SignupPage() {
       <main className="flex flex-col justify-between p-6 sm:p-10">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 lg:hidden">
-            <img
-              src="/civicstep-logo.png"
-              alt="CivicStep"
-              className="h-9 w-9 rounded-xl border border-[var(--border)] bg-[var(--surface)] object-contain p-1"
-            />
+            <BrandLogo size="md" />
             <span className="font-display text-sm font-bold">{t.appName}</span>
           </div>
           <button
