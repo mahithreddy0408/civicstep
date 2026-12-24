@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { AlertTriangle, ArrowRight, FileSearch, ShieldCheck } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import { Button, ListenButton, ProgressSteps } from '@/components/ui';
@@ -16,18 +17,31 @@ export function HeroResumeCard({ onOpenChecklist }: HeroResumeCardProps) {
   const missingItem = activeJourney.checklist.find((i) => !i.verified);
 
   return (
-    <section className="civic-hero-surface relative overflow-hidden rounded-2xl p-6 sm:p-7 space-y-5">
-      {/* Subtle accent glow */}
+    <motion.section
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+      className="civic-hero-surface relative overflow-hidden rounded-2xl p-6 sm:p-7 space-y-5 border border-white/10"
+    >
+      {/* Subtle dot texture + ambient depth glows */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-emerald-300/12 blur-3xl"
+        className="civic-dot-grid pointer-events-none absolute inset-0 opacity-45"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-16 -top-20 h-72 w-72 rounded-full bg-emerald-300/18 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-24 left-1/4 h-60 w-60 rounded-full bg-sky-300/12 blur-3xl"
       />
 
       <div className="relative flex flex-wrap items-start justify-between gap-4">
         <div className="space-y-1.5 min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-medium text-white">
-              <ShieldCheck className="h-3.5 w-3.5" />
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/15 px-3 py-1 text-[11px] font-medium text-white">
+              <ShieldCheck className="h-3.5 w-3.5 text-emerald-300" />
               Active Journey
             </span>
             <span className="text-xs text-white/75 tabular-nums">
@@ -42,11 +56,11 @@ export function HeroResumeCard({ onOpenChecklist }: HeroResumeCardProps) {
         </div>
 
         <div className="flex items-center gap-2.5">
-          <div className="rounded-xl bg-white/12 border border-white/15 px-3.5 py-2 text-right">
-            <div className="text-lg font-bold leading-none text-white tabular-nums">
+          <div className="rounded-2xl bg-white/12 backdrop-blur-sm border border-white/20 px-4 py-2.5 text-right shadow-sm">
+            <div className="text-xl font-bold leading-none text-white tabular-nums">
               {readyCount}/{totalCount}
             </div>
-            <div className="mt-1 text-[11px] text-white/75">{t.home.docsReady}</div>
+            <div className="mt-1 text-[11px] text-white/80">{t.home.docsReady}</div>
           </div>
           <ListenButton
             tone="inverted"
@@ -59,7 +73,7 @@ export function HeroResumeCard({ onOpenChecklist }: HeroResumeCardProps) {
 
       {/* Missing doc alert */}
       {missingItem && (
-        <div className="relative flex flex-wrap items-center gap-2 rounded-xl border border-amber-300/30 bg-amber-500/15 px-3.5 py-2.5 text-xs text-amber-100">
+        <div className="relative flex flex-wrap items-center gap-2 rounded-xl border border-amber-300/35 bg-amber-500/18 backdrop-blur-sm px-3.5 py-2.5 text-xs text-amber-50">
           <AlertTriangle className="h-4 w-4 shrink-0 text-amber-300" />
           <span>
             <strong className="font-semibold">Pending document:</strong> {missingItem.plainLabel}
@@ -83,18 +97,19 @@ export function HeroResumeCard({ onOpenChecklist }: HeroResumeCardProps) {
           variant="teal"
           rightIcon={<ArrowRight className="h-4 w-4" />}
           onClick={onOpenChecklist}
+          className="shadow-sm hover:shadow-md"
         >
           {t.home.resumeChecklist.replace(/\s*→\s*$/, '')}
         </Button>
         <Button
           variant="secondary"
-          className="bg-white/12 text-white border-white/25 hover:bg-white/20 hover:border-white/40"
+          className="bg-white/12 text-white border-white/25 hover:bg-white/20 hover:border-white/40 backdrop-blur-sm"
           leftIcon={<FileSearch className="h-4 w-4" />}
           onClick={() => navigate('/docscan')}
         >
           {t.home.verifyInDocScan}
         </Button>
       </div>
-    </section>
+    </motion.section>
   );
 }

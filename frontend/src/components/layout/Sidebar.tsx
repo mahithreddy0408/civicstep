@@ -1,4 +1,5 @@
 import { NavLink } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { LogIn, LogOut, ShieldCheck, X } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import { useAuth } from '@/context/AuthContext';
@@ -71,21 +72,28 @@ export function Sidebar({ onNavigate, onCloseMobile }: SidebarProps) {
                     end={item.path === '/'}
                     onClick={onNavigate}
                     className={({ isActive }) =>
-                      `flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-[13px] font-medium transition ${
+                      `relative flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-[13px] font-medium transition-colors ${
                         isActive
-                          ? 'bg-[var(--brand-teal-soft)] text-[var(--brand-navy)] dark:text-[#f1f5f9]'
+                          ? 'text-[var(--brand-navy)] dark:text-[#f1f5f9]'
                           : 'text-[var(--muted)] hover:bg-[var(--surface-subtle)] hover:text-[var(--text)]'
                       }`
                     }
                   >
                     {({ isActive }) => (
                       <>
+                        {isActive && (
+                          <motion.span
+                            layoutId="sidebarActivePill"
+                            transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                            className="absolute inset-0 rounded-xl bg-[var(--brand-teal-soft)] border border-[var(--brand-teal)]/20"
+                          />
+                        )}
                         <Icon
-                          className={`h-4 w-4 shrink-0 ${
+                          className={`relative z-10 h-4 w-4 shrink-0 ${
                             isActive ? 'text-[var(--brand-teal)]' : 'text-[var(--muted-subtle)]'
                           }`}
                         />
-                        <span className="truncate">{t.nav[item.labelKey]}</span>
+                        <span className="relative z-10 truncate">{t.nav[item.labelKey]}</span>
                       </>
                     )}
                   </NavLink>

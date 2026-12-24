@@ -1,6 +1,14 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CheckCircle2, ClipboardCheck, FileSearch } from 'lucide-react';
+import { motion } from 'framer-motion';
+import {
+  CalendarClock,
+  CheckCircle2,
+  ClipboardCheck,
+  FileSearch,
+  Globe2,
+  ListChecks,
+} from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import { useAuth } from '@/context/AuthContext';
 import { Badge, Button, Card, ListenButton, Modal } from '@/components/ui';
@@ -9,20 +17,52 @@ import { ActionCardsGrid } from '@/components/features/ActionCardsGrid';
 
 export function HomePage() {
   const { user } = useAuth();
-  const { t, activeJourney, toggleChecklistItem, plainWords } = useApp();
+  const { t, activeJourney, toggleChecklistItem, plainWords, localeInfo } = useApp();
   const [checklistOpen, setChecklistOpen] = useState(false);
 
   const firstName = user?.fullName?.split(/\s+/)[0] || '';
   const greetingText = firstName ? `${t.home.greeting}, ${firstName}` : t.home.greeting;
   const readyCount = activeJourney.checklist.filter((item) => item.verified).length;
   const totalCount = activeJourney.checklist.length;
+  const pct = totalCount > 0 ? Math.round((readyCount / totalCount) * 100) : 0;
+
+  const stats = [
+    {
+      label: 'Readiness score',
+      value: `${pct}%`,
+      sub: `${readyCount}/${totalCount} ${t.home.docsReady}`,
+      icon: CheckCircle2,
+      tone: 'text-[var(--brand-teal)] bg-[var(--brand-teal-soft)]',
+    },
+    {
+      label: 'Active tracked',
+      value: '3',
+      sub: '1 needs quick action',
+      icon: ListChecks,
+      tone: 'text-[var(--brand-navy)] dark:text-[#93c5fd] bg-[var(--brand-navy-soft)]',
+    },
+    {
+      label: 'Next deadline',
+      value: 'Dec 28',
+      sub: 'Scholarship renewal',
+      icon: CalendarClock,
+      tone: 'text-[var(--warning)] bg-[var(--warning-soft)]',
+    },
+    {
+      label: 'Language active',
+      value: localeInfo.shortLabel,
+      sub: `${localeInfo.nativeName} · 11 total`,
+      icon: Globe2,
+      tone: 'text-[var(--info)] bg-[var(--info-soft)]',
+    },
+  ];
 
   return (
     <div className="space-y-6">
       {/* Personalized Greeting */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="space-y-0.5">
-          <h1 className="font-display text-2xl sm:text-[26px] font-bold tracking-tight text-[var(--text)]">
+          <h1 className="font-display text-2xl sm:text-[28px] font-bold tracking-tight text-[var(--text)]">
             {greetingText}
           </h1>
           <p className="text-sm text-[var(--muted)]">{t.tagline}</p>
@@ -32,6 +72,38 @@ export function HomePage() {
 
       {/* Navy -> Teal Hero Active Journey Card */}
       <HeroResumeCard onOpenChecklist={() => setChecklistOpen(true)} />
+
+      {/* Product Overview Stats Strip */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+        {stats.map((stat, idx) => {
+          const Icon = stat.icon;
+          return (
+            <motion.div
+              key={stat.label}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.25, delay: 0.05 + idx * 0.04, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <Card className="p-4 flex items-center gap-3 hover:border-[var(--border-strong)] transition">
+                <div
+                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${stat.tone}`}
+                >
+                  <Icon className="h-4 w-4" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-[11px] font-medium text-[var(--muted)] truncate">
+                    {stat.label}
+                  </div>
+                  <div className="font-display text-lg font-bold leading-tight text-[var(--text)] tabular-nums">
+                    {stat.value}
+                  </div>
+                  <div className="text-[10px] text-[var(--muted-subtle)] truncate">{stat.sub}</div>
+                </div>
+              </Card>
+            </motion.div>
+          );
+        })}
+      </div>
 
       {/* 3 Core Action Cards */}
       <ActionCardsGrid />
@@ -44,7 +116,7 @@ export function HomePage() {
               Document readiness snapshot
             </h2>
             <p className="text-xs text-[var(--muted)]">
-              Tap any item to update your checklist status locally.
+              Tap any item to update your checklist status on this device.
             </p>
           </div>
           <div className="flex items-center gap-2">
