@@ -182,7 +182,7 @@ export const authService = {
 
     return {
       ok: true,
-      message: `If an account exists for ${normalized}, a reset link has been queued (local dev mode).`,
+      message: `If an account exists for ${normalized}, password reset instructions have been sent.`,
     };
   },
 

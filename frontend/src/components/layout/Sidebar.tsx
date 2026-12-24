@@ -38,7 +38,7 @@ export function Sidebar({ onNavigate, onCloseMobile }: SidebarProps) {
             <div className="truncate font-display text-sm font-bold tracking-tight text-[var(--text)]">
               {t.appName}
             </div>
-            <div className="truncate text-[11px] text-[var(--muted)]">Civic Trust · v1</div>
+            <div className="truncate text-[11px] text-[var(--muted)]">Public Services Guide</div>
           </div>
         </NavLink>
 

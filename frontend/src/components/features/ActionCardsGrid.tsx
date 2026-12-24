@@ -33,7 +33,7 @@ export function ActionCardsGrid() {
       title: t.home.actionAskVoice,
       description: plainWords
         ? 'Speak in your own language to ask what papers you need.'
-        : 'Talk to Sahaya Voice in any of 11 Indian languages with Sarvam AI & fallback.',
+        : 'Talk to Sahaya Voice in any of 11 Indian languages.',
       cta: 'Launch voice',
       accent: 'bg-[var(--info-soft)] text-[var(--info)]',
     },

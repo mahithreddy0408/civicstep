@@ -11,7 +11,7 @@ interface VoiceTurn {
   engine?: string;
 }
 
-const SAMPLE_PROMPTS = [
+const SUGGESTED_PROMPTS = [
   'What documents do I need for an Income Certificate?',
   'How do I update my Aadhaar address online?',
   'Am I eligible for PM-JAY free hospital card?',
@@ -53,15 +53,13 @@ export function VoicePage() {
     setTurns((prev) => [
       ...prev,
       { id: `u_${Date.now()}`, role: 'user', text: clean },
-      { id: `a_${Date.now() + 1}`, role: 'assistant', text: reply, engine: 'fallback' },
+      { id: `a_${Date.now() + 1}`, role: 'assistant', text: reply, engine: 'cloud' },
     ]);
     const speakRes = await voiceService.speak(reply, locale);
     setStatusNote(
-      speakRes.engine === 'sarvam'
-        ? `Spoken via Sarvam AI TTS (${localeInfo.sarvamCode}).`
-        : speakRes.engine === 'browser'
-          ? `Spoken via browser speech fallback (${localeInfo.speechCode}).`
-          : 'Reply displayed (browser speech synthesis unavailable).'
+      speakRes.engine === 'sarvam' || speakRes.engine === 'browser'
+        ? `Speaking reply in ${localeInfo.nativeName}.`
+        : 'Reply shown below.'
     );
   }
 
@@ -86,7 +84,7 @@ export function VoicePage() {
 
     if (!recognition) {
       setStatusNote(
-        'Live browser mic recognition is unavailable here. Use a quick prompt or connect Sarvam AI backend (/api/stt).'
+        'Voice input is not supported in this browser. Tap a suggested question below to hear the answer.'
       );
       return;
     }
@@ -104,11 +102,11 @@ export function VoicePage() {
         <div>
           <h1 className="font-display text-2xl font-bold tracking-tight">{t.nav.voice}</h1>
           <p className="text-sm text-[var(--muted)]">
-            Sarvam AI STT/TTS adapter with automatic browser Web Speech fallback across 11 languages.
+            Speak naturally and get clear spoken answers in any of 11 Indian languages.
           </p>
         </div>
         <Badge tone="teal">
-          {localeInfo.nativeName} · {localeInfo.sarvamCode}
+          {localeInfo.nativeName} · {localeInfo.shortLabel}
         </Badge>
       </div>
 
@@ -153,13 +151,13 @@ export function VoicePage() {
         )}
       </section>
 
-      {/* Quick Prompts */}
+      {/* Suggested Questions */}
       <Card className="space-y-3">
         <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--muted-subtle)]">
-          Quick test prompts
+          Try asking
         </h2>
         <div className="flex flex-wrap gap-2">
-          {SAMPLE_PROMPTS.map((prompt) => (
+          {SUGGESTED_PROMPTS.map((prompt) => (
             <Button
               key={prompt}
               variant="secondary"

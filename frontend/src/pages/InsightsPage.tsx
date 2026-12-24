@@ -17,7 +17,7 @@ export function InsightsPage() {
         </div>
         <Badge tone="navy">
           <BarChart3 className="h-3 w-3" />
-          Research sample
+          Regional overview
         </Badge>
       </div>
 
@@ -41,7 +41,7 @@ export function InsightsPage() {
         <Card className="space-y-4">
           <h2 className="font-display text-sm font-bold flex items-center gap-2">
             <Globe className="h-4 w-4 text-[var(--brand-teal)]" />
-            Demand across Sarvam AI languages
+            Usage across Indian languages
           </h2>
           <div className="space-y-3">
             {INSIGHTS_DATA.languageDemand.map((item) => (

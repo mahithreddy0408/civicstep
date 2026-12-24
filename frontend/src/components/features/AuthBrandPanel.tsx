@@ -19,7 +19,7 @@ export function AuthBrandPanel() {
     {
       icon: Mic,
       title: 'Sahaya Voice assistant',
-      detail: 'Ask by voice with Sarvam AI & browser fallback.',
+      detail: 'Ask naturally in any of 11 Indian languages.',
     },
   ];
 

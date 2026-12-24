@@ -93,7 +93,7 @@ export function CoPilotPage() {
         <div>
           <h1 className="font-display text-2xl font-bold tracking-tight">{t.nav.copilot}</h1>
           <p className="text-sm text-[var(--muted)]">
-            Multilingual guidance wired to your backend AI endpoint with local dev fallback.
+            Ask about required documents, schemes, form fields, fees, or deadlines in your language.
           </p>
         </div>
         <Badge tone="teal">
