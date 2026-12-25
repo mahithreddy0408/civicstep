@@ -49,7 +49,7 @@ function getBrowserSpeechRecognition(): SpeechRecognitionCtor | null {
 
 export const voiceService = {
   /**
-   * Speaks text using Sarvam AI TTS (/api/tts) when configured,
+   * Speaks text using Sarvam AI TTS (/api/voice/speak) when configured,
    * automatically falling back to the browser Web Speech API.
    */
   async speak(text: string, locale: LocaleCode): Promise<SpeakResult> {
@@ -62,14 +62,17 @@ export const voiceService = {
 
     if (getApiBaseUrl()) {
       try {
-        const res = await apiRequest<{ audioBase64?: string; audioUrl?: string }>('/api/tts', {
-          method: 'POST',
-          body: { text: cleanText, languageCode: localeInfo.sarvamCode },
-          timeoutMs: 8000,
-        });
-        const src = res.audioUrl || (res.audioBase64 ? `data:audio/wav;base64,${res.audioBase64}` : '');
-        if (src) {
-          const audio = new Audio(src);
+        const res = await apiRequest<{ status?: string; data?: { audioBase64?: string } }>(
+          '/api/voice/speak',
+          {
+            method: 'POST',
+            body: { text: cleanText, language: localeInfo.sarvamCode },
+            timeoutMs: 8000,
+          }
+        );
+        const audioBase64 = res.data?.audioBase64;
+        if (audioBase64) {
+          const audio = new Audio(`data:audio/wav;base64,${audioBase64}`);
           await audio.play();
           return { engine: 'sarvam', locale };
         }

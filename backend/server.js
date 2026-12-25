@@ -11,6 +11,7 @@ const {
     AudioProbeTimeoutError,
     AudioProbeError
 } = require("./audio-duration");
+const { evaluateEligibility } = require("./eligibility");
 
 const MAX_AUDIO_DURATION_SECONDS = 30;
 const MAX_TRANSLATION_LABELS = 50;
@@ -305,6 +306,49 @@ const upload = multer({
 
         callback(null, true);
     }
+});
+
+const DEFAULT_CORS_ALLOWED_ORIGINS = [
+    "http://localhost:5173",
+    "https://civicstep-v1.vercel.app"
+];
+
+function parseAllowedOrigins(raw) {
+    const origins = new Set(DEFAULT_CORS_ALLOWED_ORIGINS);
+    if (typeof raw === "string") {
+        for (const entry of raw.split(",")) {
+            const trimmed = entry.trim().replace(/\/+$/, "");
+            if (trimmed && trimmed !== "*") {
+                origins.add(trimmed);
+            }
+        }
+    }
+    return origins;
+}
+
+const allowedCorsOrigins = parseAllowedOrigins(process.env.CORS_ALLOWED_ORIGINS);
+
+app.use((req, res, next) => {
+    const origin = req.headers.origin;
+    const isAllowed = typeof origin === "string" && allowedCorsOrigins.has(origin);
+
+    if (origin) {
+        res.vary("Origin");
+    }
+    if (isAllowed) {
+        res.set("Access-Control-Allow-Origin", origin);
+    }
+
+    if (req.method === "OPTIONS") {
+        if (!isAllowed) {
+            return res.status(origin ? 403 : 204).end();
+        }
+        res.set("Access-Control-Allow-Methods", "GET, POST, PUT, PATCH, DELETE, OPTIONS");
+        res.set("Access-Control-Allow-Headers", "Content-Type, Authorization, Accept");
+        return res.status(204).end();
+    }
+
+    next();
 });
 
 app.use(express.json());
@@ -675,6 +719,22 @@ app.post("/api/voice/transcribe", providerRateLimiter, (req, res) => {
             requestAbortSignals.delete(req);
             await cleanupAudio();
         }
+    });
+});
+
+// MVP Eligibility Check (pure demo estimate; zero paid provider calls)
+app.post("/api/eligibility/check", (req, res) => {
+    const outcome = evaluateEligibility(req.body);
+    if (!outcome.ok) {
+        return res.status(400).json({
+            status: "error",
+            message: outcome.error
+        });
+    }
+
+    res.json({
+        status: "success",
+        data: outcome.data
     });
 });
 

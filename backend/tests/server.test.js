@@ -183,7 +183,15 @@ function spawnTrackedServer({ port, probeMode, envExtra = {} }) {
 }
 
 async function withServer(
-    { port, probeMode, envExtra = {}, startupTimeoutMs = 5000, cleanupTimeoutMs = 5000, onChildState },
+    {
+        port,
+        probeMode,
+        envExtra = {},
+        startupTimeoutMs = 5000,
+        readyTimeoutMs = Math.max(startupTimeoutMs, 5000),
+        cleanupTimeoutMs = 5000,
+        onChildState
+    },
     fn
 ) {
     const base = `http://127.0.0.1:${port}`;
@@ -281,17 +289,18 @@ async function withServer(
 
     let hasTestError = false;
     try {
-        const startupDeadline = Date.now() + startupTimeoutMs;
-        // Require PID + unique startup token handshake so an unrelated server on the same port cannot pass
+        // Require PID + unique startup token handshake so an unrelated server on the same port cannot pass.
+        // Keep the probe-event wait independent from startupTimeoutMs so process spawn time on Windows
+        // does not expire before /api/health is polled against startupTimeoutMs.
         await waitForEvent(
             (e) =>
                 e.event === "server_ready" &&
                 e.pid === child.pid &&
                 e.token === startupToken &&
                 e.port === port,
-            Math.max(1, startupDeadline - Date.now())
+            readyTimeoutMs
         );
-        await waitForServer(`${base}/api/health`, childState, childExit, Math.max(1, startupDeadline - Date.now()));
+        await waitForServer(`${base}/api/health`, childState, childExit, startupTimeoutMs);
         return await fn(base, {
             getEvents: () => events.slice(),
             getStderr: () => stderr,
@@ -1054,5 +1063,135 @@ describe("CivicStep backend HTTP integration (mocked FFprobe & Sarvam)", () => {
             assert.ok(unlinkIdx > closeIdx, "temp file must be unlinked after close");
             await assertFileRemoved(errEvt.filePath);
         });
+    });
+
+    it("enforces exact-origin CORS allowlist, OPTIONS preflight, and preserves API routes", async () => {
+        await withServer(
+            {
+                port: 3321,
+                probeMode: "valid_10s",
+                envExtra: {
+                    SARVAM_MOCK: "true",
+                    CORS_ALLOWED_ORIGINS: "https://preview-civicstep.vercel.app/, *"
+                }
+            },
+            async (base) => {
+                // Allowed default origin (localhost:5173)
+                const localRes = await fetch(`${base}/api/health`, {
+                    headers: { Origin: "http://localhost:5173" }
+                });
+                assert.equal(localRes.status, 200);
+                assert.equal(localRes.headers.get("access-control-allow-origin"), "http://localhost:5173");
+                assert.equal(localRes.headers.get("vary"), "Origin");
+
+                // Allowed default origin (production Vercel) and env preview origin (trailing slash trimmed)
+                for (const origin of [
+                    "https://civicstep-v1.vercel.app",
+                    "https://preview-civicstep.vercel.app"
+                ]) {
+                    const res = await fetch(`${base}/api/health`, { headers: { Origin: origin } });
+                    assert.equal(res.status, 200);
+                    assert.equal(res.headers.get("access-control-allow-origin"), origin);
+                    assert.equal(res.headers.get("vary"), "Origin");
+                }
+
+                // Disallowed origin and wildcard entry are never echoed
+                for (const badOrigin of ["https://evil.example", "*"]) {
+                    const res = await fetch(`${base}/api/health`, { headers: { Origin: badOrigin } });
+                    assert.equal(res.status, 200);
+                    assert.equal(res.headers.get("access-control-allow-origin"), null);
+                }
+
+                // Allowed OPTIONS preflight
+                const preflightOk = await fetch(`${base}/api/assistant/chat`, {
+                    method: "OPTIONS",
+                    headers: {
+                        Origin: "http://localhost:5173",
+                        "Access-Control-Request-Method": "POST",
+                        "Access-Control-Request-Headers": "Content-Type, Authorization"
+                    }
+                });
+                assert.equal(preflightOk.status, 204);
+                assert.equal(preflightOk.headers.get("access-control-allow-origin"), "http://localhost:5173");
+                assert.match(preflightOk.headers.get("access-control-allow-headers") || "", /Content-Type/i);
+                assert.match(preflightOk.headers.get("access-control-allow-headers") || "", /Authorization/i);
+                assert.match(preflightOk.headers.get("access-control-allow-methods") || "", /POST/i);
+
+                // Disallowed OPTIONS preflight
+                const preflightBad = await fetch(`${base}/api/assistant/chat`, {
+                    method: "OPTIONS",
+                    headers: {
+                        Origin: "https://evil.example",
+                        "Access-Control-Request-Method": "POST"
+                    }
+                });
+                assert.equal(preflightBad.status, 403);
+                assert.equal(preflightBad.headers.get("access-control-allow-origin"), null);
+
+                // Existing API routes remain functional with allowed Origin
+                const chatRes = await fetch(`${base}/api/assistant/chat`, {
+                    method: "POST",
+                    headers: {
+                        Origin: "http://localhost:5173",
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ message: "Hello" })
+                });
+                const chatBody = await chatRes.json();
+                assert.equal(chatRes.status, 200);
+                assert.equal(chatRes.headers.get("access-control-allow-origin"), "http://localhost:5173");
+                assert.equal(chatBody.status, "success");
+                assert.equal(chatBody.data.reply, "Mock answer to: Hello");
+
+                const speakRes = await fetch(`${base}/api/voice/speak`, {
+                    method: "POST",
+                    headers: {
+                        Origin: "http://localhost:5173",
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ text: "Namaste", language: "hi-IN" })
+                });
+                const speakBody = await speakRes.json();
+                assert.equal(speakRes.status, 200);
+                assert.equal(speakRes.headers.get("access-control-allow-origin"), "http://localhost:5173");
+                assert.equal(speakBody.status, "success");
+                assert.equal(typeof speakBody.data.audioBase64, "string");
+
+                // Eligibility check endpoint (valid, partial/insufficient_info, invalid)
+                const eligRes = await fetch(`${base}/api/eligibility/check`, {
+                    method: "POST",
+                    headers: {
+                        Origin: "http://localhost:5173",
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ role: "student", income: "low_income", area: "rural" })
+                });
+                const eligBody = await eligRes.json();
+                assert.equal(eligRes.status, 200);
+                assert.equal(eligRes.headers.get("access-control-allow-origin"), "http://localhost:5173");
+                assert.equal(eligBody.status, "success");
+                assert.equal(eligBody.data.isDemoEstimate, true);
+                assert.match(eligBody.data.disclaimer, /official portal/i);
+                assert.equal(eligBody.data.results.find((r) => r.id === "sch-nsp").status, "likely_match");
+
+                const eligPartial = await fetch(`${base}/api/eligibility/check`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ role: "student" })
+                });
+                const eligPartialBody = await eligPartial.json();
+                assert.equal(eligPartial.status, 200);
+                assert.equal(eligPartialBody.data.results.find((r) => r.id === "sch-nsp").status, "insufficient_info");
+
+                const eligBad = await fetch(`${base}/api/eligibility/check`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ role: "invalid_role", extra: true })
+                });
+                const eligBadBody = await eligBad.json();
+                assert.equal(eligBad.status, 400);
+                assert.equal(eligBadBody.status, "error");
+            }
+        );
     });
 });

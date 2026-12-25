@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { Mic, MicOff, Volume2 } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
+import { apiRequest, getApiBaseUrl } from '@/services/api';
 import { voiceService } from '@/services/voiceService';
 import { Badge, Button, Card } from '@/components/ui';
 
@@ -34,6 +35,7 @@ function buildLocalReply(prompt: string): string {
 export function VoicePage() {
   const { t, locale, localeInfo } = useApp();
   const [listening, setListening] = useState(false);
+  const [sending, setSending] = useState(false);
   const [transcript, setTranscript] = useState('');
   const [statusNote, setStatusNote] = useState('Tap the microphone and speak in your language.');
   const [turns, setTurns] = useState<VoiceTurn[]>([
@@ -48,19 +50,53 @@ export function VoicePage() {
 
   async function processQuery(text: string) {
     const clean = text.trim();
-    if (!clean) return;
-    const reply = buildLocalReply(clean);
+    if (!clean || sending) return;
+
+    setSending(true);
+    setTurns((prev) => [...prev, { id: `u_${Date.now()}`, role: 'user', text: clean }]);
+    setStatusNote(`Getting answer in ${localeInfo.nativeName}...`);
+
+    let reply = buildLocalReply(clean);
+    let replyEngine: 'assistant' | 'local' = 'local';
+    let fallbackPrefix = '';
+
+    if (getApiBaseUrl()) {
+      try {
+        const res = await apiRequest<{ status?: string; data?: { reply?: string } }>(
+          '/api/assistant/chat',
+          {
+            method: 'POST',
+            body: { message: clean },
+            timeoutMs: 10_000,
+          }
+        );
+        if (res.data?.reply) {
+          reply = res.data.reply;
+          replyEngine = 'assistant';
+        }
+      } catch (err) {
+        const detail = err instanceof Error ? err.message : 'Assistant service unreachable.';
+        fallbackPrefix = `${detail} Using local reply. `;
+      }
+    }
+
     setTurns((prev) => [
       ...prev,
-      { id: `u_${Date.now()}`, role: 'user', text: clean },
-      { id: `a_${Date.now() + 1}`, role: 'assistant', text: reply, engine: 'cloud' },
+      { id: `a_${Date.now() + 1}`, role: 'assistant', text: reply, engine: replyEngine },
     ]);
-    const speakRes = await voiceService.speak(reply, locale);
-    setStatusNote(
-      speakRes.engine === 'sarvam' || speakRes.engine === 'browser'
-        ? `Speaking reply in ${localeInfo.nativeName}.`
-        : 'Reply shown below.'
-    );
+
+    try {
+      const speakRes = await voiceService.speak(reply, locale);
+      if (speakRes.engine === 'sarvam') {
+        setStatusNote(`${fallbackPrefix}Speaking reply via backend audio in ${localeInfo.nativeName}.`);
+      } else if (speakRes.engine === 'browser') {
+        setStatusNote(`${fallbackPrefix}Speaking reply via browser voice in ${localeInfo.nativeName}.`);
+      } else {
+        setStatusNote(`${fallbackPrefix}Reply shown below.`);
+      }
+    } finally {
+      setSending(false);
+    }
   }
 
   function toggleListening() {
@@ -162,6 +198,7 @@ export function VoicePage() {
               key={prompt}
               variant="secondary"
               size="sm"
+              disabled={sending}
               leftIcon={<Volume2 className="h-3.5 w-3.5 text-[var(--brand-teal)]" />}
               onClick={() => void processQuery(prompt)}
             >
