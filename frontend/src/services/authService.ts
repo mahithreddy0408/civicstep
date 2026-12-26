@@ -1,6 +1,10 @@
 import type { AuthSession, LoginCredentials, SignupPayload, User } from '@/types/civic';
 import { DEFAULT_LOCALE } from '@/data/locales';
-import { apiRequest, getApiBaseUrl, setStoredToken } from './api';
+import { ApiError, apiRequest, getApiBaseUrl, setStoredToken } from './api';
+
+function shouldFallbackToLocalAuth(err: unknown): boolean {
+  return err instanceof TypeError || (err instanceof ApiError && err.status === 404);
+}
 
 const SESSION_KEY = 'civicstep_auth_session';
 const USERS_KEY = 'civicstep_local_users';
@@ -85,10 +89,8 @@ export const authService = {
         saveSession(normalized);
         return normalized;
       } catch (err) {
-        // Fall through to local dev auth if the remote server is offline/unreachable
-        if (err instanceof TypeError) {
-          // network error — continue to local fallback
-        } else {
+        // Fall through to local dev auth if the remote server is unreachable or /api/auth/* is not implemented yet
+        if (!shouldFallbackToLocalAuth(err)) {
           throw err;
         }
       }
@@ -133,7 +135,7 @@ export const authService = {
         saveSession(normalized);
         return normalized;
       } catch (err) {
-        if (!(err instanceof TypeError)) {
+        if (!shouldFallbackToLocalAuth(err)) {
           throw err;
         }
       }
@@ -176,7 +178,7 @@ export const authService = {
           body: { email: normalized },
         });
       } catch (err) {
-        if (!(err instanceof TypeError)) throw err;
+        if (!shouldFallbackToLocalAuth(err)) throw err;
       }
     }
 

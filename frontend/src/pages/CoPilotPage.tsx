@@ -23,6 +23,7 @@ export function CoPilotPage() {
   const { t, locale, localeInfo } = useApp();
   const [input, setInput] = useState('');
   const [sending, setSending] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       id: 'init-1',
@@ -51,20 +52,25 @@ export function CoPilotPage() {
 
     let replyContent = localCopilotAnswer(clean);
     let source: ChatMessage['source'] = 'local';
+    setNotice(null);
 
     if (getApiBaseUrl()) {
       try {
-        const res = await apiRequest<{ reply: string }>('/api/chat', {
-          method: 'POST',
-          body: { message: clean, locale },
-          timeoutMs: 10_000,
-        });
-        if (res.reply) {
-          replyContent = res.reply;
+        const res = await apiRequest<{ status?: string; data?: { reply?: string } }>(
+          '/api/assistant/chat',
+          {
+            method: 'POST',
+            body: { message: clean },
+            timeoutMs: 10_000,
+          }
+        );
+        if (res.data?.reply) {
+          replyContent = res.data.reply;
           source = 'sarvam';
         }
-      } catch {
-        // Fallback to local helper
+      } catch (err) {
+        const detail = err instanceof Error ? err.message : 'Assistant service unreachable.';
+        setNotice(`${detail} Showing local guidance.`);
       }
     }
 
@@ -127,6 +133,12 @@ export function CoPilotPage() {
             </div>
           ))}
         </div>
+
+        {notice && (
+          <p role="status" className="text-[11px] text-[var(--muted)]">
+            {notice}
+          </p>
+        )}
 
         <form onSubmit={handleSubmit} className="flex items-center gap-2 border-t border-[var(--border)] pt-3">
           <Input
