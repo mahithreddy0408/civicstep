@@ -5,6 +5,7 @@ import type { ChatMessage } from '@/types/civic';
 import { apiRequest, getApiBaseUrl } from '@/services/api';
 import { Badge, Button, Card, Input, ListenButton } from '@/components/ui';
 
+
 function localCopilotAnswer(question: string): string {
   const q = question.toLowerCase();
   if (q.includes('income')) {
@@ -118,7 +119,7 @@ export function CoPilotPage() {
               }`}
             >
               <div
-                className={`max-w-xl rounded-2xl px-4 py-3 text-xs leading-relaxed ${
+                className={`max-w-xl whitespace-pre-line rounded-2xl px-4 py-3 text-xs leading-relaxed ${
                   msg.role === 'user'
                     ? 'bg-[var(--brand-navy)] text-white'
                     : 'border border-[var(--border)] bg-[var(--surface-subtle)] text-[var(--text)]'

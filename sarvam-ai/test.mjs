@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import { chat, transcribe, speak, translateUI } from "./sarvam.mjs";
 
-console.log("Chat:", await chat("Say hello in Kannada."));
+console.log("Chat:", await chat("Explain me the guide to apply for aadhar card in india"));
 
 console.log("UI:", await translateUI({ ask: "Ask", title: "Welcome" }, "kn-IN"));
 
