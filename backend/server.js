@@ -33,6 +33,7 @@ const {
 
 const MAX_AUDIO_DURATION_SECONDS = 30;
 const MAX_AUDIO_FILE_BYTES = 4 * 1024 * 1024;
+const MAX_CHAT_MESSAGE_LENGTH = 2000;
 const MAX_TRANSLATION_LABELS = 50;
 const MAX_TRANSLATION_LABEL_LENGTH = 500;
 
@@ -69,18 +70,19 @@ function parsePositiveInt(raw, fallback) {
 function parseTrustProxySetting(raw) {
     if (raw == null || raw === "") return false;
     const trimmed = String(raw).trim().toLowerCase();
-    if (trimmed === "false" || trimmed === "0") return false;
-    if (trimmed === "true") return true;
+    if (trimmed === "" || trimmed === "false" || trimmed === "0") return false;
+    // Fail closed: never allow TRUST_PROXY=true or non-integer strings to trust the entire X-Forwarded-For chain.
+    if (!/^\d+$/.test(trimmed)) return false;
     const hops = Number(trimmed);
-    if (Number.isInteger(hops) && hops > 0) return hops;
-    return false;
+    return Number.isSafeInteger(hops) && hops > 0 ? hops : false;
 }
 
 // In-memory fixed-window rate limiter (per-instance MVP safeguard; use Redis/API gateway in multi-instance deployments).
 function createRateLimiter({
     windowMs = parsePositiveInt(process.env.RATE_LIMIT_WINDOW_MS, 60_000),
     maxRequests = parsePositiveInt(process.env.RATE_LIMIT_MAX_REQUESTS, 30),
-    maxKeys = parsePositiveInt(process.env.RATE_LIMIT_MAX_KEYS, 10_000)
+    maxKeys = parsePositiveInt(process.env.RATE_LIMIT_MAX_KEYS, 10_000),
+    nowFn = Date.now
 } = {}) {
     const buckets = new Map();
 
@@ -92,11 +94,11 @@ function createRateLimiter({
         }
     };
 
-    const cleanupTimer = setInterval(() => pruneExpired(Date.now()), windowMs);
+    const cleanupTimer = setInterval(() => pruneExpired(nowFn()), windowMs);
     cleanupTimer.unref?.();
 
     return (req, res, next) => {
-        const now = Date.now();
+        const now = nowFn();
         // Relies on Express's explicitly configured trust proxy setting; never blindly trusts X-Forwarded-For.
         const key = req.ip || req.socket?.remoteAddress || "unknown";
 
@@ -391,9 +393,17 @@ app.post("/api/assistant/chat", providerRateLimiter, async (req, res) => {
             });
         }
 
+        const trimmedMessage = message.trim();
+        if (trimmedMessage.length > MAX_CHAT_MESSAGE_LENGTH) {
+            return res.status(400).json({
+                status: "error",
+                message: `Message exceeds the ${MAX_CHAT_MESSAGE_LENGTH}-character limit.`
+            });
+        }
+
         const { chat } = await import("../sarvam-ai/sarvam.mjs");
 
-        const reply = await chat(message.trim());
+        const reply = await chat(trimmedMessage);
 
         res.json({
             status: "success",
@@ -975,5 +985,9 @@ if (require.main === module) {
         console.log(`CivicStep backend running on port ${PORT}`);
     });
 }
+
+app.MAX_CHAT_MESSAGE_LENGTH = MAX_CHAT_MESSAGE_LENGTH;
+app.parseTrustProxySetting = parseTrustProxySetting;
+app.createRateLimiter = createRateLimiter;
 
 module.exports = app;

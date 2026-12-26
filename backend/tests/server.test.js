@@ -1211,4 +1211,324 @@ describe("CivicStep backend HTTP integration (mocked FFprobe & Sarvam)", () => {
             }
         );
     });
+
+    it("enforces MAX_CHAT_MESSAGE_LENGTH (2000) and rejects invalid chat messages before reaching Sarvam", async () => {
+        await withServer(
+            {
+                port: 3325,
+                probeMode: "valid_10s",
+                envExtra: { SARVAM_MOCK: "true", RATE_LIMIT_MAX_REQUESTS: "20" }
+            },
+            async (base) => {
+                // Valid message
+                const okRes = await fetch(`${base}/api/assistant/chat`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ message: "Hello CivicStep" })
+                });
+                const okBody = await okRes.json();
+                assert.equal(okRes.status, 200);
+                assert.equal(okBody.status, "success");
+                assert.equal(okBody.data.reply, "Mock answer to: Hello CivicStep");
+
+                // Exactly 2000 characters (with surrounding whitespace trimmed)
+                const exact2000 = "a".repeat(2000);
+                const exactRes = await fetch(`${base}/api/assistant/chat`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ message: `  ${exact2000}  ` })
+                });
+                const exactBody = await exactRes.json();
+                assert.equal(exactRes.status, 200);
+                assert.equal(exactBody.status, "success");
+                assert.equal(exactBody.data.reply, `Mock answer to: ${exact2000}`);
+
+                // 2001 characters rejected
+                const tooLongRes = await fetch(`${base}/api/assistant/chat`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ message: "a".repeat(2001) })
+                });
+                const tooLongBody = await tooLongRes.json();
+                assert.equal(tooLongRes.status, 400);
+                assert.deepEqual(tooLongBody, {
+                    status: "error",
+                    message: "Message exceeds the 2000-character limit."
+                });
+
+                // Whitespace-only message rejected
+                const wsRes = await fetch(`${base}/api/assistant/chat`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ message: "   \n\t  " })
+                });
+                const wsBody = await wsRes.json();
+                assert.equal(wsRes.status, 400);
+                assert.deepEqual(wsBody, {
+                    status: "error",
+                    message: "Please provide a valid message."
+                });
+            }
+        );
+
+        // Verify rejected inputs never invoke Sarvam even when mock mode is off (no API key, no network call)
+        const origMock = process.env.SARVAM_MOCK;
+        const origKey = process.env.SARVAM_API_KEY;
+        const origFetch = globalThis.fetch;
+        process.env.SARVAM_MOCK = "false";
+        delete process.env.SARVAM_API_KEY;
+        delete require.cache[require.resolve("../server")];
+        const serverApp = require("../server");
+        const srv = require("node:http").createServer(serverApp);
+        await new Promise((resolve) => srv.listen(0, "127.0.0.1", resolve));
+        const { port } = srv.address();
+        let externalCalls = 0;
+        globalThis.fetch = async (input, init) => {
+            if (String(input).startsWith("http://127.0.0.1:")) {
+                return origFetch(input, init);
+            }
+            externalCalls += 1;
+            throw new Error(`Sarvam must not be called: ${input}`);
+        };
+        try {
+            for (const msg of ["   ", "x".repeat(2001)]) {
+                const res = await fetch(`http://127.0.0.1:${port}/api/assistant/chat`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ message: msg })
+                });
+                assert.equal(res.status, 400);
+            }
+            assert.equal(externalCalls, 0);
+        } finally {
+            globalThis.fetch = origFetch;
+            await new Promise((resolve) => srv.close(resolve));
+            if (origMock === undefined) delete process.env.SARVAM_MOCK;
+            else process.env.SARVAM_MOCK = origMock;
+            if (origKey === undefined) delete process.env.SARVAM_API_KEY;
+            else process.env.SARVAM_API_KEY = origKey;
+        }
+    });
+
+    it("parseTrustProxySetting fails closed for true and invalid strings and accepts non-negative integer hops", () => {
+        const { parseTrustProxySetting } = require("../server");
+        assert.equal(parseTrustProxySetting(undefined), false);
+        assert.equal(parseTrustProxySetting(null), false);
+        assert.equal(parseTrustProxySetting(""), false);
+        assert.equal(parseTrustProxySetting("   "), false);
+        assert.equal(parseTrustProxySetting("false"), false);
+        assert.equal(parseTrustProxySetting("FALSE"), false);
+        assert.equal(parseTrustProxySetting("0"), false);
+        assert.equal(parseTrustProxySetting("1"), 1);
+        assert.equal(parseTrustProxySetting("2"), 2);
+        assert.equal(parseTrustProxySetting("true"), false);
+        assert.equal(parseTrustProxySetting("TRUE"), false);
+        assert.equal(parseTrustProxySetting("-1"), false);
+        assert.equal(parseTrustProxySetting("1.5"), false);
+        assert.equal(parseTrustProxySetting("1e2"), false);
+        assert.equal(parseTrustProxySetting("0x1"), false);
+        assert.equal(parseTrustProxySetting("loopback"), false);
+        assert.equal(parseTrustProxySetting("invalid"), false);
+    });
+
+    it("isolates distinct rightmost IPs and ignores spoofed leftmost X-Forwarded-For under TRUST_PROXY=1 through root index.js", async () => {
+        const origTrustProxy = process.env.TRUST_PROXY;
+        const origMock = process.env.SARVAM_MOCK;
+        const origMax = process.env.RATE_LIMIT_MAX_REQUESTS;
+        const origWin = process.env.RATE_LIMIT_WINDOW_MS;
+        process.env.TRUST_PROXY = "1";
+        process.env.SARVAM_MOCK = "true";
+        process.env.RATE_LIMIT_MAX_REQUESTS = "2";
+        process.env.RATE_LIMIT_WINDOW_MS = "60000";
+
+        delete require.cache[require.resolve("../server")];
+        delete require.cache[require.resolve("../../index.js")];
+        const rootApp = require("../../index.js");
+        const srv = require("node:http").createServer(rootApp);
+        await new Promise((resolve) => srv.listen(0, "127.0.0.1", resolve));
+        const { port } = srv.address();
+        const base = `http://127.0.0.1:${port}`;
+
+        try {
+            // Client A: 2 requests with changing spoofed leftmost IP must share the same bucket (rightmost 203.0.113.10)
+            const a1 = await fetch(`${base}/api/assistant/chat`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-Forwarded-For": "198.51.100.1, 203.0.113.10"
+                },
+                body: JSON.stringify({ message: "a1" })
+            });
+            assert.equal(a1.status, 200);
+            assert.equal(a1.headers.get("x-ratelimit-remaining"), "1");
+
+            const a2 = await fetch(`${base}/api/assistant/chat`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-Forwarded-For": "198.51.100.2, 203.0.113.10"
+                },
+                body: JSON.stringify({ message: "a2" })
+            });
+            assert.equal(a2.status, 200);
+            assert.equal(a2.headers.get("x-ratelimit-remaining"), "0");
+
+            const a3 = await fetch(`${base}/api/assistant/chat`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-Forwarded-For": "198.51.100.3, 203.0.113.10"
+                },
+                body: JSON.stringify({ message: "a3" })
+            });
+            assert.equal(a3.status, 429);
+
+            // Client B (distinct rightmost IP 203.0.113.20) gets its own fresh bucket
+            const b1 = await fetch(`${base}/api/assistant/chat`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-Forwarded-For": "198.51.100.1, 203.0.113.20"
+                },
+                body: JSON.stringify({ message: "b1" })
+            });
+            assert.equal(b1.status, 200);
+            assert.equal(b1.headers.get("x-ratelimit-remaining"), "1");
+        } finally {
+            await new Promise((resolve) => srv.close(resolve));
+            delete require.cache[require.resolve("../server")];
+            delete require.cache[require.resolve("../../index.js")];
+            if (origTrustProxy === undefined) delete process.env.TRUST_PROXY;
+            else process.env.TRUST_PROXY = origTrustProxy;
+            if (origMock === undefined) delete process.env.SARVAM_MOCK;
+            else process.env.SARVAM_MOCK = origMock;
+            if (origMax === undefined) delete process.env.RATE_LIMIT_MAX_REQUESTS;
+            else process.env.RATE_LIMIT_MAX_REQUESTS = origMax;
+            if (origWin === undefined) delete process.env.RATE_LIMIT_WINDOW_MS;
+            else process.env.RATE_LIMIT_WINDOW_MS = origWin;
+        }
+    });
+
+    it("resets fixed-window rate limit deterministically after window expiry", () => {
+        const { createRateLimiter } = require("../server");
+        let now = 1_000_000;
+        const limiter = createRateLimiter({
+            windowMs: 60_000,
+            maxRequests: 2,
+            nowFn: () => now
+        });
+
+        const invoke = (ip) => {
+            const headers = {};
+            let statusCode = 200;
+            let body = null;
+            let nextCalled = false;
+            const req = { ip, socket: { remoteAddress: ip } };
+            const res = {
+                set(k, v) {
+                    headers[k.toLowerCase()] = v;
+                },
+                status(code) {
+                    statusCode = code;
+                    return res;
+                },
+                json(payload) {
+                    body = payload;
+                    return res;
+                }
+            };
+            limiter(req, res, () => {
+                nextCalled = true;
+            });
+            return { headers, statusCode, body, nextCalled };
+        };
+
+        assert.equal(invoke("203.0.113.5").nextCalled, true);
+        assert.equal(invoke("203.0.113.5").nextCalled, true);
+        const blocked = invoke("203.0.113.5");
+        assert.equal(blocked.nextCalled, false);
+        assert.equal(blocked.statusCode, 429);
+        assert.equal(blocked.headers["retry-after"], "60");
+
+        // Advance past window expiry
+        now += 60_000;
+        const afterReset = invoke("203.0.113.5");
+        assert.equal(afterReset.nextCalled, true);
+        assert.equal(afterReset.headers["x-ratelimit-remaining"], "1");
+    });
+
+    it("applies providerRateLimiter across all four Sarvam AI endpoints under SARVAM_MOCK=true", async () => {
+        await withServer(
+            {
+                port: 3326,
+                probeMode: "valid_10s",
+                envExtra: {
+                    SARVAM_MOCK: "true",
+                    RATE_LIMIT_WINDOW_MS: "60000",
+                    RATE_LIMIT_MAX_REQUESTS: "4"
+                }
+            },
+            async (base) => {
+                const r1 = await fetch(`${base}/api/assistant/chat`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ message: "hi" })
+                });
+                assert.equal(r1.status, 200);
+                assert.equal(r1.headers.get("x-ratelimit-remaining"), "3");
+
+                const r2 = await fetch(`${base}/api/assistant/translate-ui`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ labels: { ok: "OK" }, language: "hi-IN" })
+                });
+                assert.equal(r2.status, 200);
+                assert.equal(r2.headers.get("x-ratelimit-remaining"), "2");
+
+                const r3 = await fetch(`${base}/api/voice/speak`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ text: "Namaste", language: "hi-IN" })
+                });
+                assert.equal(r3.status, 200);
+                assert.equal(r3.headers.get("x-ratelimit-remaining"), "1");
+
+                const form = new FormData();
+                form.append("audio", new Blob([Buffer.from("wav")], { type: "audio/wav" }), "test.wav");
+                const r4 = await fetch(`${base}/api/voice/transcribe`, {
+                    method: "POST",
+                    body: form
+                });
+                assert.equal(r4.status, 200);
+                assert.equal(r4.headers.get("x-ratelimit-remaining"), "0");
+
+                // 5th request on each of the four AI routes must be rejected with 429
+                const form5 = new FormData();
+                form5.append("audio", new Blob([Buffer.from("wav")], { type: "audio/wav" }), "test.wav");
+                for (const res of await Promise.all([
+                    fetch(`${base}/api/assistant/chat`, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ message: "blocked" })
+                    }),
+                    fetch(`${base}/api/assistant/translate-ui`, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ labels: { ok: "OK" }, language: "hi-IN" })
+                    }),
+                    fetch(`${base}/api/voice/speak`, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ text: "blocked", language: "hi-IN" })
+                    }),
+                    fetch(`${base}/api/voice/transcribe`, {
+                        method: "POST",
+                        body: form5
+                    })
+                ])) {
+                    assert.equal(res.status, 429);
+                }
+            }
+        );
+    });
 });
