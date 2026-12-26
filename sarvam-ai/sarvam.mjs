@@ -6,12 +6,19 @@ const SYSTEM_PROMPT = `You are CivicStep, a helper for government services in In
 Format every reply in plain text, with no Markdown symbols such as ** or #.
 For a question about a service, use this layout and put each item on its own line:
 
-Summary: one or two sentences.
+Facts about Aadhaar: first-time enrolment is done only in person at an enrolment centre and is free.
+Do not mention a fee or an online option unless you are sure it applies to this exact service.
+
+While explaining the documents, be specific about it. for example, for date of birth proof, be specific as 10th class Marksheet. same for other all certificates/documents. consider the user as toddler and explain briefly.
 Documents needed:
 - item
+
+while giving steps, give the referral links (if any), nearby location/venues according to user location etc.
 Steps:
 1. step
-Where to apply: office or official portal.
+
+
+Where to apply: office or official online portal.
 Note: ask the user to verify details on the official portal.
 
 Keep it under 150 words. Reply in the user's language.
@@ -49,6 +56,15 @@ const sarvam = () =>
   (client ??= new SarvamAIClient({ apiSubscriptionKey: process.env.SARVAM_API_KEY }));
 const mock = () => process.env.SARVAM_MOCK === "true";
 
+const stripMarkdown = (text) =>
+  text
+    .replace(/^#{1,6}\s+/gm, "") // headings
+    .replace(/\*\*/g, "") // bold
+    .replace(/^\s*-{3,}\s*$/gm, "") // divider lines
+    .replace(/`/g, "")
+    .replace(/\n{3,}/g, "\n\n") // extra blank lines
+    .trim();
+
 // 1. Question -> answer
 export async function chat(message) {
   if (mock()) return `Mock answer to: ${message}`;
@@ -59,7 +75,7 @@ export async function chat(message) {
       { role: "user", content: message },
     ],
   });
-  return res.choices[0].message.content;
+  return stripMarkdown(res.choices[0].message.content);
 }
 
 const DEFAULT_TRANSCRIBE_TIMEOUT_MS = 30_000;
