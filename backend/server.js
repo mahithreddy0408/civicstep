@@ -12,6 +12,24 @@ const {
     AudioProbeError
 } = require("./audio-duration");
 const { evaluateEligibility } = require("./eligibility");
+const {
+    APPLICATION_SELECT,
+    SupabaseConfigError,
+    SupabaseAuthError,
+    SupabaseValidationError,
+    SupabaseRequestError,
+    isUuid,
+    isValidApplicationRow,
+    isValidDeletedRow,
+    getSupabaseConfig,
+    extractBearerToken,
+    getAuthenticatedUser,
+    supabaseRest,
+    validateCreateApplication,
+    validateUpdateApplication,
+    validateStageFilter,
+    mapApplicationRow
+} = require("./supabase");
 
 const MAX_AUDIO_DURATION_SECONDS = 30;
 const MAX_AUDIO_FILE_BYTES = 4 * 1024 * 1024;
@@ -737,6 +755,175 @@ app.post("/api/eligibility/check", (req, res) => {
         status: "success",
         data: outcome.data
     });
+});
+
+// MVP Application Tracker Persistence (Supabase PostgREST + RLS, zero service_role)
+function sendSupabaseError(res, error) {
+    if (
+        error instanceof SupabaseConfigError ||
+        error instanceof SupabaseAuthError ||
+        error instanceof SupabaseValidationError ||
+        error instanceof SupabaseRequestError
+    ) {
+        return res.status(error.statusCode).json({
+            status: "error",
+            message: error.message
+        });
+    }
+
+    console.error("Application storage error:", error?.code || error?.name || "UNKNOWN_ERROR");
+    return res.status(500).json({
+        status: "error",
+        message: "Internal server error."
+    });
+}
+
+async function authenticateApplicationRequest(req) {
+    getSupabaseConfig();
+    const accessToken = extractBearerToken(req.headers.authorization);
+    if (!accessToken) {
+        throw new SupabaseAuthError("Authentication required.");
+    }
+    const user = await getAuthenticatedUser(accessToken);
+    return { accessToken, user };
+}
+
+app.get("/api/applications", async (req, res) => {
+    try {
+        const { accessToken } = await authenticateApplicationRequest(req);
+        const stage = validateStageFilter(req.query?.stage);
+        const query = {
+            select: APPLICATION_SELECT,
+            order: "last_update.desc"
+        };
+        if (stage) {
+            query.stage = `eq.${stage}`;
+        }
+
+        const rows = await supabaseRest("applications", {
+            accessToken,
+            method: "GET",
+            query
+        });
+
+        if (!rows.every(isValidApplicationRow)) {
+            throw new SupabaseRequestError("Database request failed.", 502, "SUPABASE_INVALID_RESPONSE");
+        }
+
+        res.json({
+            status: "success",
+            data: rows.map(mapApplicationRow)
+        });
+    } catch (error) {
+        sendSupabaseError(res, error);
+    }
+});
+
+app.post("/api/applications", async (req, res) => {
+    try {
+        const { accessToken, user } = await authenticateApplicationRequest(req);
+        const payload = validateCreateApplication(req.body);
+        const rows = await supabaseRest("applications", {
+            accessToken,
+            method: "POST",
+            query: { select: APPLICATION_SELECT },
+            prefer: "return=representation",
+            body: {
+                ...payload,
+                user_id: user.id
+            }
+        });
+
+        const created = rows[0];
+        if (!isValidApplicationRow(created)) {
+            throw new SupabaseRequestError("Database request failed.", 502, "SUPABASE_INVALID_RESPONSE");
+        }
+
+        res.status(201).json({
+            status: "success",
+            data: mapApplicationRow(created)
+        });
+    } catch (error) {
+        sendSupabaseError(res, error);
+    }
+});
+
+app.patch("/api/applications/:id", async (req, res) => {
+    try {
+        const { accessToken } = await authenticateApplicationRequest(req);
+        const { id } = req.params;
+        if (!isUuid(id)) {
+            throw new SupabaseValidationError("Invalid application ID.");
+        }
+
+        const patch = validateUpdateApplication(req.body);
+        const rows = await supabaseRest("applications", {
+            accessToken,
+            method: "PATCH",
+            query: {
+                id: `eq.${id}`,
+                select: APPLICATION_SELECT
+            },
+            prefer: "return=representation",
+            body: patch
+        });
+
+        if (rows.length === 0) {
+            return res.status(404).json({
+                status: "error",
+                message: "Application not found."
+            });
+        }
+        const updated = rows[0];
+        if (!isValidApplicationRow(updated)) {
+            throw new SupabaseRequestError("Database request failed.", 502, "SUPABASE_INVALID_RESPONSE");
+        }
+
+        res.json({
+            status: "success",
+            data: mapApplicationRow(updated)
+        });
+    } catch (error) {
+        sendSupabaseError(res, error);
+    }
+});
+
+app.delete("/api/applications/:id", async (req, res) => {
+    try {
+        const { accessToken } = await authenticateApplicationRequest(req);
+        const { id } = req.params;
+        if (!isUuid(id)) {
+            throw new SupabaseValidationError("Invalid application ID.");
+        }
+
+        const rows = await supabaseRest("applications", {
+            accessToken,
+            method: "DELETE",
+            query: {
+                id: `eq.${id}`,
+                select: "id"
+            },
+            prefer: "return=representation"
+        });
+
+        if (rows.length === 0) {
+            return res.status(404).json({
+                status: "error",
+                message: "Application not found."
+            });
+        }
+        const deleted = rows[0];
+        if (!isValidDeletedRow(deleted)) {
+            throw new SupabaseRequestError("Database request failed.", 502, "SUPABASE_INVALID_RESPONSE");
+        }
+
+        res.json({
+            status: "success",
+            data: { id: deleted.id, deleted: true }
+        });
+    } catch (error) {
+        sendSupabaseError(res, error);
+    }
 });
 
 // Health check
