@@ -248,7 +248,7 @@ npm run typecheck --prefix frontend
 npm run build --prefix frontend
 ```
 
-Latest verified backend test run in this workspace: `100` tests, `12` suites — `99` passed, `0` failed, `1` skipped (POSIX `0700`/`0600` permissions test skipped on Windows).
+Latest verified backend test run on the tracked test files (`pr6-resolution`): `86` tests, `6` suites — `85` passed, `0` failed, `1` skipped (POSIX `0700`/`0600` permissions test skipped on Windows). Local working trees that include the untracked `backend/tests/seed.test.js` file will run `19` additional seed-validator tests (`105` total in that local tree); those `19` tests are not part of the pushed branch.
 
 ---
 
