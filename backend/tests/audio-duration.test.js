@@ -5,9 +5,13 @@ const { PassThrough } = require("node:stream");
 
 const {
     getAudioDurationSeconds,
+    getFfprobeBinary,
     AudioProbeTimeoutError,
     AudioProbeError
 } = require("../audio-duration");
+const fs = require("node:fs");
+const os = require("node:os");
+const path = require("node:path");
 
 function createFakeSpawn(handler) {
     const calls = [];
@@ -558,5 +562,64 @@ describe("getAudioDurationSeconds (FFprobe wrapper)", () => {
         assert.equal(calls[0].closed, true);
         assert.equal(calls[0].child.stdout.destroyed, true);
         assert.equal(calls[0].child.stderr.destroyed, true);
+    });
+
+    it("prefers explicit FFPROBE_PATH override, then bundled ffprobe, then PATH fallback", () => {
+        const origEnv = process.env.FFPROBE_PATH;
+        try {
+            process.env.FFPROBE_PATH = "/custom/ffprobe";
+            assert.equal(getFfprobeBinary(undefined, () => "/bundled/ffprobe"), "/custom/ffprobe");
+            assert.equal(getFfprobeBinary("/override/ffprobe", () => "/bundled/ffprobe"), "/override/ffprobe");
+
+            delete process.env.FFPROBE_PATH;
+            assert.equal(getFfprobeBinary(undefined, () => "/bundled/ffprobe"), "/bundled/ffprobe");
+            assert.equal(getFfprobeBinary(undefined, () => null), "ffprobe");
+
+            const resolvedDefault = getFfprobeBinary();
+            assert.ok(fs.existsSync(resolvedDefault), `bundled ffprobe missing at ${resolvedDefault}`);
+        } finally {
+            if (origEnv === undefined) {
+                delete process.env.FFPROBE_PATH;
+            } else {
+                process.env.FFPROBE_PATH = origEnv;
+            }
+        }
+    });
+
+    it("probes a real 1-second WAV using the bundled ffprobe binary", async () => {
+        const origEnv = process.env.FFPROBE_PATH;
+        const sampleRate = 16000;
+        const dataSize = sampleRate * 2;
+        const wav = Buffer.alloc(44 + dataSize);
+        wav.write("RIFF", 0);
+        wav.writeUInt32LE(36 + dataSize, 4);
+        wav.write("WAVE", 8);
+        wav.write("fmt ", 12);
+        wav.writeUInt32LE(16, 16);
+        wav.writeUInt16LE(1, 20);
+        wav.writeUInt16LE(1, 22);
+        wav.writeUInt32LE(sampleRate, 24);
+        wav.writeUInt32LE(sampleRate * 2, 28);
+        wav.writeUInt16LE(2, 32);
+        wav.writeUInt16LE(16, 34);
+        wav.write("data", 36);
+        wav.writeUInt32LE(dataSize, 40);
+
+        const tmpWav = path.join(os.tmpdir(), `civicstep-ffprobe-test-${Date.now()}.wav`);
+        fs.writeFileSync(tmpWav, wav);
+        delete process.env.FFPROBE_PATH;
+        try {
+            const duration = await getAudioDurationSeconds(tmpWav, "audio/wav");
+            assert.equal(duration, 1);
+        } finally {
+            if (origEnv === undefined) {
+                delete process.env.FFPROBE_PATH;
+            } else {
+                process.env.FFPROBE_PATH = origEnv;
+            }
+            if (fs.existsSync(tmpWav)) {
+                fs.unlinkSync(tmpWav);
+            }
+        }
     });
 });

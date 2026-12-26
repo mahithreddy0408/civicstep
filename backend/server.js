@@ -14,6 +14,7 @@ const {
 const { evaluateEligibility } = require("./eligibility");
 
 const MAX_AUDIO_DURATION_SECONDS = 30;
+const MAX_AUDIO_FILE_BYTES = 4 * 1024 * 1024;
 const MAX_TRANSLATION_LABELS = 50;
 const MAX_TRANSLATION_LABEL_LENGTH = 500;
 
@@ -293,7 +294,7 @@ const upload = multer({
         fields: 2,
         parts: 3,
         fieldSize: 8 * 1024,
-        fileSize: 10 * 1024 * 1024
+        fileSize: MAX_AUDIO_FILE_BYTES
     },
     fileFilter: (req, file, callback) => {
         const type = file.mimetype.split(";")[0].toLowerCase();
@@ -535,7 +536,7 @@ const storageErrorCodes = new Set([
 ]);
 
 const multerLimitMessages = {
-    LIMIT_FILE_SIZE: { status: 413, message: "Audio file exceeds the 10 MB limit." },
+    LIMIT_FILE_SIZE: { status: 413, message: "Audio file exceeds the 4 MB limit." },
     LIMIT_FILE_COUNT: { status: 400, message: "Only one audio file is allowed." },
     LIMIT_FIELD_COUNT: { status: 400, message: "Too many form fields." },
     LIMIT_PART_COUNT: { status: 400, message: "Too many multipart parts." },

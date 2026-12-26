@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "index.js": {
+      "includeFiles": "node_modules/@ffprobe-installer/linux-x64/**"
+    }
+  }
+}

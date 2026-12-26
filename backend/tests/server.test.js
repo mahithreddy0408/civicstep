@@ -1191,6 +1191,23 @@ describe("CivicStep backend HTTP integration (mocked FFprobe & Sarvam)", () => {
                 const eligBadBody = await eligBad.json();
                 assert.equal(eligBad.status, 400);
                 assert.equal(eligBadBody.status, "error");
+
+                // Rejects audio uploads exceeding the 4 MB serverless-safe limit
+                const oversized = Buffer.alloc(4 * 1024 * 1024 + 1, 0);
+                const oversizedForm = new FormData();
+                oversizedForm.append(
+                    "audio",
+                    new Blob([oversized], { type: "audio/wav" }),
+                    "too-large.wav"
+                );
+                const bigRes = await fetch(`${base}/api/voice/transcribe`, {
+                    method: "POST",
+                    body: oversizedForm
+                });
+                const bigBody = await bigRes.json();
+                assert.equal(bigRes.status, 413);
+                assert.equal(bigBody.status, "error");
+                assert.equal(bigBody.message, "Audio file exceeds the 4 MB limit.");
             }
         );
     });

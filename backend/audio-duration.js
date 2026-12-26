@@ -36,10 +36,26 @@ function getProbeTimeoutMs(override) {
     return Number.isFinite(value) && value > 0 ? value : DEFAULT_PROBE_TIMEOUT_MS;
 }
 
-function getFfprobeBinary(override) {
+function getBundledFfprobePath() {
+    try {
+        const bundled = require("@ffprobe-installer/ffprobe");
+        if (bundled && typeof bundled.path === "string" && bundled.path.trim()) {
+            return bundled.path.trim();
+        }
+    } catch {
+        // Fall back to system PATH ffprobe when the bundled platform binary is unavailable.
+    }
+    return null;
+}
+
+function getFfprobeBinary(override, bundledLoader = getBundledFfprobePath) {
     const configured = override ?? process.env.FFPROBE_PATH;
     if (typeof configured === "string" && configured.trim()) {
         return configured.trim();
+    }
+    const bundled = bundledLoader();
+    if (typeof bundled === "string" && bundled.trim()) {
+        return bundled.trim();
     }
     return "ffprobe";
 }
@@ -643,6 +659,7 @@ async function getAudioDurationSeconds(filePath, _mimeType, options = {}) {
 
 module.exports = {
     getAudioDurationSeconds,
+    getFfprobeBinary,
     AudioProbeTimeoutError,
     AudioProbeError
 };
