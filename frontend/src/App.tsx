@@ -17,7 +17,6 @@ const ServicesPage = lazy(() =>
 const SchemesPage = lazy(() =>
   import('@/pages/SchemesPage').then((m) => ({ default: m.SchemesPage }))
 );
-const VoicePage = lazy(() => import('@/pages/VoicePage').then((m) => ({ default: m.VoicePage })));
 const DocScanPage = lazy(() =>
   import('@/pages/DocScanPage').then((m) => ({ default: m.DocScanPage }))
 );
@@ -62,7 +61,6 @@ export default function App() {
           <Route index element={<HomePage />} />
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/schemes" element={<SchemesPage />} />
-          <Route path="/voice" element={<VoicePage />} />
           <Route path="/docscan" element={<DocScanPage />} />
           <Route path="/office-ready" element={<OfficeReadyPage />} />
           <Route path="/form-helper" element={<FormHelperPage />} />
