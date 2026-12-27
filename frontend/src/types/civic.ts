@@ -185,16 +185,22 @@ export interface TranslationDictionary {
     schemes: string;
     voice: string;
     docscan: string;
+    checklist: string;
     officeReady: string;
     formHelper: string;
     copilot: string;
     tracker: string;
+    renewals: string;
+    offices: string;
+    family: string;
+    digilocker: string;
     insights: string;
   };
   groups: {
-    journey: string;
-    prep: string;
-    admin: string;
+    explore: string;
+    documents: string;
+    household: string;
+    overview: string;
   };
   auth: {
     signIn: string;

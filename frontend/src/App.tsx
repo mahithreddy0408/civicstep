@@ -14,14 +14,23 @@ const HomePage = lazy(() => import('@/pages/HomePage').then((m) => ({ default: m
 const ServicesPage = lazy(() =>
   import('@/pages/ServicesPage').then((m) => ({ default: m.ServicesPage }))
 );
-const SchemesPage = lazy(() =>
-  import('@/pages/SchemesPage').then((m) => ({ default: m.SchemesPage }))
-);
 const DocScanPage = lazy(() =>
   import('@/pages/DocScanPage').then((m) => ({ default: m.DocScanPage }))
 );
-const OfficeReadyPage = lazy(() =>
-  import('@/pages/OfficeReadyPage').then((m) => ({ default: m.OfficeReadyPage }))
+const ChecklistPage = lazy(() =>
+  import('@/pages/ChecklistPage').then((m) => ({ default: m.ChecklistPage }))
+);
+const RenewalAlertsPage = lazy(() =>
+  import('@/pages/RenewalAlertsPage').then((m) => ({ default: m.RenewalAlertsPage }))
+);
+const OfficeLocatorPage = lazy(() =>
+  import('@/pages/OfficeLocatorPage').then((m) => ({ default: m.OfficeLocatorPage }))
+);
+const FamilyProfilesPage = lazy(() =>
+  import('@/pages/FamilyProfilesPage').then((m) => ({ default: m.FamilyProfilesPage }))
+);
+const DigiLockerGuidePage = lazy(() =>
+  import('@/pages/DigiLockerGuidePage').then((m) => ({ default: m.DigiLockerGuidePage }))
 );
 const FormHelperPage = lazy(() =>
   import('@/pages/FormHelperPage').then((m) => ({ default: m.FormHelperPage }))
@@ -60,9 +69,12 @@ export default function App() {
         >
           <Route index element={<HomePage />} />
           <Route path="/services" element={<ServicesPage />} />
-          <Route path="/schemes" element={<SchemesPage />} />
           <Route path="/docscan" element={<DocScanPage />} />
-          <Route path="/office-ready" element={<OfficeReadyPage />} />
+          <Route path="/checklist" element={<ChecklistPage />} />
+          <Route path="/digilocker" element={<DigiLockerGuidePage />} />
+          <Route path="/renewals" element={<RenewalAlertsPage />} />
+          <Route path="/offices" element={<OfficeLocatorPage />} />
+          <Route path="/family" element={<FamilyProfilesPage />} />
           <Route path="/form-helper" element={<FormHelperPage />} />
           <Route path="/tracker" element={<TrackerPage />} />
           <Route path="/insights" element={<InsightsPage />} />

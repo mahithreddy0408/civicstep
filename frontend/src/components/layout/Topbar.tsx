@@ -1,4 +1,4 @@
-import { Globe, Menu, Moon, ShieldAlert, Sun, Wifi, WifiOff } from 'lucide-react';
+import { Globe, Menu, Moon, PanelLeft, Search, Sun, Wifi, WifiOff } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import { SUPPORTED_LOCALES } from '@/data/locales';
 import type { LocaleCode } from '@/types/civic';
@@ -6,9 +6,17 @@ import { BrandLogo, TogglePill } from '@/components/ui';
 
 export interface TopbarProps {
   onOpenMobileMenu: () => void;
+  onOpenCommand?: () => void;
+  sidebarPinned?: boolean;
+  onToggleSidebar?: () => void;
 }
 
-export function Topbar({ onOpenMobileMenu }: TopbarProps) {
+export function Topbar({
+  onOpenMobileMenu,
+  onOpenCommand,
+  sidebarPinned,
+  onToggleSidebar,
+}: TopbarProps) {
   const {
     theme,
     toggleTheme,
@@ -23,7 +31,7 @@ export function Topbar({ onOpenMobileMenu }: TopbarProps) {
   } = useApp();
 
   return (
-    <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur supports-[backdrop-filter]:bg-[var(--surface)]/80 no-print">
+    <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--surface-chrome)]/95 backdrop-blur supports-[backdrop-filter]:bg-[var(--surface-chrome)]/85 no-print">
       {/* Main toolbar */}
       <div className="flex min-h-[var(--topbar-height)] items-center justify-between gap-2 px-3 py-2 sm:px-5">
         <div className="flex items-center gap-2.5 min-w-0 flex-1">
@@ -36,10 +44,33 @@ export function Topbar({ onOpenMobileMenu }: TopbarProps) {
             <Menu className="h-4 w-4" />
           </button>
 
-          <div className="hidden xl:flex min-w-0 max-w-md items-center gap-1.5 rounded-full bg-[var(--surface-subtle)] px-3 py-1 text-[11px] font-medium text-[var(--muted)] border border-[var(--border)]">
-            <ShieldAlert className="h-3.5 w-3.5 shrink-0 text-[var(--brand-teal)]" />
-            <span className="truncate">{t.govNotice}</span>
-          </div>
+          {onToggleSidebar && (
+            <button
+              type="button"
+              onClick={onToggleSidebar}
+              title={sidebarPinned ? 'Collapse sidebar (hover to open)' : 'Pin sidebar open'}
+              aria-label={sidebarPinned ? 'Collapse sidebar' : 'Pin sidebar open'}
+              className="hidden lg:inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] text-[var(--muted)] hover:border-[var(--border-strong)] hover:text-[var(--text)] transition cursor-pointer"
+            >
+              <PanelLeft className={`h-4 w-4 ${sidebarPinned ? 'text-[var(--brand-teal)]' : ''}`} />
+            </button>
+          )}
+
+          {onOpenCommand && (
+            <button
+              type="button"
+              onClick={onOpenCommand}
+              className="hidden md:inline-flex h-8 w-56 items-center justify-between gap-2 rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] px-3 text-xs text-[var(--muted)] hover:border-[var(--brand-teal)] hover:text-[var(--text)] transition cursor-pointer"
+            >
+              <span className="inline-flex items-center gap-1.5 truncate">
+                <Search className="h-3.5 w-3.5 text-[var(--brand-teal)]" />
+                <span>Quick jump...</span>
+              </span>
+              <kbd className="rounded border border-[var(--border-strong)] bg-[var(--surface)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--muted-subtle)]">
+                Ctrl K
+              </kbd>
+            </button>
+          )}
 
           <div className="flex items-center gap-2 lg:hidden">
             <BrandLogo size="sm" />
@@ -106,12 +137,6 @@ export function Topbar({ onOpenMobileMenu }: TopbarProps) {
             <span>{isOnline ? t.online : t.offline}</span>
           </span>
         </div>
-      </div>
-
-      {/* Compact .gov.in notice on smaller screens */}
-      <div className="flex xl:hidden items-center gap-1.5 border-t border-[var(--border)] bg-[var(--surface-subtle)]/70 px-4 py-1 text-[11px] text-[var(--muted)]">
-        <ShieldAlert className="h-3 w-3 shrink-0 text-[var(--brand-teal)]" />
-        <span className="truncate">{t.govNotice}</span>
       </div>
     </header>
   );
