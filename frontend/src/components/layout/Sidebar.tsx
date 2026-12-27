@@ -117,7 +117,7 @@ export function Sidebar({ onNavigate, onCloseMobile }: SidebarProps) {
               <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--brand-navy)] text-[11px] font-bold text-white">
                 {initials}
               </div>
-              <div className="min-w-0">
+              <div className="min-w-0" data-no-translate>
                 <div className="truncate text-xs font-semibold text-[var(--text)]">
                   {user.fullName}
                 </div>

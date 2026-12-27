@@ -29,7 +29,7 @@ export function ListenButton({
     try {
       await voiceService.speak(text, locale);
     } finally {
-      window.setTimeout(() => setSpeaking(false), 1800);
+      setSpeaking(false);
     }
   }
 

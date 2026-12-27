@@ -6,8 +6,6 @@ import {
   Home,
   LayoutGrid,
   ListChecks,
-  MessageSquareText,
-  Mic,
   Sparkles,
   type LucideIcon,
 } from 'lucide-react';
@@ -34,7 +32,6 @@ export const NAV_GROUPS: NavGroupConfig[] = [
       { path: '/', labelKey: 'home', icon: Home },
       { path: '/services', labelKey: 'services', icon: LayoutGrid },
       { path: '/schemes', labelKey: 'schemes', icon: Sparkles },
-      { path: '/voice', labelKey: 'voice', icon: Mic },
       { path: '/docscan', labelKey: 'docscan', icon: FileSearch },
     ],
   },
@@ -43,7 +40,6 @@ export const NAV_GROUPS: NavGroupConfig[] = [
     items: [
       { path: '/office-ready', labelKey: 'officeReady', icon: ClipboardCheck },
       { path: '/form-helper', labelKey: 'formHelper', icon: FileText },
-      { path: '/copilot', labelKey: 'copilot', icon: MessageSquareText },
       { path: '/tracker', labelKey: 'tracker', icon: ListChecks },
     ],
   },

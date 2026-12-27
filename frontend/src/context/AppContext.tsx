@@ -16,6 +16,7 @@ import type {
 } from '@/types/civic';
 import { DEFAULT_LOCALE, isLocaleCode, LOCALE_MAP } from '@/data/locales';
 import { getTranslation } from '@/data/translations';
+import { usePageTranslation } from '@/hooks/usePageTranslation';
 
 const THEME_KEY = 'civicstep_theme';
 const LOCALE_KEY = 'civicstep_locale';
@@ -170,6 +171,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
+  usePageTranslation(locale);
+
   const setTheme = useCallback((next: ThemeMode) => setThemeState(next), []);
   const toggleTheme = useCallback(
     () => setThemeState((prev) => (prev === 'light' ? 'dark' : 'light')),
@@ -205,7 +208,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       locale,
       localeInfo: LOCALE_MAP[locale],
       setLocale,
-      t: getTranslation(locale),
+      // English is the source text; usePageTranslation translates the whole page
+      t: getTranslation('en-IN'),
       plainWords,
       setPlainWords,
       togglePlainWords,

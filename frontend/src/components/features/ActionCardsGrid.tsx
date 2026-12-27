@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, LayoutGrid, Mic, Sparkles } from 'lucide-react';
+import { ArrowRight, LayoutGrid, Sparkles } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import { Card, ListenButton } from '@/components/ui';
 
@@ -31,17 +31,6 @@ export function ActionCardsGrid() {
       topBar: 'from-[#2d7867] to-[#3fa58f]',
       accent: 'bg-[var(--brand-teal-soft)] text-[var(--brand-teal)] ring-1 ring-[var(--brand-teal)]/15',
     },
-    {
-      to: '/voice',
-      icon: Mic,
-      title: t.home.actionAskVoice,
-      description: plainWords
-        ? 'Speak in your own language to ask what papers you need.'
-        : 'Talk to Sahaya Voice in any of 11 Indian languages.',
-      cta: 'Launch voice',
-      topBar: 'from-[#1d4ed8] to-[#3b82f6]',
-      accent: 'bg-[var(--info-soft)] text-[var(--info)] ring-1 ring-[var(--info)]/15',
-    },
   ];
 
   return (
@@ -52,7 +41,7 @@ export function ActionCardsGrid() {
         </h2>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {actions.map((action, index) => {
           const Icon = action.icon;
           return (

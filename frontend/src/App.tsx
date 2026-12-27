@@ -17,7 +17,6 @@ const ServicesPage = lazy(() =>
 const SchemesPage = lazy(() =>
   import('@/pages/SchemesPage').then((m) => ({ default: m.SchemesPage }))
 );
-const VoicePage = lazy(() => import('@/pages/VoicePage').then((m) => ({ default: m.VoicePage })));
 const DocScanPage = lazy(() =>
   import('@/pages/DocScanPage').then((m) => ({ default: m.DocScanPage }))
 );
@@ -26,9 +25,6 @@ const OfficeReadyPage = lazy(() =>
 );
 const FormHelperPage = lazy(() =>
   import('@/pages/FormHelperPage').then((m) => ({ default: m.FormHelperPage }))
-);
-const CoPilotPage = lazy(() =>
-  import('@/pages/CoPilotPage').then((m) => ({ default: m.CoPilotPage }))
 );
 const TrackerPage = lazy(() =>
   import('@/pages/TrackerPage').then((m) => ({ default: m.TrackerPage }))
@@ -65,11 +61,9 @@ export default function App() {
           <Route index element={<HomePage />} />
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/schemes" element={<SchemesPage />} />
-          <Route path="/voice" element={<VoicePage />} />
           <Route path="/docscan" element={<DocScanPage />} />
           <Route path="/office-ready" element={<OfficeReadyPage />} />
           <Route path="/form-helper" element={<FormHelperPage />} />
-          <Route path="/copilot" element={<CoPilotPage />} />
           <Route path="/tracker" element={<TrackerPage />} />
           <Route path="/insights" element={<InsightsPage />} />
         </Route>
