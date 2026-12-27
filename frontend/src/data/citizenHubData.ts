@@ -342,6 +342,70 @@ export const DIGILOCKER_GUIDES: DigiLockerDocGuide[] = [
   },
 ];
 
+export const CHECKLIST_STORAGE_KEY = 'civicstep_saved_checklists_v1';
+export const RENEWAL_STORAGE_KEY = 'civicstep_renewal_alerts_v1';
+export const DIGILOCKER_FETCHED_KEY = 'civicstep_digilocker_fetched_v1';
+
+export interface SavedChecklistSummary {
+  id: string;
+  templateId: string;
+  title: string;
+  plainTitle: string;
+  ownerName?: string;
+  updatedAt: string;
+  items: Array<{ id: string; checked: boolean }>;
+}
+
+export function loadSavedChecklistSummaries(): SavedChecklistSummary[] {
+  try {
+    const raw = window.localStorage.getItem(CHECKLIST_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as SavedChecklistSummary[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function loadRenewalRecords(): RenewalRecord[] {
+  try {
+    const raw = window.localStorage.getItem(RENEWAL_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as RenewalRecord[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function loadFetchedDigiLockerIds(): string[] {
+  try {
+    const raw = window.localStorage.getItem(DIGILOCKER_FETCHED_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as string[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function daysUntilDate(dateStr: string): number {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const target = new Date(`${dateStr}T00:00:00`);
+  return Math.ceil((target.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+}
+
+export function isChecklistLabelInDigiLocker(label: string, fetchedIds: string[]): boolean {
+  if (fetchedIds.length === 0) return false;
+  const lower = label.toLowerCase();
+  return DIGILOCKER_GUIDES.some(
+    (doc) =>
+      fetchedIds.includes(doc.id) &&
+      doc.keywords.some((kw) => kw.length >= 3 && lower.includes(kw))
+  );
+}
+
 export function buildGoogleMapsUrl(officeQuery: string, location: string): string {
   const full = location.trim() ? `${officeQuery} near ${location.trim()}` : `${officeQuery} near me`;
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(full)}`;

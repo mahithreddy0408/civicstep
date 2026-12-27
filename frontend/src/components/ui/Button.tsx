@@ -14,10 +14,10 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    'bg-[var(--brand-navy)] text-white hover:bg-[var(--brand-navy-hover)] border border-transparent shadow-[var(--shadow-xs)]',
-  teal: 'bg-[var(--brand-teal)] text-white hover:bg-[var(--brand-teal-hover)] border border-transparent shadow-[var(--shadow-xs)]',
+    'bg-[var(--brand-navy)] text-white hover:bg-[var(--brand-navy-hover)] border border-transparent [box-shadow:var(--shadow-xs),inset_0_1px_0_rgba(255,255,255,0.16)]',
+  teal: 'bg-[var(--brand-teal)] text-white hover:bg-[var(--brand-teal-hover)] border border-transparent [box-shadow:var(--shadow-xs),inset_0_1px_0_rgba(255,255,255,0.18)]',
   secondary:
-    'bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-subtle)]',
+    'bg-[var(--surface)] text-[var(--text)] border border-[var(--border-strong)]/80 hover:border-[var(--brand-teal)]/50 hover:bg-[var(--surface-subtle)] shadow-[var(--shadow-xs)]',
   ghost:
     'bg-transparent text-[var(--muted)] border border-transparent hover:bg-[var(--surface-subtle)] hover:text-[var(--text)]',
   danger:
@@ -50,7 +50,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       ref={ref}
       type={type}
       disabled={disabled || loading}
-      className={`inline-flex items-center justify-center font-medium transition duration-150 select-none cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed whitespace-nowrap ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
+      className={`inline-flex items-center justify-center font-semibold tracking-[-0.005em] transition-all duration-150 active:scale-[0.98] select-none cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed whitespace-nowrap ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
       {...rest}
     >
       {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : leftIcon}

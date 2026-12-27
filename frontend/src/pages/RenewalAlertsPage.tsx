@@ -369,12 +369,35 @@ export function RenewalAlertsPage() {
                 <option value="Other">Other</option>
               </select>
             </label>
-            <Input
-              label="Owner (Family member)"
-              placeholder="Self, Dad, Mom..."
-              value={ownerName}
-              onChange={(e) => setOwnerName(e.target.value)}
-            />
+            {familyMembers.length > 0 ? (
+              <label className="block space-y-1.5">
+                <span className="text-xs font-medium text-[var(--text)]">Owner (Family member)</span>
+                <select
+                  value={ownerName}
+                  onChange={(e) => setOwnerName(e.target.value)}
+                  className="h-10 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 text-sm text-[var(--text)]"
+                >
+                  <option value="Self">Self</option>
+                  {familyMembers.map((m) => (
+                    <option key={m.id} value={m.name}>
+                      {m.name} ({m.relation})
+                    </option>
+                  ))}
+                  {ownerName &&
+                    ownerName !== 'Self' &&
+                    !familyMembers.some((m) => m.name === ownerName) && (
+                      <option value={ownerName}>{ownerName}</option>
+                    )}
+                </select>
+              </label>
+            ) : (
+              <Input
+                label="Owner (Family member)"
+                placeholder="Self, Dad, Mom..."
+                value={ownerName}
+                onChange={(e) => setOwnerName(e.target.value)}
+              />
+            )}
           </div>
           <Input
             label="Expiry / Renewal date"

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, CheckSquare, LayoutGrid } from 'lucide-react';
+import { ArrowRight, CheckSquare, LayoutGrid, MapPin, ShieldCheck } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import { Card, ListenButton } from '@/components/ui';
 
@@ -11,10 +11,10 @@ export function ActionCardsGrid() {
     {
       to: '/services',
       icon: LayoutGrid,
-      title: t.home.actionFindService,
+      title: 'Public Services',
       description: plainWords
-        ? 'Search easy step-by-step guides for Aadhaar, certificates, and bills.'
-        : 'Browse essential government services with fees, timelines, and required documents.',
+        ? 'Search easy guides for Aadhaar, certificates, and bills.'
+        : 'Browse government services with fees, timelines, and required docs.',
       cta: 'Browse services',
       topBar: 'from-[#112e53] to-[#2b5b99]',
       accent:
@@ -23,12 +23,35 @@ export function ActionCardsGrid() {
     {
       to: '/checklist',
       icon: CheckSquare,
-      title: 'Prepare a checklist',
+      title: 'Document Checklist',
       description: plainWords
-        ? 'Search any document and tick off what you need to carry before going.'
-        : 'Search a government document or service and build a ready-to-share checklist.',
+        ? 'Pick any document and tick off what you need to carry.'
+        : 'Search a document, add custom items, print, or share on WhatsApp.',
       cta: 'Open checklist',
       topBar: 'from-[#2d7867] to-[#3fa58f]',
+      accent: 'bg-[var(--brand-teal-soft)] text-[var(--brand-teal)] ring-1 ring-[var(--brand-teal)]/15',
+    },
+    {
+      to: '/offices',
+      icon: MapPin,
+      title: 'Find a Center',
+      description: plainWords
+        ? 'Locate nearby Aadhaar, Passport, RTO, or MeeSeva offices.'
+        : 'Google Maps directions, timings, and visit tips for local centers.',
+      cta: 'Find nearby',
+      topBar: 'from-[#1e4a7a] to-[#3a75b5]',
+      accent:
+        'bg-[var(--brand-navy-soft)] text-[var(--brand-navy)] dark:text-[#93c5fd] ring-1 ring-[var(--brand-navy)]/10',
+    },
+    {
+      to: '/digilocker',
+      icon: ShieldCheck,
+      title: 'DigiLocker Guide',
+      description: plainWords
+        ? 'See which papers you can get on your phone without visiting.'
+        : 'Check which documents are instant digital vs. require a visit.',
+      cta: 'Check wallet',
+      topBar: 'from-[#246153] to-[#3fa58f]',
       accent: 'bg-[var(--brand-teal-soft)] text-[var(--brand-teal)] ring-1 ring-[var(--brand-teal)]/15',
     },
   ];
@@ -41,17 +64,17 @@ export function ActionCardsGrid() {
         </h2>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         {actions.map((action, index) => {
           const Icon = action.icon;
           return (
             <motion.div
               key={action.to}
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{
-                duration: 0.28,
-                delay: 0.08 + index * 0.06,
+                duration: 0.26,
+                delay: 0.06 + index * 0.05,
                 ease: [0.22, 1, 0.36, 1],
               }}
               whileHover={{ y: -3 }}
@@ -60,12 +83,12 @@ export function ActionCardsGrid() {
               <Card className="relative h-full overflow-hidden flex flex-col justify-between gap-4 hover:border-[var(--border-strong)] hover:shadow-[var(--shadow-md)] transition-all">
                 <div
                   aria-hidden="true"
-                  className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${action.topBar} opacity-80 group-hover:opacity-100 transition-opacity`}
+                  className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${action.topBar} opacity-85 group-hover:opacity-100 transition-opacity`}
                 />
                 <div className="space-y-3 pt-1">
                   <div className="flex items-start justify-between gap-2">
                     <div
-                      className={`flex h-11 w-11 items-center justify-center rounded-xl transition-transform duration-200 group-hover:scale-105 ${action.accent}`}
+                      className={`flex h-10 w-10 items-center justify-center rounded-xl transition-transform duration-200 group-hover:scale-105 ${action.accent}`}
                     >
                       <Icon className="h-5 w-5" />
                     </div>

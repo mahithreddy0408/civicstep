@@ -29,7 +29,9 @@ import { useApp } from '@/context/AppContext';
 import {
   buildSmsShareUrl,
   buildWhatsAppShareUrl,
+  isChecklistLabelInDigiLocker,
   loadFamilyProfiles,
+  loadFetchedDigiLockerIds,
   type FamilyMember,
 } from '@/data/citizenHubData';
 import {
@@ -117,7 +119,8 @@ export function ChecklistPage() {
   const [searchParams] = useSearchParams();
   const [savedList, setSavedList] = useState<SavedChecklist[]>(loadSavedChecklists);
   const [familyMembers] = useState<FamilyMember[]>(loadFamilyProfiles);
-  const [activeId, setActiveId] = useState<string | null>(null);
+  const [digiLockerIds] = useState<string[]>(loadFetchedDigiLockerIds);
+  const [activeId, setActiveId] = useState<string | null>(() => searchParams.get('open'));
   const [query, setQuery] = useState(() => searchParams.get('q') ?? '');
   const [category, setCategory] = useState<string>('All');
   const [filterMode, setFilterMode] = useState<FilterMode>('all');
@@ -581,7 +584,15 @@ export function ChecklistPage() {
                               </div>
                             </button>
 
-                            <div className="flex items-center gap-2 shrink-0">
+                            <div className="flex items-center gap-2 shrink-0 flex-wrap justify-end">
+                              {isChecklistLabelInDigiLocker(item.label, digiLockerIds) && (
+                                <Badge tone="success">
+                                  <span className="inline-flex items-center gap-1">
+                                    <ShieldCheck className="h-3 w-3" />
+                                    DigiLocker
+                                  </span>
+                                </Badge>
+                              )}
                               <Badge tone={item.checked ? 'teal' : item.required ? 'warning' : 'neutral'}>
                                 {item.checked ? 'Ready' : item.required ? 'Required' : 'Optional'}
                               </Badge>

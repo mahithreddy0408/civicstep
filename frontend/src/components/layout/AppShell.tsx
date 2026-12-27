@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Sidebar } from './Sidebar';
 import { Topbar } from './Topbar';
 import { MobileDrawer } from './MobileDrawer';
+import { CommandPalette } from '@/components/features/CommandPalette';
 
 const SIDEBAR_PIN_KEY = 'civicstep_sidebar_pinned_v1';
 
@@ -21,7 +22,19 @@ export function AppShell({ children }: AppShellProps) {
     }
   });
   const [hovered, setHovered] = useState(false);
+  const [commandOpen, setCommandOpen] = useState(false);
   const location = useLocation();
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setCommandOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   useEffect(() => {
     try {
@@ -73,6 +86,7 @@ export function AppShell({ children }: AppShellProps) {
       <div className="flex min-w-0 flex-1 flex-col">
         <Topbar
           onOpenMobileMenu={() => setMobileOpen(true)}
+          onOpenCommand={() => setCommandOpen(true)}
           sidebarPinned={pinned}
           onToggleSidebar={togglePin}
         />
@@ -91,6 +105,8 @@ export function AppShell({ children }: AppShellProps) {
           </AnimatePresence>
         </main>
       </div>
+
+      <CommandPalette open={commandOpen} onClose={() => setCommandOpen(false)} />
     </div>
   );
 }

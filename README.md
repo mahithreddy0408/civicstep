@@ -1,13 +1,13 @@
-# CivicStep
+# CivicStep (Enhanced v2)
 
-Multilingual civic guidance MVP built for the Sarvam AI Hackathon to help citizens navigate Indian government services, check preliminary scheme eligibility, verify document readiness locally, ask questions in 11 Indian languages, and track applications.
+Multilingual civic guidance platform built for the Sarvam AI Hackathon to help citizens navigate Indian government services, prepare & share document checklists, track expiry/renewals, locate nearby centers, check DigiLocker readiness, manage family profiles, verify document clarity locally, and ask questions in 11 Indian languages.
 
-- **Frontend (v1):** https://civicstep-v1.vercel.app
+- **Frontend:** https://civicstep-v1.vercel.app
 - **Backend API:** https://civicstep-xi.vercel.app
 - **UI Prototype (reference):** https://civicstep-prototype.vercel.app
-- **Repository branch:** `pr6-resolution`
+- **Repository branch:** `main` (v2 Enhanced; backup snapshot preserved on `feature/checklist`)
 
-> **Status note:** CivicStep is a hackathon MVP, not a production government platform. Catalog seed data is draft-only, eligibility results are demo estimates, and live Supabase database connectivity for the deployed backend is still pending configuration and authenticated verification.
+> **Status note:** CivicStep is a hackathon project, not an official government portal. Catalog seed data is draft-only, and client-side features (Checklists, DigiLocker progress, Expiry & Renewals, Family Profiles, DocScan) store data 100% locally in the browser with zero document uploads.
 
 ---
 
@@ -23,20 +23,32 @@ Citizens frequently face fragmented portals, unfamiliar bureaucratic acronyms, l
 
 ---
 
-## 2. MVP Features
+## 2. Enhanced v2 Features
 
-| Feature | Current Status | Notes |
+### Navigation & Design System
+- **Redesigned Task-Based Sidebar:** Regrouped into **Explore** (`Home`, `Public Services`, `Form Helper`), **My Documents** (`Checklist`, `DocScan`, `DigiLocker Guide`, `Expiry & Renewals`), **Household & Tracking** (`Family Profiles`, `Find a Center`, `Status Tracker`), and **Overview** (`Insights`, hidden in Simple Mode).
+- **Hover-to-Expand + Pin Toggle Sidebar:** Compact `68px` icon rail by default that smoothly expands on hover and includes a pin/collapse toggle in both the sidebar header and topbar (persisted in `localStorage`).
+- **Quick Jump Command Palette (`Ctrl+K` / `Cmd+K`):** Keyboard-first launcher accessible globally or from the Topbar to jump straight to any page, document checklist, or local center.
+- **Refined Soft Slate Mist Light Theme & Dark Mode:** Layered `#e4ebf2` canvas, `#f0f4f8` chrome, crisp elevated `#fcfdfe` cards with inner specular highlights, refined badges, tactile buttons, and subtle custom scrollbars.
+- **Home Page Personal Hub:** Dynamic strip below Quick Actions that surfaces active checklist progress, upcoming/expired renewal badges, DigiLocker wallet readiness, and saved family profiles.
+
+### Citizen Features
+
+| Feature | Route / Status | Notes |
 | --- | --- | --- |
-| **Multilingual React UI (13 routes)** | Implemented & built | 3 auth routes (`/login`, `/signup`, `/forgot-password`) and 10 app routes (`/`, `/services`, `/schemes`, `/voice`, `/docscan`, `/office-ready`, `/form-helper`, `/copilot`, `/tracker`, `/insights`). |
-| **CoPilot Chat** | Implemented | Calls `POST /api/assistant/chat` (`{ message }` → `data.reply`) with local fallback answers. |
-| **Voice Assistant (`VoicePage`)** | Implemented | Uses browser Speech Recognition → `POST /api/assistant/chat` → `POST /api/voice/speak` (`voiceService.speak()`), with browser speech synthesis fallback. |
-| **Audio Transcription API (STT)** | Implemented & mock-verified on Vercel | `POST /api/voice/transcribe` validates duration (`<= 30s`, `<= 4 MB`) using bundled FFprobe and invokes Sarvam STT (or returns mock transcript under `SARVAM_MOCK=true`). Not yet wired into `VoicePage.tsx` (`voiceService.transcribeBlob()` still targets legacy `/api/stt`). |
-| **UI Translation API** | Implemented | `POST /api/assistant/translate-ui` with LRU+TTL cache and in-flight deduplication in `sarvam-ai/sarvam.mjs`. |
-| **Demo Eligibility Evaluator** | Implemented | `POST /api/eligibility/check` runs pure server-side evaluation across 6 unverified demo schemes with explicit disclaimers. |
-| **Local-Only DocScan** | Implemented | Runs client-side in the browser; no documents are uploaded to the server. |
-| **Application Tracker UI** | Local-only | `frontend/src/pages/TrackerPage.tsx` currently persists to `localStorage` (`civicstep_tracker_records`). |
-| **Application Tracker Backend APIs** | Implemented (mock-tested) | `GET/POST /api/applications` and `PATCH/DELETE /api/applications/:id` forward caller Bearer JWTs to Supabase PostgREST. Live deployed env vars and authenticated DB testing remain pending. |
-| **Authentication** | Local demo fallback only | `/api/auth/*` endpoints are not implemented yet. `authService.ts` falls back to `localStorage` demo accounts and fake `dev-jwt-*` tokens on `404` or network errors. **Fake local auth is NOT secure and is NOT accepted by Supabase RLS.** |
+| **Document Checklist Builder** | `/checklist` (Implemented) | 14 searchable preset templates (Income Cert, Caste Cert, Aadhaar, PAN, Passport, DL, Voter ID, Ration Card, Birth Cert, Domicile, Ayushman PM-JAY, NSP Scholarship, PM Awas, Marriage Cert) + custom checklists, custom items, progress bar, `All`/`Pending`/`Ready` filters, print view, `DigiLocker` badges, Family member assignment, and `localStorage` persistence. |
+| **WhatsApp / SMS Share Pack** | Inside `/checklist` (Implemented) | One-tap share modal generating formatted checklists with official `.gov.in` links for **WhatsApp**, **SMS**, or clipboard copy. |
+| **DigiLocker Guide** | `/digilocker` (Implemented) | Searchable guide separating **Instant Digital** (fetch online), **Hybrid**, and **Office Visit Required** documents with a saved-in-DigiLocker readiness progress bar. |
+| **Expiry & Renewals** | `/renewals` (Implemented) | Tracks document expiry dates with KPI counters (`Expired`, `Due in 30 days`, `Due in 90 days`, `Up to date`), quick-add presets, Family Profile owner dropdown, `+1 year renewed` action, and direct links to renewal checklists. |
+| **Find a Center** | `/offices` (Implemented) | Local center finder (Aadhaar Seva Kendra, PSK, RTO, MeeSeva/CSC, Tehsildar, Municipal, Ration Office, Sub-Registrar) with saved city/PIN, one-tap **Google Maps** directions, timings, tips, and checklist shortcuts. |
+| **Family Profiles** | `/family` (Implemented) | Manage household members with age group, state, and tags; shows tailored document recommendations plus live assigned checklist and due-soon renewal counts. |
+| **Public Services** | `/services` (Implemented) | Searchable catalog with fees, timelines, required docs, listen support, and official portal links. |
+| **Local-Only DocScan** | `/docscan` (Implemented) | Runs client-side in the browser; checks blur, resolution, and file size with zero uploads. |
+| **Form Helper** | `/form-helper` (Implemented) | Plain-language explanations and common mistakes for acronyms and fields (IFSC, EWS, VID, etc.). |
+| **CoPilot Chat & Voice** | `/` (Implemented) | Multilingual voice/text Q&A across 11 Indian languages backed by Sarvam AI (with deterministic mock mode and browser fallbacks). |
+| **Application Tracker UI** | `/tracker` (Local-only) | Persists to `localStorage` (`civicstep_tracker_records`); backend `/api/applications` CRUD APIs prepared for Supabase PostgreSQL + RLS. |
+| **Insights** | `/insights` (Implemented) | Usage overview metrics (hidden in Simple Mode). |
+| **Authentication** | Local demo fallback | `/api/auth/*` endpoints are not implemented yet; `authService.ts` falls back to `localStorage` demo accounts. |
 
 ---
 

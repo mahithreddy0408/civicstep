@@ -6,6 +6,7 @@ import { ListenButton } from '@/components/ui';
 import { useApp } from '@/context/AppContext';
 import { useAuth } from '@/context/AuthContext';
 import { ActionCardsGrid } from '@/components/features/ActionCardsGrid';
+import { HomeLiveStrip } from '@/components/features/HomeLiveStrip';
 
 const SUGGESTIONS = [
   'How do I get an Income Certificate?',
@@ -67,12 +68,12 @@ export function HomePage() {
         }`}
       >
         {!chatting && (
-          <div className="space-y-2 text-center">
-            <h1 className="font-display text-2xl sm:text-4xl font-bold tracking-tight text-[var(--text)]">
+          <div className="space-y-3 text-center">
+            <h1 className="font-display text-3xl sm:text-[42px] font-extrabold tracking-[-0.03em] leading-[1.12] text-[var(--text)]">
               <span>{t.home.greeting}</span>
               {firstName && <span data-no-translate>, {firstName}</span>}
             </h1>
-            <p className="text-sm text-[var(--muted)]">{t.tagline}</p>
+            <p className="text-sm sm:text-[15px] text-[var(--muted)]">{t.tagline}</p>
           </div>
         )}
 
@@ -102,7 +103,7 @@ export function HomePage() {
 
         <form
           onSubmit={handleSubmit}
-          className={`flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] p-2 focus-within:border-[var(--brand-teal)] ${
+          className={`flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] p-2.5 [box-shadow:var(--shadow-md),inset_0_1px_0_rgba(255,255,255,0.85)] dark:[box-shadow:var(--shadow-md),inset_0_1px_0_rgba(255,255,255,0.05)] focus-within:border-[var(--brand-teal)] focus-within:ring-4 focus-within:ring-[var(--focus-ring-alpha)] transition-all ${
             chatting ? 'sticky bottom-4' : ''
           }`}
         >
@@ -154,7 +155,7 @@ export function HomePage() {
                 key={text}
                 type="button"
                 onClick={() => void ask(text)}
-                className="rounded-full border border-[var(--border)] px-4 py-2 text-xs text-[var(--muted)] hover:border-[var(--brand-teal)] hover:text-[var(--text)] cursor-pointer"
+                className="rounded-full border border-[var(--border)] bg-[var(--surface)]/80 px-4 py-2 text-xs font-medium text-[var(--muted)] shadow-[var(--shadow-xs)] hover:border-[var(--brand-teal)] hover:bg-[var(--brand-teal-soft)] hover:text-[var(--brand-navy)] dark:hover:text-[var(--text)] transition cursor-pointer"
               >
                 {text}
               </button>
@@ -163,7 +164,12 @@ export function HomePage() {
         )}
       </section>
 
-      {!chatting && <ActionCardsGrid />}
+      {!chatting && (
+        <>
+          <ActionCardsGrid />
+          <HomeLiveStrip />
+        </>
+      )}
     </div>
   );
 }

@@ -2,8 +2,11 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CalendarClock, ListChecks, Plus, Trash2, Users } from 'lucide-react';
 import {
+  daysUntilDate,
   FAMILY_TAGS,
   loadFamilyProfiles,
+  loadRenewalRecords,
+  loadSavedChecklistSummaries,
   saveFamilyProfiles,
   type FamilyMember,
   type FamilyRelation,
@@ -47,6 +50,8 @@ function getRecommendedItems(member: FamilyMember): string[] {
 
 export function FamilyProfilesPage() {
   const [members, setMembers] = useState<FamilyMember[]>(loadFamilyProfiles);
+  const [renewals] = useState(() => loadRenewalRecords());
+  const [checklists] = useState(() => loadSavedChecklistSummaries());
   const [modalOpen, setModalOpen] = useState(false);
 
   const [name, setName] = useState('');
@@ -126,6 +131,13 @@ export function FamilyProfilesPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {members.map((member) => {
             const recs = getRecommendedItems(member);
+            const memberRenewals = renewals.filter(
+              (r) => r.ownerName.trim().toLowerCase() === member.name.trim().toLowerCase()
+            );
+            const dueSoonCount = memberRenewals.filter((r) => daysUntilDate(r.expiryDate) <= 30).length;
+            const memberChecklists = checklists.filter(
+              (c) => (c.ownerName ?? '').trim().toLowerCase() === member.name.trim().toLowerCase()
+            );
             const initials = member.name
               .split(/\s+/)
               .slice(0, 2)
@@ -160,15 +172,23 @@ export function FamilyProfilesPage() {
                     </button>
                   </div>
 
-                  {member.tags.length > 0 && (
-                    <div className="flex flex-wrap gap-1.5">
-                      {member.tags.map((tag) => (
-                        <Badge key={tag} tone="teal">
-                          {tag}
-                        </Badge>
-                      ))}
-                    </div>
-                  )}
+                  <div className="flex flex-wrap gap-1.5">
+                    {member.tags.map((tag) => (
+                      <Badge key={tag} tone="teal">
+                        {tag}
+                      </Badge>
+                    ))}
+                    {memberChecklists.length > 0 && (
+                      <Badge tone="navy">
+                        {memberChecklists.length} checklist{memberChecklists.length === 1 ? '' : 's'}
+                      </Badge>
+                    )}
+                    {dueSoonCount > 0 && (
+                      <Badge tone="warning">
+                        {dueSoonCount} renewal{dueSoonCount === 1 ? '' : 's'} due
+                      </Badge>
+                    )}
+                  </div>
 
                   <div className="space-y-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-3">
                     <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted-subtle)]">

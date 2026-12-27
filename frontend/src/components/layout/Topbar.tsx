@@ -1,4 +1,4 @@
-import { Globe, Menu, Moon, PanelLeft, Sun, Wifi, WifiOff } from 'lucide-react';
+import { Globe, Menu, Moon, PanelLeft, Search, Sun, Wifi, WifiOff } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import { SUPPORTED_LOCALES } from '@/data/locales';
 import type { LocaleCode } from '@/types/civic';
@@ -6,11 +6,17 @@ import { BrandLogo, TogglePill } from '@/components/ui';
 
 export interface TopbarProps {
   onOpenMobileMenu: () => void;
+  onOpenCommand?: () => void;
   sidebarPinned?: boolean;
   onToggleSidebar?: () => void;
 }
 
-export function Topbar({ onOpenMobileMenu, sidebarPinned, onToggleSidebar }: TopbarProps) {
+export function Topbar({
+  onOpenMobileMenu,
+  onOpenCommand,
+  sidebarPinned,
+  onToggleSidebar,
+}: TopbarProps) {
   const {
     theme,
     toggleTheme,
@@ -47,6 +53,22 @@ export function Topbar({ onOpenMobileMenu, sidebarPinned, onToggleSidebar }: Top
               className="hidden lg:inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] text-[var(--muted)] hover:border-[var(--border-strong)] hover:text-[var(--text)] transition cursor-pointer"
             >
               <PanelLeft className={`h-4 w-4 ${sidebarPinned ? 'text-[var(--brand-teal)]' : ''}`} />
+            </button>
+          )}
+
+          {onOpenCommand && (
+            <button
+              type="button"
+              onClick={onOpenCommand}
+              className="hidden md:inline-flex h-8 w-56 items-center justify-between gap-2 rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] px-3 text-xs text-[var(--muted)] hover:border-[var(--brand-teal)] hover:text-[var(--text)] transition cursor-pointer"
+            >
+              <span className="inline-flex items-center gap-1.5 truncate">
+                <Search className="h-3.5 w-3.5 text-[var(--brand-teal)]" />
+                <span>Quick jump...</span>
+              </span>
+              <kbd className="rounded border border-[var(--border-strong)] bg-[var(--surface)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--muted-subtle)]">
+                Ctrl K
+              </kbd>
             </button>
           )}
 
