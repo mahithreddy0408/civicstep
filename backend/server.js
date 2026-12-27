@@ -403,9 +403,15 @@ app.post("/api/assistant/chat", providerRateLimiter, async (req, res) => {
             });
         }
 
-        const { chat } = await import("../sarvam-ai/sarvam.mjs");
+        // Earlier turns of the conversation (optional): the last 6, shortened
+        const history = (Array.isArray(req.body.history) ? req.body.history : [])
+            .filter((turn) => ["user", "assistant"].includes(turn?.role) && typeof turn.content === "string" && turn.content.trim())
+            .slice(-6)
+            .map((turn) => ({ role: turn.role, content: turn.content.slice(0, 800) }));
 
-        const reply = await chat(trimmedMessage);
+        const { chat } = await import("../sarvam-ai/conversation.mjs");
+
+        const reply = await chat(trimmedMessage, history);
 
         res.json({
             status: "success",

@@ -37,10 +37,9 @@ export function HomePage() {
     setSending(true);
     setMessages((prev) => [...prev, { id: prev.length, role: 'user', text: clean }]);
     try {
-      const previous = messages.filter((m) => m.role === 'user').slice(-1)[0]?.text.slice(0, 300);
-      const reply = await askAssistant(
-        previous ? `Earlier question (context only): ${previous}\nAnswer this now: ${clean}` : clean,locale
-      );
+      // Send the earlier turns, so follow-up questions keep their topic
+      const history = messages.map((m) => ({ role: m.role, content: m.text }));
+      const reply = await askAssistant(clean, locale, history);
       setMessages((prev) => [...prev, { id: prev.length, role: 'assistant', text: reply }]);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'The assistant could not be reached.');
