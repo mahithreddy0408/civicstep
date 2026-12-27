@@ -1,4 +1,5 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { MessageSquareText, Send } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import type { ChatMessage } from '@/types/civic';
@@ -62,7 +63,7 @@ export function CoPilotPage() {
           {
             method: 'POST',
             body: { message: clean },
-            timeoutMs: 10_000,
+            timeoutMs: 30_000,
           }
         );
         if (res.data?.reply) {
@@ -88,6 +89,18 @@ export function CoPilotPage() {
     ]);
     setSending(false);
   }
+
+  // Send the question typed on the home page, once
+  const location = useLocation();
+  const navigate = useNavigate();
+  const sentFromHome = useRef(false);
+  useEffect(() => {
+    const question = (location.state as { question?: string } | null)?.question;
+    if (!question || sentFromHome.current) return;
+    sentFromHome.current = true;
+    navigate(location.pathname, { replace: true, state: null });
+    void sendMessage(question);
+  }, []);
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault();

@@ -374,6 +374,8 @@ app.use((req, res, next) => {
 
 app.use(express.json());
 
+app.use("/api/auth", createRateLimiter(), require("./auth"));
+
 // Sarvam AI Chat API
 app.post("/api/assistant/chat", providerRateLimiter, async (req, res) => {
     try {
