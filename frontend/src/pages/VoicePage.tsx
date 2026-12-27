@@ -1,7 +1,7 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Mic, MicOff, Volume2 } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
-import { apiRequest, getApiBaseUrl } from '@/services/api';
+import { askAssistant } from '@/services/assistantService';
 import { voiceService } from '@/services/voiceService';
 import { Badge, Button, Card } from '@/components/ui';
 
@@ -18,20 +18,6 @@ const SUGGESTED_PROMPTS = [
   'Am I eligible for PM-JAY free hospital card?',
 ];
 
-function buildLocalReply(prompt: string): string {
-  const lower = prompt.toLowerCase();
-  if (lower.includes('income')) {
-    return 'For an Income Certificate, carry your Aadhaar card, ration card or address proof, salary slip or self-declaration, and one passport-size photograph. Apply on your state e-District portal.';
-  }
-  if (lower.includes('aadhaar')) {
-    return 'You can update your Aadhaar address online at myaadhaar.uidai.gov.in with a valid address proof for ₹50. For mobile number updates, visit your nearest Aadhaar Seva Kendra.';
-  }
-  if (lower.includes('pm-jay') || lower.includes('ayushman') || lower.includes('hospital')) {
-    return 'Ayushman Bharat PM-JAY gives eligible families cashless hospital care up to ₹5 lakh per year. Check eligibility on beneficiary.nha.gov.in using your Aadhaar or Ration Card.';
-  }
-  return 'I heard your question. Check the Services Directory for step-by-step checklists, or scan your documents locally in DocScan before visiting the office.';
-}
-
 export function VoicePage() {
   const { t, locale, localeInfo } = useApp();
   const [listening, setListening] = useState(false);
@@ -46,90 +32,82 @@ export function VoicePage() {
       engine: 'ready',
     },
   ]);
-  const listenerRef = useRef<ReturnType<typeof voiceService.createBrowserListener>>(null);
+  const recorderRef = useRef<MediaRecorder | null>(null);
+  const stopTimer = useRef(0);
+
+  // Release the microphone when leaving the page
+  useEffect(
+    () => () => {
+      window.clearTimeout(stopTimer.current);
+      const recorder = recorderRef.current;
+      if (recorder && recorder.state !== 'inactive') {
+        recorder.onstop = null;
+        recorder.stop();
+        recorder.stream.getTracks().forEach((track) => track.stop());
+      }
+    },
+    []
+  );
 
   async function processQuery(text: string) {
-    const clean = text.trim();
-    if (!clean || sending) return;
-
-    setSending(true);
-    setTurns((prev) => [...prev, { id: `u_${Date.now()}`, role: 'user', text: clean }]);
-    setStatusNote(`Getting answer in ${localeInfo.nativeName}...`);
-
-    let reply = buildLocalReply(clean);
-    let replyEngine: 'assistant' | 'local' = 'local';
-    let fallbackPrefix = '';
-
-    if (getApiBaseUrl()) {
-      try {
-        const res = await apiRequest<{ status?: string; data?: { reply?: string } }>(
-          '/api/assistant/chat',
-          {
-            method: 'POST',
-            body: { message: clean },
-            timeoutMs: 10_000,
-          }
-        );
-        if (res.data?.reply) {
-          reply = res.data.reply;
-          replyEngine = 'assistant';
-        }
-      } catch (err) {
-        const detail = err instanceof Error ? err.message : 'Assistant service unreachable.';
-        fallbackPrefix = `${detail} Using local reply. `;
-      }
-    }
-
+    setTurns((prev) => [...prev, { id: `u_${Date.now()}`, role: 'user', text }]);
+    setStatusNote('Getting your answer...');
+    const reply = await askAssistant(text, locale);
     setTurns((prev) => [
       ...prev,
-      { id: `a_${Date.now() + 1}`, role: 'assistant', text: reply, engine: replyEngine },
+      { id: `a_${Date.now()}`, role: 'assistant', text: reply, engine: 'assistant' },
     ]);
+    setStatusNote('Speaking the reply...');
+    await voiceService.speak(reply, locale);
+    setStatusNote('Tap the microphone and speak in your language.');
+  }
 
+  async function handle(work: () => Promise<void>) {
+    setSending(true);
     try {
-      const speakRes = await voiceService.speak(reply, locale);
-      if (speakRes.engine === 'sarvam') {
-        setStatusNote(`${fallbackPrefix}Speaking reply via backend audio in ${localeInfo.nativeName}.`);
-      } else if (speakRes.engine === 'browser') {
-        setStatusNote(`${fallbackPrefix}Speaking reply via browser voice in ${localeInfo.nativeName}.`);
-      } else {
-        setStatusNote(`${fallbackPrefix}Reply shown below.`);
-      }
+      await work();
+    } catch (error) {
+      setStatusNote(error instanceof Error ? error.message : 'Something went wrong. Please try again.');
     } finally {
       setSending(false);
     }
   }
 
-  function toggleListening() {
+  async function toggleListening() {
     if (listening) {
-      listenerRef.current?.stop();
-      setListening(false);
+      recorderRef.current?.stop();
       return;
     }
-
-    const recognition = voiceService.createBrowserListener(locale, {
-      onTranscript: (text) => {
-        setTranscript(text);
-        void processQuery(text);
-      },
-      onError: (err) => {
-        setStatusNote(`Mic notice: ${err}. You can also tap a quick prompt below.`);
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const recorder = new MediaRecorder(stream);
+      const chunks: Blob[] = [];
+      recorder.ondataavailable = (event) => chunks.push(event.data);
+      recorder.onstop = () => {
+        window.clearTimeout(stopTimer.current);
+        stream.getTracks().forEach((track) => track.stop());
         setListening(false);
-      },
-      onEnd: () => setListening(false),
-    });
-
-    if (!recognition) {
-      setStatusNote(
-        'Voice input is not supported in this browser. Tap a suggested question below to hear the answer.'
-      );
-      return;
+        void handle(async () => {
+          setStatusNote('Converting your speech to text...');
+          const text = await voiceService.transcribeBlob(new Blob(chunks, { type: recorder.mimeType }));
+          if (!text) {
+            setStatusNote('I could not hear anything. Please try again.');
+            return;
+          }
+          setTranscript(text);
+          await processQuery(text);
+        });
+      };
+      recorderRef.current = recorder;
+      recorder.start();
+      // The backend accepts up to 30 seconds
+      stopTimer.current = window.setTimeout(() => recorder.stop(), 28_000);
+      setTranscript('');
+      setListening(true);
+      setStatusNote('Listening... tap again when you finish.');
+    } catch {
+      setStatusNote('Microphone is not available. Allow microphone access in your browser.');
     }
-
-    listenerRef.current = recognition;
-    setTranscript('');
-    setListening(true);
-    setStatusNote(`Listening in ${localeInfo.nativeName} (${localeInfo.speechCode})...`);
-    recognition.start();
   }
 
   return (
@@ -150,7 +128,8 @@ export function VoicePage() {
       <section className="civic-hero-surface rounded-2xl p-6 sm:p-8 flex flex-col items-center text-center gap-4">
         <button
           type="button"
-          onClick={toggleListening}
+          onClick={() => void toggleListening()}
+          disabled={sending}
           aria-label={listening ? 'Stop listening' : 'Start listening'}
           className={`flex h-20 w-20 items-center justify-center rounded-full border-2 transition cursor-pointer ${
             listening
@@ -182,7 +161,7 @@ export function VoicePage() {
         <p className="max-w-md text-xs text-white/85">{statusNote}</p>
         {transcript && (
           <div className="rounded-xl bg-white/12 px-3.5 py-2 text-xs text-white">
-            Heard: &ldquo;{transcript}&rdquo;
+            Heard: <span data-no-translate>&ldquo;{transcript}&rdquo;</span>
           </div>
         )}
       </section>
@@ -200,7 +179,7 @@ export function VoicePage() {
               size="sm"
               disabled={sending}
               leftIcon={<Volume2 className="h-3.5 w-3.5 text-[var(--brand-teal)]" />}
-              onClick={() => void processQuery(prompt)}
+              onClick={() => void handle(() => processQuery(prompt))}
             >
               {prompt}
             </Button>
@@ -220,7 +199,7 @@ export function VoicePage() {
                   ? 'ml-auto max-w-lg bg-[var(--brand-navy)] text-white'
                   : 'mr-auto max-w-xl border border-[var(--border)] bg-[var(--surface-subtle)] text-[var(--text)]'
               }`}
-            >
+             data-no-translate>
               {turn.text}
             </div>
           ))}

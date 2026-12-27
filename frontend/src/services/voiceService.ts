@@ -1,50 +1,11 @@
 import type { LocaleCode } from '@/types/civic';
 import { LOCALE_MAP } from '@/data/locales';
 import { apiRequest, getApiBaseUrl } from './api';
+import { translateTexts } from './translateService';
 
 export interface SpeakResult {
   engine: 'sarvam' | 'browser' | 'unavailable';
   locale: LocaleCode;
-}
-
-export interface SttResult {
-  transcript: string;
-  locale: LocaleCode;
-  engine: 'sarvam' | 'browser';
-}
-
-interface SpeechRecognitionAlternativeLike {
-  transcript: string;
-}
-
-interface SpeechRecognitionResultLike {
-  0: SpeechRecognitionAlternativeLike;
-}
-
-interface SpeechRecognitionEventLike {
-  results: ArrayLike<SpeechRecognitionResultLike>;
-}
-
-interface SpeechRecognitionLike {
-  lang: string;
-  interimResults: boolean;
-  maxAlternatives: number;
-  start: () => void;
-  stop: () => void;
-  onresult: ((event: SpeechRecognitionEventLike) => void) | null;
-  onerror: ((event: { error: string }) => void) | null;
-  onend: (() => void) | null;
-}
-
-type SpeechRecognitionCtor = new () => SpeechRecognitionLike;
-
-function getBrowserSpeechRecognition(): SpeechRecognitionCtor | null {
-  if (typeof window === 'undefined') return null;
-  const w = window as unknown as {
-    SpeechRecognition?: SpeechRecognitionCtor;
-    webkitSpeechRecognition?: SpeechRecognitionCtor;
-  };
-  return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
 }
 
 export const voiceService = {
@@ -53,7 +14,13 @@ export const voiceService = {
    * automatically falling back to the browser Web Speech API.
    */
   async speak(text: string, locale: LocaleCode): Promise<SpeakResult> {
-    const cleanText = text.trim();
+    let cleanText = text.trim();
+    // English page text is translated first, so the chosen voice reads its own language
+    if (locale !== 'en-IN' && cleanText.length <= 500 && !/[\u0900-\u0D7F]/.test(cleanText)) {
+      cleanText = await translateTexts([cleanText], locale)
+        .then(([translated]) => translated)
+        .catch(() => cleanText);
+    }
     if (!cleanText) {
       return { engine: 'unavailable', locale };
     }
@@ -67,7 +34,7 @@ export const voiceService = {
           {
             method: 'POST',
             body: { text: cleanText, language: localeInfo.sarvamCode },
-            timeoutMs: 8000,
+            timeoutMs: 30_000,
           }
         );
         const audioBase64 = res.data?.audioBase64;
@@ -100,52 +67,17 @@ export const voiceService = {
   },
 
   /**
-   * Transcribes recorded audio via Sarvam AI STT (/api/stt).
+   * Speech to text with Sarvam Saaras (/api/voice/transcribe). Recordings must be under 30 seconds.
    */
-  async transcribeBlob(blob: Blob, locale: LocaleCode): Promise<SttResult> {
-    const localeInfo = LOCALE_MAP[locale];
+  async transcribeBlob(blob: Blob): Promise<string> {
     const form = new FormData();
-    form.append('file', blob, 'recording.webm');
-    form.append('languageCode', localeInfo.sarvamCode);
-
-    const res = await apiRequest<{ transcript: string }>('/api/stt', {
+    form.append('audio', blob, 'recording');
+    const res = await apiRequest<{ data?: { transcript?: string } }>('/api/voice/transcribe', {
       method: 'POST',
       body: form,
-      timeoutMs: 15_000,
+      timeoutMs: 40_000,
     });
-
-    return {
-      transcript: res.transcript ?? '',
-      locale,
-      engine: 'sarvam',
-    };
+    return res.data?.transcript?.trim() ?? '';
   },
 
-  /**
-   * Creates a browser Web Speech API recognition session for local fallback.
-   */
-  createBrowserListener(
-    locale: LocaleCode,
-    handlers: {
-      onTranscript: (text: string) => void;
-      onError?: (error: string) => void;
-      onEnd?: () => void;
-    }
-  ): SpeechRecognitionLike | null {
-    const Ctor = getBrowserSpeechRecognition();
-    if (!Ctor) return null;
-
-    const recognition = new Ctor();
-    recognition.lang = LOCALE_MAP[locale].speechCode;
-    recognition.interimResults = false;
-    recognition.maxAlternatives = 1;
-
-    recognition.onresult = (event) => {
-      const first = event.results?.[0]?.[0]?.transcript;
-      if (first) handlers.onTranscript(first);
-    };
-    recognition.onerror = (event) => handlers.onError?.(event.error);
-    recognition.onend = () => handlers.onEnd?.();
-    return recognition;
-  },
 };

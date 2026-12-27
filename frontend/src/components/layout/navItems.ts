@@ -6,7 +6,6 @@ import {
   Home,
   LayoutGrid,
   ListChecks,
-  MessageSquareText,
   Mic,
   Sparkles,
   type LucideIcon,
@@ -43,7 +42,6 @@ export const NAV_GROUPS: NavGroupConfig[] = [
     items: [
       { path: '/office-ready', labelKey: 'officeReady', icon: ClipboardCheck },
       { path: '/form-helper', labelKey: 'formHelper', icon: FileText },
-      { path: '/copilot', labelKey: 'copilot', icon: MessageSquareText },
       { path: '/tracker', labelKey: 'tracker', icon: ListChecks },
     ],
   },

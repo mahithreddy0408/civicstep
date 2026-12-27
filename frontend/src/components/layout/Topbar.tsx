@@ -53,6 +53,7 @@ export function Topbar({ onOpenMobileMenu }: TopbarProps) {
             <Globe className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-[var(--brand-teal)]" />
             <span className="sr-only">{t.languageLabel}</span>
             <select
+              data-no-translate
               value={locale}
               onChange={(e) => setLocale(e.target.value as LocaleCode)}
               aria-label={t.languageLabel}
