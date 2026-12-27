@@ -1,12 +1,15 @@
 import {
   BarChart3,
-  ClipboardCheck,
+  CalendarClock,
+  CheckSquare,
   FileSearch,
   FileText,
   Home,
   LayoutGrid,
   ListChecks,
-  Sparkles,
+  MapPin,
+  ShieldCheck,
+  Users,
   type LucideIcon,
 } from 'lucide-react';
 import type { TranslationDictionary } from '@/types/civic';
@@ -27,24 +30,32 @@ export interface NavGroupConfig {
 
 export const NAV_GROUPS: NavGroupConfig[] = [
   {
-    key: 'journey',
+    key: 'explore',
     items: [
       { path: '/', labelKey: 'home', icon: Home },
       { path: '/services', labelKey: 'services', icon: LayoutGrid },
-      { path: '/schemes', labelKey: 'schemes', icon: Sparkles },
-      { path: '/docscan', labelKey: 'docscan', icon: FileSearch },
+      { path: '/form-helper', labelKey: 'formHelper', icon: FileText },
     ],
   },
   {
-    key: 'prep',
+    key: 'documents',
     items: [
-      { path: '/office-ready', labelKey: 'officeReady', icon: ClipboardCheck },
-      { path: '/form-helper', labelKey: 'formHelper', icon: FileText },
+      { path: '/checklist', labelKey: 'checklist', icon: CheckSquare },
+      { path: '/docscan', labelKey: 'docscan', icon: FileSearch },
+      { path: '/digilocker', labelKey: 'digilocker', icon: ShieldCheck },
+      { path: '/renewals', labelKey: 'renewals', icon: CalendarClock },
+    ],
+  },
+  {
+    key: 'household',
+    items: [
+      { path: '/family', labelKey: 'family', icon: Users },
+      { path: '/offices', labelKey: 'offices', icon: MapPin },
       { path: '/tracker', labelKey: 'tracker', icon: ListChecks },
     ],
   },
   {
-    key: 'admin',
+    key: 'overview',
     items: [{ path: '/insights', labelKey: 'insights', icon: BarChart3 }],
   },
 ];

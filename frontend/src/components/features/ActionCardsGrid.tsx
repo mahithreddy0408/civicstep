@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, LayoutGrid, Sparkles } from 'lucide-react';
+import { ArrowRight, CheckSquare, LayoutGrid } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import { Card, ListenButton } from '@/components/ui';
 
@@ -15,19 +15,19 @@ export function ActionCardsGrid() {
       description: plainWords
         ? 'Search easy step-by-step guides for Aadhaar, certificates, and bills.'
         : 'Browse essential government services with fees, timelines, and required documents.',
-      cta: 'Open directory',
+      cta: 'Browse services',
       topBar: 'from-[#112e53] to-[#2b5b99]',
       accent:
         'bg-[var(--brand-navy-soft)] text-[var(--brand-navy)] dark:text-[#93c5fd] ring-1 ring-[var(--brand-navy)]/10',
     },
     {
-      to: '/schemes',
-      icon: Sparkles,
-      title: t.home.actionCheckScheme,
+      to: '/checklist',
+      icon: CheckSquare,
+      title: 'Prepare a checklist',
       description: plainWords
-        ? 'Answer 3 simple questions to see schemes that can help your family.'
-        : 'Complete a quick eligibility check to discover matched welfare schemes.',
-      cta: 'Start check',
+        ? 'Search any document and tick off what you need to carry before going.'
+        : 'Search a government document or service and build a ready-to-share checklist.',
+      cta: 'Open checklist',
       topBar: 'from-[#2d7867] to-[#3fa58f]',
       accent: 'bg-[var(--brand-teal-soft)] text-[var(--brand-teal)] ring-1 ring-[var(--brand-teal)]/15',
     },
