@@ -8,12 +8,18 @@ export interface SpeakResult {
   locale: LocaleCode;
 }
 
+// Only one reply plays at a time. Every stop or new request cancels the one before it.
+let session = 0;
+let currentAudio: HTMLAudioElement | null = null;
+
 export const voiceService = {
   /**
    * Speaks text using Sarvam AI TTS (/api/voice/speak) when configured,
    * automatically falling back to the browser Web Speech API.
    */
   async speak(text: string, locale: LocaleCode): Promise<SpeakResult> {
+    voiceService.stopSpeaking();
+    const mine = session;
     let cleanText = text.trim();
     // English page text is translated first, so the chosen voice reads its own language
     if (locale !== 'en-IN' && cleanText.length <= 500 && !/[\u0900-\u0D7F]/.test(cleanText)) {
@@ -37,15 +43,22 @@ export const voiceService = {
             timeoutMs: 30_000,
           }
         );
+        if (mine !== session) return { engine: 'unavailable', locale }; // stopped while loading
         const audioBase64 = res.data?.audioBase64;
         if (audioBase64) {
           const audio = new Audio(`data:audio/wav;base64,${audioBase64}`);
+          currentAudio = audio;
+          const finished = new Promise<void>((resolve) => {
+            audio.onended = audio.onpause = () => resolve();
+          });
           await audio.play();
+          await finished; // resolves when the reply ends or is stopped
           return { engine: 'sarvam', locale };
         }
       } catch {
         // Gracefully fall back to Web Speech API
       }
+      if (mine !== session) return { engine: 'unavailable', locale };
     }
 
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
@@ -53,7 +66,10 @@ export const voiceService = {
       const utterance = new SpeechSynthesisUtterance(cleanText);
       utterance.lang = localeInfo.speechCode;
       utterance.rate = 0.96;
-      window.speechSynthesis.speak(utterance);
+      await new Promise<void>((resolve) => {
+        utterance.onend = utterance.onerror = () => resolve();
+        window.speechSynthesis.speak(utterance);
+      });
       return { engine: 'browser', locale };
     }
 
@@ -61,6 +77,9 @@ export const voiceService = {
   },
 
   stopSpeaking(): void {
+    session += 1;
+    currentAudio?.pause();
+    currentAudio = null;
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       window.speechSynthesis.cancel();
     }
