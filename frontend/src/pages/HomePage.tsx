@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Loader2, Mic, Send, Square } from 'lucide-react';
 import { useVoiceRecorder } from '@/hooks/useVoiceRecorder';
-import { voiceService } from '@/services/voiceService';
-import type { LocaleCode } from '@/types/civic';
 import { askAssistant } from '@/services/assistantService';
 import { ListenButton } from '@/components/ui';
 import { useApp } from '@/context/AppContext';
@@ -13,19 +11,6 @@ const SUGGESTIONS = [
   'How do I get an Income Certificate?',
   'What documents are needed for a new Aadhaar?',
   'Which scholarships can I apply for?',
-];
-
-// The voice used to read a reply follows the script it is written in
-const SCRIPTS: [RegExp, LocaleCode][] = [
-  [/[\u0900-\u097F]/, 'hi-IN'],
-  [/[\u0980-\u09FF]/, 'bn-IN'],
-  [/[\u0A00-\u0A7F]/, 'pa-IN'],
-  [/[\u0A80-\u0AFF]/, 'gu-IN'],
-  [/[\u0B00-\u0B7F]/, 'od-IN'],
-  [/[\u0B80-\u0BFF]/, 'ta-IN'],
-  [/[\u0C00-\u0C7F]/, 'te-IN'],
-  [/[\u0C80-\u0CFF]/, 'kn-IN'],
-  [/[\u0D00-\u0D7F]/, 'ml-IN'],
 ];
 
 export function HomePage() {
@@ -43,7 +28,7 @@ export function HomePage() {
     endRef.current?.scrollIntoView({ block: 'nearest' });
   }, [messages, sending]);
 
-  async function ask(text: string, byVoice = false) {
+  async function ask(text: string) {
     const clean = text.trim();
     if (!clean || sending) return;
     setQuestion('');
@@ -55,13 +40,6 @@ export function HomePage() {
       const history = messages.map((m) => ({ role: m.role, content: m.text }));
       const reply = await askAssistant(clean, locale, history);
       setMessages((prev) => [...prev, { id: prev.length, role: 'assistant', text: reply }]);
-      // Spoken questions get a spoken answer
-      if (byVoice) {
-        const script = SCRIPTS.find(([pattern]) => pattern.test(reply))?.[1];
-        // Marathi shares its script with Hindi
-        const voice = locale === 'mr-IN' && script === 'hi-IN' ? locale : script ?? locale;
-        void voiceService.speak(reply, voice);
-      }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'The assistant could not be reached.');
     } finally {
@@ -70,7 +48,7 @@ export function HomePage() {
   }
 
   const { listening, converting, toggle } = useVoiceRecorder(
-    (text) => void ask(text, true),
+    (text) => void ask(text),
     setError
   );
 
