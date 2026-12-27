@@ -37,7 +37,10 @@ export function HomePage() {
     setSending(true);
     setMessages((prev) => [...prev, { id: prev.length, role: 'user', text: clean }]);
     try {
-      const reply = await askAssistant(clean, locale);
+      const previous = messages.filter((m) => m.role === 'user').slice(-1)[0]?.text.slice(0, 300);
+      const reply = await askAssistant(
+        previous ? `Earlier question (context only): ${previous}\nAnswer this now: ${clean}` : clean,locale
+      );
       setMessages((prev) => [...prev, { id: prev.length, role: 'assistant', text: reply }]);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'The assistant could not be reached.');
@@ -51,41 +54,54 @@ export function HomePage() {
     void ask(question);
   }
 
-  return (
-    <div className="space-y-6">
-      <section className="civic-hero-surface rounded-2xl px-5 py-10 sm:px-10 min-h-[60vh] flex flex-col items-center justify-center text-center gap-6">
-        <div className="space-y-2">
-          <h1 className="font-display text-2xl sm:text-4xl font-bold tracking-tight text-white">
-            <span>{t.home.greeting}</span>
-            {firstName && <span data-no-translate>, {firstName}</span>}
-          </h1>
-          <p className="text-sm text-white/80">{t.tagline}</p>
-        </div>
+  const chatting = messages.length > 0;
 
-        {messages.length > 0 && (
-          <div className="w-full max-w-3xl max-h-[50vh] overflow-y-auto space-y-3 text-left" aria-live="polite">
+  return (
+    <div className="space-y-10">
+      <section
+        className={`mx-auto flex w-full max-w-3xl flex-col gap-6 ${
+          chatting ? 'min-h-[75vh]' : 'min-h-[55vh] justify-center'
+        }`}
+      >
+        {!chatting && (
+          <div className="space-y-2 text-center">
+            <h1 className="font-display text-2xl sm:text-4xl font-bold tracking-tight text-[var(--text)]">
+              <span>{t.home.greeting}</span>
+              {firstName && <span data-no-translate>, {firstName}</span>}
+            </h1>
+            <p className="text-sm text-[var(--muted)]">{t.tagline}</p>
+          </div>
+        )}
+
+        {chatting && (
+          <div className="flex-1 space-y-5" aria-live="polite">
             {messages.map((msg) => (
-              <div key={msg.id} className={`flex flex-col gap-1.5 ${msg.role === 'user' ? 'items-end' : 'items-start'}`}>
+              <div
+                key={msg.id}
+                className={`flex flex-col gap-2 ${msg.role === 'user' ? 'items-end' : 'items-start'}`}
+              >
                 <div
                   data-no-translate
-                  className={`max-w-[90%] whitespace-pre-line rounded-2xl px-4 py-3 text-sm leading-relaxed ${
-                    msg.role === 'user' ? 'bg-white/20 text-white' : 'bg-[var(--surface)] text-[var(--text)]'
+                  className={`whitespace-pre-line text-sm leading-relaxed text-[var(--text)] ${
+                    msg.role === 'user' ? 'max-w-[85%] rounded-2xl bg-[var(--surface-subtle)] px-4 py-2.5' : ''
                   }`}
                 >
                   {msg.text}
                 </div>
-                {msg.role === 'assistant' && <ListenButton tone="inverted" text={msg.text} />}
+                {msg.role === 'assistant' && <ListenButton text={msg.text} />}
               </div>
             ))}
-            {sending && <Loader2 className="h-5 w-5 animate-spin text-white" />}
-            <div ref={endRef} />
+            {sending && <Loader2 className="h-5 w-5 animate-spin text-[var(--brand-teal)]" />}
+            <div ref={endRef} className="scroll-mb-28" />
           </div>
         )}
-        {error && <p role="alert" className="text-sm text-amber-200">{error}</p>}
+        {error && <p role="alert" className="text-center text-sm text-[var(--danger)]">{error}</p>}
 
         <form
           onSubmit={handleSubmit}
-          className="flex w-full max-w-3xl items-center gap-2 rounded-full bg-[var(--surface)] p-2 shadow-lg"
+          className={`flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] p-2 focus-within:border-[var(--brand-teal)] ${
+            chatting ? 'sticky bottom-4' : ''
+          }`}
         >
           <input
             value={question}
@@ -93,13 +109,13 @@ export function HomePage() {
             maxLength={2000}
             aria-label="Ask CivicStep CoPilot"
             placeholder="Ask about any government service..."
-            className="min-w-0 flex-1 bg-transparent px-4 py-2 text-sm sm:text-base text-[var(--text)] outline-none"
+            className="min-w-0 flex-1 bg-transparent px-4 py-2 text-sm sm:text-base text-[var(--text)] outline-none focus-visible:!outline-none focus-visible:!shadow-none"
           />
           <button
             type="button"
             onClick={() => navigate('/voice')}
             aria-label={t.nav.voice}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[var(--brand-teal)] hover:bg-[var(--brand-teal-soft)] cursor-pointer"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[var(--muted)] hover:text-[var(--brand-teal)] cursor-pointer"
           >
             <Mic className="h-5 w-5" />
           </button>
@@ -107,27 +123,29 @@ export function HomePage() {
             type="submit"
             disabled={sending}
             aria-label="Send question"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--brand-teal)] text-white cursor-pointer"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--brand-teal)] text-white disabled:opacity-50 cursor-pointer"
           >
-            <Send className="h-5 w-5" />
+            <Send className="h-4 w-4" />
           </button>
         </form>
 
-        <div className={messages.length ? 'hidden' : 'flex flex-wrap justify-center gap-2'}>
-          {SUGGESTIONS.map((text) => (
-            <button
-              key={text}
-              type="button"
-              onClick={() => void ask(text)}
-              className="rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs text-white hover:bg-white/20 cursor-pointer"
-            >
-              {text}
-            </button>
-          ))}
-        </div>
+        {!chatting && (
+          <div className="flex flex-wrap justify-center gap-2">
+            {SUGGESTIONS.map((text) => (
+              <button
+                key={text}
+                type="button"
+                onClick={() => void ask(text)}
+                className="rounded-full border border-[var(--border)] px-4 py-2 text-xs text-[var(--muted)] hover:border-[var(--brand-teal)] hover:text-[var(--text)] cursor-pointer"
+              >
+                {text}
+              </button>
+            ))}
+          </div>
+        )}
       </section>
 
-      <ActionCardsGrid />
+      {!chatting && <ActionCardsGrid />}
     </div>
   );
 }

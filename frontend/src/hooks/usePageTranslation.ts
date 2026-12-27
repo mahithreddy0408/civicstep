@@ -17,6 +17,7 @@ export function usePageTranslation(locale: LocaleCode) {
     const failed = new Set<string>();
     let alive = true;
     let busy = false;
+    let again = false;
     let timer = 0;
 
     function targets(): Target[] {
@@ -47,7 +48,11 @@ export function usePageTranslation(locale: LocaleCode) {
     }
 
     async function run() {
-      if (busy || !alive) return;
+      if (!alive) return;
+      if (busy) {
+        again = true; // new text appeared during a run: scan once more afterwards
+        return;
+      }
       busy = true;
       const pending: { target: Target; current: string; source: string }[] = [];
       for (const target of targets()) {
@@ -60,19 +65,25 @@ export function usePageTranslation(locale: LocaleCode) {
       }
 
       try {
-        // Small groups, so the page changes progressively
-        for (let i = 0; i < pending.length && alive; i += 25) {
-          const group = pending.slice(i, i + 25);
-          const translated = await translateTexts(group.map((p) => p.source), locale);
-          if (!alive) return;
-          group.forEach(({ target, current, source }, index) => {
-            if (target.read() !== current) return; // the page changed meanwhile
-            const shown = current.replace(source, () => translated[index]);
-            if (!records.has(target.node)) records.set(target.node, new Map());
-            records.get(target.node)!.set(target.key, { source: current, shown });
-            target.write(shown);
-          });
-        }
+        // The backend translates one string at a time, so send several small requests in parallel
+        const sources = [...new Set(pending.map((p) => p.source))];
+        let next = 0;
+        const worker = async () => {
+          while (alive && next < sources.length) {
+            const group = sources.slice(next, (next += 5));
+            const translated = await translateTexts(group, locale);
+            if (!alive) return;
+            for (const { target, current, source } of pending) {
+              const index = group.indexOf(source);
+              if (index < 0 || target.read() !== current) continue;
+              const shown = current.replace(source, () => translated[index]);
+              if (!records.has(target.node)) records.set(target.node, new Map());
+              records.get(target.node)!.set(target.key, { source: current, shown });
+              target.write(shown);
+            }
+          }
+        };
+        await Promise.all(Array.from({ length: 5 }, worker));
       } catch (error) {
         console.warn('Page translation failed:', error);
         pending.forEach((p) => failed.add(p.source));
@@ -82,6 +93,10 @@ export function usePageTranslation(locale: LocaleCode) {
         }, 60_000);
       }
       busy = false;
+      if (again) {
+        again = false;
+        schedule();
+      }
     }
 
     function schedule() {

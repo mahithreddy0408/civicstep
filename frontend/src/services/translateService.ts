@@ -24,7 +24,8 @@ export async function translateTexts(texts: string[], locale: LocaleCode): Promi
     });
     missing.forEach((text, i) => (cache[text] = res.data[String(i)] ?? text));
     try {
-      window.localStorage.setItem(cacheKey(locale), JSON.stringify(cache));
+      // Read again, so requests running in parallel don't overwrite each other
+      window.localStorage.setItem(cacheKey(locale), JSON.stringify({ ...readCache(locale), ...cache }));
     } catch {
       // storage full: keep going without saving
     }
