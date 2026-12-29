@@ -8,7 +8,7 @@ import {
   type ReactNode,
 } from 'react';
 import type { AuthSession, LoginCredentials, SignupPayload, User } from '@/types/civic';
-import { authService } from '@/services/authService';
+import { authService, subscribeToAuthChanges } from '@/services/authService';
 
 interface AuthContextValue {
   session: AuthSession | null;
@@ -28,6 +28,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let active = true;
+    const unsubscribe = subscribeToAuthChanges((nextSession) => {
+      if (active) setSession(nextSession);
+    });
     authService
       .getSession()
       .then((restored) => {
@@ -38,6 +41,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       });
     return () => {
       active = false;
+      unsubscribe();
     };
   }, []);
 
