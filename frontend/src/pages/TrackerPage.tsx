@@ -3,13 +3,13 @@ import { Link } from 'react-router-dom';
 import { Calendar, ListChecks, Plus, Trash2 } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import {
-  createCustomChecklistTemplate,
   DOCUMENT_CHECKLISTS,
   type ChecklistItemGroup,
   type DocumentChecklistTemplate,
 } from '@/data/checklistData';
 import { INITIAL_TRACKER_RECORDS } from '@/data/mockCivicData';
 import type { ApplicationRecord, ApplicationStatus } from '@/types/civic';
+import { generateDocumentChecklist } from '@/services/checklistService';
 import { Badge, Button, Card, Input, Modal, Select, type BadgeTone } from '@/components/ui';
 
 const STORAGE_KEY = 'civicstep_tracker_records';
@@ -38,6 +38,7 @@ interface SavedChecklist {
   officialUrl: string;
   summary: string;
   plainSummary: string;
+  sourceNote?: string;
   ownerName?: string;
   updatedAt: string;
   items: SavedChecklistItem[];
@@ -73,6 +74,10 @@ function loadSavedChecklists(): SavedChecklist[] {
 
 function findMatchingTemplate(rec: ApplicationRecord): DocumentChecklistTemplate | null {
   const haystack = rec.serviceTitle.toLowerCase();
+  const isVoterUpdate = /\b(voter|epic|electoral roll)\b/.test(haystack) && /\b(correct|correction|update|updated|change|changing|shift|shifting|replacement|replace)\b/.test(haystack);
+  if (isVoterUpdate) {
+    return DOCUMENT_CHECKLISTS.find((tpl) => tpl.id === 'tpl-voter-id-update') ?? null;
+  }
   const byTitle = DOCUMENT_CHECKLISTS.find(
     (tpl) =>
       haystack.includes(tpl.title.toLowerCase()) ||
@@ -106,7 +111,9 @@ export function TrackerPage() {
     }
     return map;
   });
-  const [notice, setNotice] = useState<{ title: string; checklistId: string } | null>(null);
+  const [notice, setNotice] = useState<{ title: string; checklistId: string; message: string } | null>(null);
+  const [syncingRecordId, setSyncingRecordId] = useState<string | null>(null);
+  const [syncError, setSyncError] = useState('');
   const [modalOpen, setModalOpen] = useState(false);
   const [serviceTitle, setServiceTitle] = useState('');
   const [department, setDepartment] = useState('');
@@ -141,55 +148,96 @@ export function TrackerPage() {
     setRecords((prev) => prev.map((r) => (r.id === id ? { ...r, status } : r)));
   }
 
-  function syncToChecklistChecked(rec: ApplicationRecord) {
-    const matched = findMatchingTemplate(rec);
-    const targetId = matched ? matched.id : `tracker-${rec.id}`;
-    const saved = loadSavedChecklists();
-    const existingIndex = saved.findIndex(
-      (c) => c.id === targetId || c.templateId === targetId
-    );
-    const now = new Date().toISOString();
-
-    let nextSaved: SavedChecklist[];
-    let openedId = targetId;
-
-    if (existingIndex >= 0) {
-      const existing = saved[existingIndex];
-      openedId = existing.id;
-      const updated: SavedChecklist = {
-        ...existing,
-        updatedAt: now,
-        items: existing.items.map((item) => ({ ...item, checked: true })),
-      };
-      nextSaved = saved.map((c, idx) => (idx === existingIndex ? updated : c));
-    } else {
-      const tpl = matched ?? createCustomChecklistTemplate(rec.serviceTitle);
-      const created: SavedChecklist = {
-        id: targetId,
-        templateId: targetId,
-        title: tpl.title,
-        plainTitle: tpl.plainTitle,
-        category: tpl.category,
-        department: rec.department || tpl.department,
-        estimatedTime: tpl.estimatedTime,
-        fee: tpl.fee,
-        officialUrl: tpl.officialUrl,
-        summary: tpl.summary,
-        plainSummary: tpl.plainSummary,
-        updatedAt: now,
-        items: tpl.items.map((item) => ({ ...item, checked: true })),
-      };
-      nextSaved = [created, ...saved];
-    }
+  async function syncToChecklist(rec: ApplicationRecord) {
+    if (syncingRecordId) return;
+    setSyncingRecordId(rec.id);
+    setSyncError('');
 
     try {
-      window.localStorage.setItem(CHECKLIST_STORAGE_KEY, JSON.stringify(nextSaved));
-    } catch {
-      // Ignore storage quota errors
-    }
+      const matched = findMatchingTemplate(rec);
+      const targetId = matched ? matched.id : `tracker-${rec.id}`;
+      const saved = loadSavedChecklists();
+      const normalizedServiceName = rec.serviceTitle.toLowerCase().replace(/\b(application|document|service|process)\b/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+      const existing = saved.find((entry) => {
+        if (entry.id === targetId || entry.templateId === targetId) return true;
+        const savedName = entry.title.toLowerCase().replace(/\b(application|document|service|process)\b/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+        return normalizedServiceName.length >= 4 && savedName.length >= 4 && (savedName === normalizedServiceName || savedName.includes(normalizedServiceName) || normalizedServiceName.includes(savedName));
+      });
 
-    setCheckedIds((prev) => ({ ...prev, [rec.id]: true }));
-    setNotice({ title: rec.serviceTitle, checklistId: openedId });
+      if (existing) {
+        const allChecked = existing.items.length > 0 && existing.items.every((item) => item.checked);
+        setCheckedIds((prev) => ({ ...prev, [rec.id]: allChecked }));
+        setNotice({
+          title: rec.serviceTitle,
+          checklistId: existing.id,
+          message: allChecked ? 'Your existing checklist is complete.' : 'Your existing checklist is ready to continue.',
+        });
+        return;
+      }
+
+      let created: SavedChecklist;
+      if (matched) {
+        created = {
+          id: matched.id,
+          templateId: matched.id,
+          title: matched.title,
+          plainTitle: matched.plainTitle,
+          category: matched.category,
+          department: matched.department,
+          estimatedTime: matched.estimatedTime,
+          fee: matched.fee,
+          officialUrl: matched.officialUrl,
+          summary: matched.summary,
+          plainSummary: matched.plainSummary,
+          sourceNote: matched.sourceNote || 'Checklist items are a starting point. Confirm the current requirements on the official portal.',
+          updatedAt: new Date().toISOString(),
+          items: matched.items.map((item) => ({ ...item, checked: false })),
+        };
+      } else {
+        const generated = await generateDocumentChecklist(rec.serviceTitle);
+        created = {
+          id: targetId,
+          templateId: targetId,
+          title: generated.title || rec.serviceTitle,
+          plainTitle: generated.title || rec.serviceTitle,
+          category: generated.category,
+          department: generated.department,
+          estimatedTime: generated.estimatedTime,
+          fee: generated.fee,
+          officialUrl: generated.officialUrl,
+          summary: generated.summary,
+          plainSummary: generated.plainSummary,
+          sourceNote: generated.sourceNote,
+          updatedAt: new Date().toISOString(),
+          items: generated.items.map((item, index) => ({
+            id: `${targetId}-item-${index + 1}`,
+            label: item.label,
+            plainLabel: item.plainLabel || item.label,
+            required: item.required,
+            note: item.note,
+            group: item.group,
+            checked: false,
+          })),
+        };
+      }
+
+      const nextSaved = [created, ...saved];
+      try {
+        window.localStorage.setItem(CHECKLIST_STORAGE_KEY, JSON.stringify(nextSaved));
+      } catch {
+        // Ignore storage quota errors; the page-level checklist list persists on its next save.
+      }
+      setCheckedIds((prev) => ({ ...prev, [rec.id]: false }));
+      setNotice({
+        title: rec.serviceTitle,
+        checklistId: created.id,
+        message: 'Added to My Documents. Every checklist item starts unchecked.',
+      });
+    } catch (error) {
+      setSyncError(error instanceof Error ? error.message : 'Could not create the checklist. Please try again.');
+    } finally {
+      setSyncingRecordId(null);
+    }
   }
 
   function removeRecord(id: string) {
@@ -217,8 +265,7 @@ export function TrackerPage() {
       {notice && (
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--brand-teal)]/35 bg-[var(--brand-teal-soft)] px-4 py-2.5 text-xs text-[var(--text)]">
           <span>
-            <strong className="font-semibold">{notice.title}</strong> updated in Checklist and
-            marked checked.
+            <strong className="font-semibold">{notice.title}</strong> {notice.message}
           </span>
           <Link
             to={`/checklist?open=${encodeURIComponent(notice.checklistId)}`}
@@ -228,6 +275,8 @@ export function TrackerPage() {
           </Link>
         </div>
       )}
+
+      {syncError && <p role="alert" className="text-xs text-[var(--danger)]">{syncError}</p>}
 
       <div className="space-y-3">
         {records.map((rec) => {
@@ -261,16 +310,17 @@ export function TrackerPage() {
                   </div>
                   <button
                     type="button"
-                    onClick={() => syncToChecklistChecked(rec)}
+                    onClick={() => void syncToChecklist(rec)}
+                    disabled={syncingRecordId !== null}
                     title={
                       isChecklistChecked
-                        ? 'Updated & checked in Checklist'
-                        : 'Update & mark checked in Checklist'
+                        ? 'Checklist completed'
+                        : 'Open or create an unchecked checklist'
                     }
                     aria-label={
                       isChecklistChecked
-                        ? `${rec.serviceTitle} checked in Checklist`
-                        : `Add ${rec.serviceTitle} to Checklist as checked`
+                        ? `${rec.serviceTitle} checklist is complete`
+                        : `Open or create ${rec.serviceTitle} checklist`
                     }
                     className={`rounded-xl border p-2.5 transition cursor-pointer ${
                       isChecklistChecked
@@ -278,7 +328,7 @@ export function TrackerPage() {
                         : 'border-[var(--border)] text-[var(--muted)] hover:text-[var(--brand-teal)] hover:border-[var(--brand-teal)]/40'
                     }`}
                   >
-                    <ListChecks className="h-4 w-4" />
+                    {syncingRecordId === rec.id ? <span className="text-[10px] font-semibold">AI</span> : <ListChecks className="h-4 w-4" />}
                   </button>
                   <button
                     type="button"

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { Loader2, Mic, Send, Square } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowUpRight, ClipboardList, Loader2, Mic, Send, Square } from 'lucide-react';
 import { useVoiceRecorder } from '@/hooks/useVoiceRecorder';
 import { askAssistant } from '@/services/assistantService';
 import { ListenButton } from '@/components/ui';
@@ -7,6 +8,7 @@ import { useApp } from '@/context/AppContext';
 import { useAuth } from '@/context/AuthContext';
 import { ActionCardsGrid } from '@/components/features/ActionCardsGrid';
 import { HomeLiveStrip } from '@/components/features/HomeLiveStrip';
+import { findChecklistIntentSuggestion, type ChecklistIntentSuggestion } from '@/utils/checklistIntent';
 
 const SUGGESTIONS = [
   'How do I get an Income Certificate?',
@@ -20,7 +22,7 @@ export function HomePage() {
   const [question, setQuestion] = useState('');
 
   const firstName = user?.fullName?.split(/\s+/)[0] || '';
-  const [messages, setMessages] = useState<{ id: number; role: 'user' | 'assistant'; text: string }[]>([]);
+  const [messages, setMessages] = useState<{ id: number; role: 'user' | 'assistant'; text: string; checklistSuggestion?: ChecklistIntentSuggestion | null }[]>([]);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState('');
   const endRef = useRef<HTMLDivElement>(null);
@@ -40,7 +42,8 @@ export function HomePage() {
       // Send the earlier turns, so follow-up questions keep their topic
       const history = messages.map((m) => ({ role: m.role, content: m.text }));
       const reply = await askAssistant(clean, locale, history);
-      setMessages((prev) => [...prev, { id: prev.length, role: 'assistant', text: reply }]);
+      const checklistSuggestion = findChecklistIntentSuggestion(clean, messages.slice(-6).map((message) => message.text));
+      setMessages((prev) => [...prev, { id: prev.length, role: 'assistant', text: reply, checklistSuggestion }]);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'The assistant could not be reached.');
     } finally {
@@ -92,7 +95,26 @@ export function HomePage() {
                 >
                   {msg.text}
                 </div>
-                {msg.role === 'assistant' && <ListenButton text={msg.text} />}
+                {msg.role === 'assistant' && (
+                  <>
+                    <ListenButton text={msg.text} />
+                    {msg.checklistSuggestion && (
+                      <div className="mt-1 w-full max-w-lg rounded-xl border border-[var(--brand-teal)]/30 bg-[var(--brand-teal-soft)]/55 p-3">
+                        <div className="mb-2 flex items-start gap-2">
+                          <ClipboardList className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-teal)]" />
+                          <div className="min-w-0">
+                            <p className="text-xs font-semibold text-[var(--text)]">Checklist suggestion · {msg.checklistSuggestion.documentName}</p>
+                            <p className="mt-0.5 text-[11px] leading-relaxed text-[var(--muted)]">{msg.checklistSuggestion.description}</p>
+                          </div>
+                        </div>
+                        <Link to={msg.checklistSuggestion.href} className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--brand-teal)] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[var(--brand-teal-hover)]">
+                          {msg.checklistSuggestion.buttonLabel}
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </Link>
+                      </div>
+                    )}
+                  </>
+                )}
               </div>
             ))}
             {sending && <Loader2 className="h-5 w-5 animate-spin text-[var(--brand-teal)]" />}

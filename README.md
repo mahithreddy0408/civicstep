@@ -36,7 +36,7 @@ Citizens frequently face fragmented portals, unfamiliar bureaucratic acronyms, l
 
 | Feature | Route / Status | Notes |
 | --- | --- | --- |
-| **Document Checklist Builder** | `/checklist` (Implemented) | 14 searchable preset templates (Income Cert, Caste Cert, Aadhaar, PAN, Passport, DL, Voter ID, Ration Card, Birth Cert, Domicile, Ayushman PM-JAY, NSP Scholarship, PM Awas, Marriage Cert) + custom checklists, custom items, progress bar, `All`/`Pending`/`Ready` filters, print view, `DigiLocker` badges, Family member assignment, and `localStorage` persistence. |
+| **Document Checklist Builder** | `/checklist` (Implemented) | 17 searchable default templates + a `My Documents` section for user-created / saved checklists; Sarvam AI generates document-specific starter checklists, every new item starts unchecked, users can add their own items, and default templates can be added to `My Documents`. Includes progress, `All`/`Pending`/`Ready` filters, print view, `DigiLocker` badges, Family member assignment, and `localStorage` persistence. |
 | **WhatsApp / SMS Share Pack** | Inside `/checklist` (Implemented) | One-tap share modal generating formatted checklists with official `.gov.in` links for **WhatsApp**, **SMS**, or clipboard copy. |
 | **DigiLocker Guide** | `/digilocker` (Implemented) | Searchable guide separating **Instant Digital** (fetch online), **Hybrid**, and **Office Visit Required** documents with a saved-in-DigiLocker readiness progress bar. |
 | **Expiry & Renewals** | `/renewals` (Implemented) | Tracks document expiry dates with KPI counters (`Expired`, `Due in 30 days`, `Due in 90 days`, `Up to date`), quick-add presets, Family Profile owner dropdown, `+1 year renewed` action, and direct links to renewal checklists. |
@@ -186,6 +186,7 @@ All JSON endpoints use the envelope `{ "status": "success", "data": ... }` (or `
 | --- | --- | --- | --- |
 | `GET /api/health` | Public | — | `200 { status: "success", message: "CivicStep backend is running!" }` |
 | `POST /api/assistant/chat` | Rate-limited | `{ "message": string }` | `200 { status: "success", data: { reply } }` (`400` invalid input, `502` provider failure) |
+| `POST /api/checklists/generate` | Rate-limited | `{ "documentName": string }` (2–100 characters) | Sarvam-generated document checklist; all items are returned as uncompleted app tasks (`400` invalid name, `502` provider failure) |
 | `POST /api/assistant/translate-ui` | Rate-limited | `{ "labels": Record<string, string>, "language": string }` | Max 50 labels, 500 chars each; 11 supported locales; `200 { status: "success", data: translatedLabels }` |
 | `POST /api/voice/speak` | Rate-limited | `{ "text": string, "language"?: string }` | Max 2500 chars; default `en-IN`; `200 { status: "success", data: { audioBase64 } }` |
 | `POST /api/voice/transcribe` | Rate-limited | `multipart/form-data`, field `audio` | Max **4 MB**, max **30 s** (FFprobe verified); `audio/wav`, `audio/x-wav`, `audio/mpeg`, `audio/mp4`, `audio/webm`, `audio/ogg`, `audio/aac`; `200 { status: "success", data: { transcript } }`, `413` oversized, `422` unverifiable audio, `400` >30s/unsupported, `504` timeout |

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -10,6 +10,7 @@ import {
   Clock,
   Copy,
   ExternalLink,
+  FilePlus2,
   FileSearch,
   FolderKanban,
   IndianRupee,
@@ -38,7 +39,6 @@ import {
 } from '@/data/citizenHubData';
 import {
   CHECKLIST_CATEGORIES,
-  createCustomChecklistTemplate,
   DOCUMENT_CHECKLISTS,
   QUICK_SEARCH_CHIPS,
   type ChecklistItemGroup,
@@ -46,6 +46,7 @@ import {
 } from '@/data/checklistData';
 import { INITIAL_TRACKER_RECORDS } from '@/data/mockCivicData';
 import type { ApplicationRecord, ApplicationStatus } from '@/types/civic';
+import { generateDocumentChecklist } from '@/services/checklistService';
 import {
   Badge,
   Button,
@@ -80,6 +81,10 @@ function loadTrackerRecords(): ApplicationRecord[] {
 
 function findMatchingTemplate(rec: ApplicationRecord): DocumentChecklistTemplate | null {
   const haystack = rec.serviceTitle.toLowerCase();
+  const isVoterUpdate = /\b(voter|epic|electoral roll)\b/.test(haystack) && /\b(correct|correction|update|updated|change|changing|shift|shifting|replacement|replace)\b/.test(haystack);
+  if (isVoterUpdate) {
+    return DOCUMENT_CHECKLISTS.find((tpl) => tpl.id === 'tpl-voter-id-update') ?? null;
+  }
   const byTitle = DOCUMENT_CHECKLISTS.find(
     (tpl) =>
       haystack.includes(tpl.title.toLowerCase()) ||
@@ -121,13 +126,13 @@ interface SavedChecklist {
   officialUrl: string;
   summary: string;
   plainSummary: string;
+  sourceNote?: string;
   ownerName?: string;
   updatedAt: string;
   items: SavedChecklistItem[];
 }
 
 type FilterMode = 'all' | 'pending' | 'ready';
-type ViewTab = 'browse' | 'my-documents';
 
 const GROUP_ORDER: ChecklistItemGroup[] = [
   'Documents to carry',
@@ -159,6 +164,7 @@ function buildSavedFromTemplate(tpl: DocumentChecklistTemplate): SavedChecklist 
     officialUrl: tpl.officialUrl,
     summary: tpl.summary,
     plainSummary: tpl.plainSummary,
+    sourceNote: tpl.sourceNote || 'Checklist items are a starting point. Requirements can vary by state and issuing authority; verify them on the official portal.',
     updatedAt: new Date().toISOString(),
     items: tpl.items.map((item) => ({
       ...item,
@@ -178,13 +184,13 @@ export function ChecklistPage() {
   const [department, setDepartment] = useState('');
   const [referenceId, setReferenceId] = useState('');
   const [nextDeadline, setNextDeadline] = useState('');
+  const [createDocumentModalOpen, setCreateDocumentModalOpen] = useState(false);
+  const [documentName, setDocumentName] = useState('');
+  const [generatingChecklist, setGeneratingChecklist] = useState(false);
+  const [generationError, setGenerationError] = useState('');
+  const routeActionHandled = useRef('');
   const [familyMembers] = useState<FamilyMember[]>(loadFamilyProfiles);
   const [digiLockerIds] = useState<string[]>(loadFetchedDigiLockerIds);
-  const [viewTab, setViewTab] = useState<ViewTab>(() =>
-    searchParams.get('tab') === 'my-documents' || searchParams.get('tab') === 'my-space'
-      ? 'my-documents'
-      : 'browse'
-  );
   const [activeId, setActiveId] = useState<string | null>(() => searchParams.get('open'));
   const [query, setQuery] = useState(() => searchParams.get('q') ?? '');
   const [category, setCategory] = useState<string>('All');
@@ -195,16 +201,29 @@ export function ChecklistPage() {
   const [shareOpen, setShareOpen] = useState(false);
 
   useEffect(() => {
-    const tabParam = searchParams.get('tab');
-    if (tabParam === 'my-documents' || tabParam === 'my-space') {
-      setViewTab('my-documents');
-    } else if (tabParam === 'browse') {
-      setViewTab('browse');
-    }
     const openParam = searchParams.get('open');
-    if (openParam) {
-      setActiveId(openParam);
+    if (openParam) setActiveId(openParam);
+
+    const createParam = searchParams.get('create');
+    const templateParam = searchParams.get('template');
+    const routeToken = createParam ? `create:${createParam}` : templateParam ? `template:${templateParam}` : '';
+    if (!routeToken || routeActionHandled.current === routeToken) return;
+    routeActionHandled.current = routeToken;
+
+    const params = new URLSearchParams(searchParams);
+    params.delete('create');
+    params.delete('template');
+    setSearchParams(params, { replace: true });
+
+    if (createParam) {
+      setDocumentName(createParam);
+      setCreateDocumentModalOpen(true);
+      void createGeneratedChecklist(createParam);
+      return;
     }
+
+    const template = DOCUMENT_CHECKLISTS.find((item) => item.id === templateParam);
+    if (template) addTemplateToMyDocuments(template);
   }, [searchParams]);
 
   useEffect(() => {
@@ -223,17 +242,7 @@ export function ChecklistPage() {
     }
   }, [trackerRecords]);
 
-  const switchTab = (next: ViewTab) => {
-    setViewTab(next);
-    const params = new URLSearchParams(searchParams);
-    if (next === 'my-documents') {
-      params.set('tab', 'my-documents');
-    } else {
-      params.delete('tab');
-    }
-    params.delete('open');
-    setSearchParams(params, { replace: true });
-  };
+
 
   const handleAddTrackerRecord = (e: FormEvent) => {
     e.preventDefault();
@@ -263,49 +272,35 @@ export function ChecklistPage() {
     setTrackerRecords((prev) => prev.filter((r) => r.id !== id));
   };
 
-  const syncToChecklistChecked = (rec: ApplicationRecord) => {
+  const syncToChecklist = (rec: ApplicationRecord) => {
     const matched = findMatchingTemplate(rec);
     const targetId = matched ? matched.id : `tracker-${rec.id}`;
-    const now = new Date().toISOString();
     let openedId = targetId;
 
     setSavedList((prev) => {
-      const existingIndex = prev.findIndex(
-        (c) => c.id === targetId || c.templateId === targetId
-      );
-      if (existingIndex >= 0) {
-        const existing = prev[existingIndex];
+      const existing = prev.find((item) => item.id === targetId || item.templateId === targetId);
+      if (existing) {
         openedId = existing.id;
-        return prev.map((c, idx) =>
-          idx === existingIndex
-            ? {
-                ...existing,
-                updatedAt: now,
-                items: existing.items.map((item) => ({ ...item, checked: true })),
-              }
-            : c
-        );
+        return prev;
       }
-      const tpl = matched ?? createCustomChecklistTemplate(rec.serviceTitle);
-      const created: SavedChecklist = {
-        id: targetId,
-        templateId: targetId,
-        title: tpl.title,
-        plainTitle: tpl.plainTitle,
-        category: tpl.category,
-        department: rec.department || tpl.department,
-        estimatedTime: tpl.estimatedTime,
-        fee: tpl.fee,
-        officialUrl: tpl.officialUrl,
-        summary: tpl.summary,
-        plainSummary: tpl.plainSummary,
-        updatedAt: now,
-        items: tpl.items.map((item) => ({ ...item, checked: true })),
-      };
-      return [created, ...prev];
+
+      if (matched) {
+        const created = buildSavedFromTemplate(matched);
+        return [created, ...prev];
+      }
+      return prev;
     });
 
-    setTrackerNotice({ title: rec.serviceTitle, checklistId: openedId });
+    if (matched) {
+      setTrackerNotice({ title: rec.serviceTitle, checklistId: openedId });
+      return;
+    }
+
+    // Unmatched tracker services use the same Sarvam-generated checklist flow as manual creation.
+    setDocumentName(rec.serviceTitle);
+    void createGeneratedChecklist(rec.serviceTitle).then((generatedId) => {
+      if (generatedId) setTrackerNotice({ title: rec.serviceTitle, checklistId: generatedId });
+    });
   };
 
   const activeChecklist = useMemo(
@@ -329,30 +324,95 @@ export function ChecklistPage() {
     });
   }, [query, category]);
 
-  const openTemplate = (tpl: DocumentChecklistTemplate) => {
-    setSavedList((prev) => {
-      const existing = prev.find((c) => c.templateId === tpl.id);
-      if (existing) {
-        return prev;
-      }
-      return [buildSavedFromTemplate(tpl), ...prev];
-    });
-    const existing = savedList.find((c) => c.templateId === tpl.id);
-    setActiveId(existing ? existing.id : tpl.id);
+  const addTemplateToMyDocuments = (tpl: DocumentChecklistTemplate) => {
+    const existing = savedList.find((item) => item.templateId === tpl.id || item.id === tpl.id);
+    if (existing) {
+      setActiveId(existing.id);
+    } else {
+      const created = buildSavedFromTemplate(tpl);
+      setSavedList((prev) => prev.some((item) => item.templateId === tpl.id) ? prev : [created, ...prev]);
+      setActiveId(created.id);
+    }
     setFilterMode('all');
     setCopied(false);
   };
 
-  const createCustomChecklist = (name: string) => {
+  async function createGeneratedChecklist(name: string): Promise<string | null> {
     const clean = name.trim();
-    if (!clean) return;
-    const tpl = createCustomChecklistTemplate(clean);
-    const created = buildSavedFromTemplate(tpl);
-    setSavedList((prev) => [created, ...prev]);
-    setActiveId(created.id);
-    setFilterMode('all');
-    setQuery('');
-    setCopied(false);
+    if (clean.length < 2) {
+      setGenerationError('Enter a document name with at least 2 characters.');
+      setCreateDocumentModalOpen(true);
+      return null;
+    }
+
+    const normalizedName = clean.toLowerCase().replace(/\b(application|document|service|process)\b/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+    const existing = savedList.find((item) => {
+      const candidate = `${item.title} ${item.plainTitle}`.toLowerCase().replace(/\b(application|document|service|process)\b/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+      return normalizedName.length >= 3 && candidate.length >= 3 && (candidate === normalizedName || candidate.includes(normalizedName) || normalizedName.includes(candidate));
+    });
+    if (existing) {
+      setActiveId(existing.id);
+      setCreateDocumentModalOpen(false);
+      setGenerationError('');
+      return existing.id;
+    }
+
+    setGeneratingChecklist(true);
+    setGenerationError('');
+    try {
+      const generated = await generateDocumentChecklist(clean);
+      const slug = clean.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 36) || 'document';
+      const id = `ai-${slug}-${Date.now()}`;
+      const created: SavedChecklist = {
+        id,
+        templateId: id,
+        title: generated.title || clean,
+        plainTitle: generated.title || clean,
+        category: generated.category,
+        department: generated.department,
+        estimatedTime: generated.estimatedTime,
+        fee: generated.fee,
+        officialUrl: generated.officialUrl,
+        summary: generated.summary,
+        plainSummary: generated.plainSummary,
+        sourceNote: generated.sourceNote,
+        updatedAt: new Date().toISOString(),
+        items: generated.items.map((item, index) => ({
+          id: `${id}-item-${index + 1}`,
+          label: item.label,
+          plainLabel: item.plainLabel || item.label,
+          required: item.required,
+          note: item.note,
+          group: item.group,
+          checked: false,
+        })),
+      };
+      setSavedList((prev) => [created, ...prev]);
+      setActiveId(id);
+      setFilterMode('all');
+      setQuery('');
+      setCreateDocumentModalOpen(false);
+      setDocumentName('');
+      setCopied(false);
+      return id;
+    } catch (error) {
+      setGenerationError(error instanceof Error ? error.message : 'Could not generate the checklist. Please try again.');
+      setCreateDocumentModalOpen(true);
+      return null;
+    } finally {
+      setGeneratingChecklist(false);
+    }
+  }
+
+  const openCreateDocumentModal = (prefill = '') => {
+    setDocumentName(prefill);
+    setGenerationError('');
+    setCreateDocumentModalOpen(true);
+  };
+
+  const handleCreateDocumentSubmit = (event: FormEvent) => {
+    event.preventDefault();
+    void createGeneratedChecklist(documentName);
   };
 
   const updateActive = (updater: (current: SavedChecklist) => SavedChecklist) => {
@@ -544,6 +604,9 @@ export function ChecklistPage() {
               </h1>
               <p className="text-xs text-[var(--muted)]">{activeChecklist.department}</p>
               <p className="text-sm text-[var(--muted)] max-w-2xl">{displaySummary}</p>
+              {activeChecklist.sourceNote && (
+                <p className="max-w-2xl text-[11px] leading-relaxed text-[var(--muted-subtle)]">{activeChecklist.sourceNote}</p>
+              )}
             </div>
 
             <div className="flex flex-col items-end gap-1.5 shrink-0">
@@ -887,582 +950,209 @@ export function ChecklistPage() {
   }
 
   return (
-    <div className="space-y-5">
-      {/* Page Header */}
+    <div className="space-y-7">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="font-display text-2xl font-bold tracking-tight">Document Checklist</h1>
+          <h1 className="font-display text-2xl font-bold tracking-tight">Document Checklists</h1>
           <p className="text-sm text-[var(--muted)]">
-            Prepare step-by-step checklists or manage your saved documents and applications in My Documents.
+            Keep your own document checklists together, or start from a government-service template.
           </p>
         </div>
-        <Badge tone="teal">{DOCUMENT_CHECKLISTS.length} templates ready</Badge>
+        <Button
+          variant="teal"
+          leftIcon={<FilePlus2 className="h-4 w-4" />}
+          onClick={() => openCreateDocumentModal(query)}
+        >
+          Create a document
+        </Button>
       </div>
 
-      {/* Section Tabs: Browse vs My Documents */}
-      <div
-        role="tablist"
-        aria-label="Checklist sections"
-        className="inline-flex flex-wrap items-center gap-1.5 rounded-2xl border border-[var(--border)] bg-[var(--surface-subtle)] p-1.5"
-      >
-        <button
-          type="button"
-          role="tab"
-          aria-selected={viewTab === 'browse'}
-          onClick={() => switchTab('browse')}
-          className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition cursor-pointer ${
-            viewTab === 'browse'
-              ? 'bg-[var(--surface)] text-[var(--text)] shadow-sm ring-1 ring-[var(--border)]'
-              : 'text-[var(--muted)] hover:text-[var(--text)]'
-          }`}
-        >
-          <ListChecks className="h-4 w-4 text-[var(--brand-teal)]" />
-          All Checklists
-          <span className="rounded-full bg-[var(--surface-subtle)] px-2 py-0.5 text-[11px] font-medium tabular-nums text-[var(--muted)]">
-            {DOCUMENT_CHECKLISTS.length}
-          </span>
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={viewTab === 'my-documents'}
-          onClick={() => switchTab('my-documents')}
-          className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition cursor-pointer ${
-            viewTab === 'my-documents'
-              ? 'bg-[var(--surface)] text-[var(--text)] shadow-sm ring-1 ring-[var(--border)]'
-              : 'text-[var(--muted)] hover:text-[var(--text)]'
-          }`}
-        >
-          <FolderKanban className="h-4 w-4 text-[var(--brand-teal)]" />
-          My Documents
-          <span className="rounded-full bg-[var(--brand-teal-soft)] px-2 py-0.5 text-[11px] font-semibold tabular-nums text-[var(--brand-teal)]">
-            {savedList.length + trackerRecords.length}
-          </span>
-        </button>
-      </div>
-
-      {viewTab === 'my-documents' ? (
-        <div className="space-y-6">
-          {/* Saved Checklists inside My Documents */}
-          <div className="space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h2 className="font-display text-lg font-bold text-[var(--text)]">
-                  Saved Checklists
-                </h2>
-                <p className="text-xs text-[var(--muted)]">
-                  Your in-progress and completed document preparation lists.
-                </p>
-              </div>
-              <Button
-                variant="secondary"
-                size="sm"
-                leftIcon={<Plus className="h-3.5 w-3.5" />}
-                onClick={() => switchTab('browse')}
-              >
-                Browse templates
-              </Button>
-            </div>
-
-            {savedList.length === 0 ? (
-              <Card className="p-6 text-center space-y-2">
-                <p className="text-sm font-medium text-[var(--text)]">No saved checklists yet</p>
-                <p className="text-xs text-[var(--muted)]">
-                  Open any template from All Checklists or mark an application below to save it here.
-                </p>
-              </Card>
-            ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-                {savedList.map((saved) => {
-                  const done = saved.items.filter((i) => i.checked).length;
-                  const total = saved.items.length;
-                  const pct = total > 0 ? Math.round((done / total) * 100) : 0;
-                  return (
-                    <Card
-                      key={saved.id}
-                      interactive
-                      className="flex flex-col justify-between gap-3 p-4"
-                    >
-                      <div className="flex items-start justify-between gap-2">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setActiveId(saved.id);
-                            setFilterMode('all');
-                          }}
-                          className="text-left min-w-0 flex-1 cursor-pointer"
-                        >
-                          <div className="text-sm font-bold text-[var(--text)] truncate">
-                            {plainWords ? saved.plainTitle : saved.title}
-                          </div>
-                          <div className="text-[11px] text-[var(--muted)] truncate">
-                            {done}/{total} ready · {pct}%
-                          </div>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => deleteSavedChecklist(saved.id)}
-                          aria-label={`Delete ${saved.title}`}
-                          className="rounded-lg p-1 text-[var(--muted)] hover:bg-[var(--surface-subtle)] hover:text-[var(--danger)] transition cursor-pointer"
-                        >
-                          <Trash2 className="h-3.5 w-3.5" />
-                        </button>
-                      </div>
-                      <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--surface-subtle)]">
-                        <div
-                          className="h-full rounded-full bg-[var(--brand-teal)] transition-all"
-                          style={{ width: `${pct}%` }}
-                        />
-                      </div>
-                      <Button
-                        variant="secondary"
-                        size="sm"
-                        onClick={() => {
-                          setActiveId(saved.id);
-                          setFilterMode('all');
-                        }}
-                        rightIcon={<ArrowRight className="h-3.5 w-3.5" />}
-                      >
-                        Resume checklist
-                      </Button>
-                    </Card>
-                  );
-                })}
-              </div>
-            )}
-          </div>
-
-          {/* Integrated Application Status Tracker inside My Documents */}
-          <div className="space-y-3 border-t border-[var(--border)] pt-6">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <h2 className="font-display text-lg font-bold text-[var(--text)]">
-                  My Applications &amp; Status
-                </h2>
-                <p className="text-xs text-[var(--muted)]">
-                  Track reference IDs, current verification stages, deadlines, and sync docs straight into your checklist.
-                </p>
-              </div>
-              <Button
-                variant="teal"
-                size="sm"
-                leftIcon={<Plus className="h-4 w-4" />}
-                onClick={() => setTrackerModalOpen(true)}
-              >
-                Add application
-              </Button>
-            </div>
-
-            {trackerNotice && (
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--brand-teal)]/35 bg-[var(--brand-teal-soft)] px-4 py-2.5 text-xs text-[var(--text)]">
-                <span>
-                  <strong className="font-semibold">{trackerNotice.title}</strong> updated in
-                  Checklist and marked checked.
-                </span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActiveId(trackerNotice.checklistId);
-                    setFilterMode('all');
-                  }}
-                  className="font-semibold text-[var(--brand-teal)] hover:underline cursor-pointer"
-                >
-                  Open checklist →
-                </button>
-              </div>
-            )}
-
-            {trackerRecords.length === 0 ? (
-              <EmptyState
-                icon={<FolderKanban className="h-5 w-5" />}
-                title="No tracked applications"
-                description="Add a submitted government application to keep its reference ID and status right alongside your checklists."
-                action={
-                  <Button
-                    variant="teal"
-                    size="sm"
-                    leftIcon={<Plus className="h-4 w-4" />}
-                    onClick={() => setTrackerModalOpen(true)}
-                  >
-                    Add application
-                  </Button>
-                }
-              />
-            ) : (
-              <div className="space-y-3">
-                {trackerRecords.map((rec) => {
-                  const meta = STATUS_META[rec.status];
-                  const targetId = getChecklistIdForRecord(rec);
-                  const entry = savedList.find(
-                    (c) => c.id === targetId || c.templateId === targetId
-                  );
-                  const isChecklistChecked = Boolean(
-                    entry && entry.items.length > 0 && entry.items.every((i) => i.checked)
-                  );
-                  return (
-                    <Card key={rec.id} className="space-y-3">
-                      <div className="flex flex-wrap items-start justify-between gap-3">
-                        <div className="space-y-1">
-                          <div className="flex flex-wrap items-center gap-2">
-                            <h3 className="font-display text-base font-bold">{rec.serviceTitle}</h3>
-                            <Badge tone={meta.tone}>{meta.label}</Badge>
-                          </div>
-                          <p className="text-xs text-[var(--muted)]">
-                            {rec.department} · Ref:{' '}
-                            <span className="font-mono text-[var(--text)]">{rec.referenceId}</span>
-                          </p>
-                        </div>
-
-                        <div className="flex items-center gap-2">
-                          <div className="w-40">
-                            <Select
-                              aria-label="Update application status"
-                              value={rec.status}
-                              onChange={(e) =>
-                                updateTrackerStatus(rec.id, e.target.value as ApplicationStatus)
-                              }
-                              options={Object.entries(STATUS_META).map(([value, m]) => ({
-                                value,
-                                label: m.label,
-                              }))}
-                            />
-                          </div>
-                          <button
-                            type="button"
-                            onClick={() => syncToChecklistChecked(rec)}
-                            title={
-                              isChecklistChecked
-                                ? 'Updated & checked in Checklist'
-                                : 'Update & mark checked in Checklist'
-                            }
-                            aria-label={
-                              isChecklistChecked
-                                ? `${rec.serviceTitle} checked in Checklist`
-                                : `Add ${rec.serviceTitle} to Checklist as checked`
-                            }
-                            className={`rounded-xl border p-2.5 transition cursor-pointer ${
-                              isChecklistChecked
-                                ? 'border-[var(--brand-teal)]/50 bg-[var(--brand-teal-soft)] text-[var(--brand-teal)] hover:border-[var(--brand-teal)]'
-                                : 'border-[var(--border)] text-[var(--muted)] hover:text-[var(--brand-teal)] hover:border-[var(--brand-teal)]/40'
-                            }`}
-                          >
-                            <ListChecks className="h-4 w-4" />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => removeTrackerRecord(rec.id)}
-                            aria-label="Delete application"
-                            className="rounded-xl border border-[var(--border)] p-2.5 text-[var(--muted)] hover:text-[var(--danger)] hover:border-[var(--danger)]/40 transition cursor-pointer"
-                          >
-                            <Trash2 className="h-4 w-4" />
-                          </button>
-                        </div>
-                      </div>
-
-                      <div className="flex flex-wrap items-center gap-4 text-xs text-[var(--muted)] tabular-nums">
-                        <span>Submitted: {rec.submittedAt}</span>
-                        {rec.nextDeadline && (
-                          <span className="inline-flex items-center gap-1 font-medium text-[var(--warning)]">
-                            <Calendar className="h-3.5 w-3.5" />
-                            Deadline: {rec.nextDeadline}
-                          </span>
-                        )}
-                      </div>
-                      {rec.notes && <p className="text-xs text-[var(--muted)]">{rec.notes}</p>}
-                    </Card>
-                  );
-                })}
-              </div>
-            )}
-          </div>
-
-          <Modal
-            open={trackerModalOpen}
-            onClose={() => setTrackerModalOpen(false)}
-            title="Add Application to My Documents"
-            description="Stored locally on your device so you never lose a reference number."
-          >
-            <form onSubmit={handleAddTrackerRecord} className="space-y-3.5">
-              <Input
-                label="Service title"
-                placeholder="e.g. Caste Certificate Renewal"
-                value={serviceTitle}
-                onChange={(e) => setServiceTitle(e.target.value)}
-                required
-              />
-              <Input
-                label="Department"
-                placeholder="e.g. Revenue Department"
-                value={department}
-                onChange={(e) => setDepartment(e.target.value)}
-              />
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <Input
-                  label="Reference ID"
-                  placeholder="e.g. CST-2026-1122"
-                  value={referenceId}
-                  onChange={(e) => setReferenceId(e.target.value)}
-                />
-                <Input
-                  label="Next deadline (optional)"
-                  type="date"
-                  value={nextDeadline}
-                  onChange={(e) => setNextDeadline(e.target.value)}
-                />
-              </div>
-              <div className="flex justify-end gap-2 pt-2">
-                <Button variant="secondary" size="sm" onClick={() => setTrackerModalOpen(false)}>
-                  Cancel
-                </Button>
-                <Button type="submit" variant="teal" size="sm">
-                  Save record
-                </Button>
-              </div>
-            </form>
-          </Modal>
-        </div>
-      ) : (
-        <>
-
-      {/* Search Box + Quick Suggestions + Category Filters */}
-      <Card className="space-y-4">
-        <div className="flex flex-wrap sm:flex-nowrap items-center gap-2">
-          <div className="flex-1 min-w-[220px]">
-            <Input
-              placeholder="Search document (e.g., Passport, Income Certificate, PAN, DL, Ration Card)..."
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              leftIcon={<Search className="h-4 w-4" />}
-              rightSlot={
-                query ? (
-                  <button
-                    type="button"
-                    onClick={() => setQuery('')}
-                    aria-label="Clear search"
-                    className="rounded-md p-0.5 text-[var(--muted)] hover:text-[var(--text)] cursor-pointer"
-                  >
-                    <X className="h-3.5 w-3.5" />
-                  </button>
-                ) : undefined
-              }
-            />
-          </div>
-          {query.trim().length > 1 && (
-            <Button
-              variant="teal"
-              size="sm"
-              leftIcon={<Plus className="h-3.5 w-3.5" />}
-              onClick={() => createCustomChecklist(query)}
-            >
-              Custom list
-            </Button>
-          )}
-        </div>
-
-        {/* Quick Pick Chips */}
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted-subtle)]">
-            Popular:
-          </span>
-          {QUICK_SEARCH_CHIPS.map((chip) => (
-            <button
-              key={chip}
-              type="button"
-              onClick={() => setQuery(chip)}
-              className="rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] px-2.5 py-1 text-xs font-medium text-[var(--text)] transition hover:border-[var(--brand-teal)] hover:bg-[var(--brand-teal-soft)] hover:text-[var(--brand-teal)] cursor-pointer"
-            >
-              {chip}
-            </button>
-          ))}
-        </div>
-
-        {/* Category Filter Pills */}
-        <div className="flex flex-wrap gap-1.5 border-t border-[var(--border)] pt-3">
-          {CHECKLIST_CATEGORIES.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => setCategory(cat)}
-              className={`rounded-full border px-3 py-1 text-xs font-medium transition cursor-pointer ${
-                category === cat
-                  ? 'border-[var(--brand-teal)] bg-[var(--brand-teal-soft)] text-[var(--brand-teal)]'
-                  : 'border-[var(--border)] bg-[var(--surface-subtle)] text-[var(--muted)] hover:border-[var(--border-strong)] hover:text-[var(--text)]'
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
-      </Card>
-
-      {/* Saved / In-Progress Checklists */}
-      {savedList.length > 0 && !query.trim() && category === 'All' && (
-        <div className="space-y-2.5">
-          <div className="flex items-center justify-between">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--muted-subtle)]">
-              Your saved checklists ({savedList.length})
+      {/* User-created and saved documents always appear first. */}
+      <section id="my-documents" className="space-y-3 scroll-mt-24">
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h2 className="font-display text-lg font-bold uppercase tracking-wide text-[var(--text)]">
+              My Documents
             </h2>
+            <p className="text-xs text-[var(--muted)]">
+              Documents you created with AI or added from the default checklists.
+            </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+          <Badge tone="teal">{savedList.length} saved</Badge>
+        </div>
+
+        {savedList.length === 0 ? (
+          <Card className="flex flex-col items-center gap-3 px-5 py-8 text-center">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--brand-teal-soft)] text-[var(--brand-teal)]">
+              <FolderKanban className="h-5 w-5" />
+            </div>
+            <div className="space-y-1">
+              <h3 className="text-sm font-semibold text-[var(--text)]">Your documents will appear here</h3>
+              <p className="max-w-md text-xs leading-relaxed text-[var(--muted)]">
+                Create a checklist for any document with Sarvam AI, or add one of the default government checklists below.
+              </p>
+            </div>
+            <Button variant="teal" size="sm" leftIcon={<Plus className="h-3.5 w-3.5" />} onClick={() => openCreateDocumentModal(query)}>
+              Create your first document
+            </Button>
+          </Card>
+        ) : (
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
             {savedList.map((saved) => {
-              const done = saved.items.filter((i) => i.checked).length;
+              const done = saved.items.filter((item) => item.checked).length;
               const total = saved.items.length;
               const pct = total > 0 ? Math.round((done / total) * 100) : 0;
               return (
-                <Card
-                  key={saved.id}
-                  interactive
-                  className="flex flex-col justify-between gap-3 p-4"
-                >
+                <Card key={saved.id} className="flex flex-col justify-between gap-3 p-4">
                   <div className="flex items-start justify-between gap-2">
                     <button
                       type="button"
-                      onClick={() => {
-                        setActiveId(saved.id);
-                        setFilterMode('all');
-                      }}
-                      className="text-left min-w-0 flex-1 cursor-pointer"
+                      onClick={() => { setActiveId(saved.id); setFilterMode('all'); }}
+                      className="min-w-0 flex-1 cursor-pointer text-left"
                     >
-                      <div className="text-sm font-bold text-[var(--text)] truncate">
+                      <div className="mb-1 flex flex-wrap items-center gap-1.5">
+                        <Badge tone="navy">{saved.category}</Badge>
+                        {saved.id.startsWith('ai-') && <Badge tone="teal">AI generated</Badge>}
+                      </div>
+                      <h3 className="truncate text-sm font-bold text-[var(--text)]">
                         {plainWords ? saved.plainTitle : saved.title}
-                      </div>
-                      <div className="text-[11px] text-[var(--muted)] truncate">
-                        {done}/{total} ready · {pct}%
-                      </div>
+                      </h3>
+                      <p className="mt-1 line-clamp-2 text-[11px] text-[var(--muted)]">{saved.department}</p>
                     </button>
                     <button
                       type="button"
                       onClick={() => deleteSavedChecklist(saved.id)}
                       aria-label={`Delete ${saved.title}`}
-                      className="rounded-lg p-1 text-[var(--muted)] hover:bg-[var(--surface-subtle)] hover:text-[var(--danger)] transition cursor-pointer"
+                      className="rounded-lg p-1.5 text-[var(--muted)] transition hover:bg-[var(--surface-subtle)] hover:text-[var(--danger)]"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
                   </div>
-                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--surface-subtle)]">
-                    <div
-                      className="h-full rounded-full bg-[var(--brand-teal)] transition-all"
-                      style={{ width: `${pct}%` }}
-                    />
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between text-[11px] text-[var(--muted)]">
+                      <span>{done} of {total} items checked</span>
+                      <span className="font-semibold tabular-nums">{pct}%</span>
+                    </div>
+                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--surface-subtle)]">
+                      <div className="h-full rounded-full bg-[var(--brand-teal)] transition-all" style={{ width: `${pct}%` }} />
+                    </div>
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      className="w-full"
+                      onClick={() => { setActiveId(saved.id); setFilterMode('all'); }}
+                      rightIcon={<ArrowRight className="h-3.5 w-3.5" />}
+                    >
+                      Open checklist
+                    </Button>
                   </div>
-                  <Button
-                    variant="secondary"
-                    size="sm"
-                    onClick={() => {
-                      setActiveId(saved.id);
-                      setFilterMode('all');
-                    }}
-                    rightIcon={<ArrowRight className="h-3.5 w-3.5" />}
-                  >
-                    Resume checklist
-                  </Button>
                 </Card>
               );
             })}
           </div>
-        </div>
-      )}
+        )}
+      </section>
 
-      {/* Search Results Grid */}
-      <div className="space-y-3">
-        <div className="flex items-center justify-between gap-2">
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--muted-subtle)]">
-            {query.trim()
-              ? `Matching documents (${filteredTemplates.length})`
-              : 'Choose a document to prepare'}
-          </h2>
+      {/* Default documents remain visible below My Documents. */}
+      <section id="default-documents" className="space-y-4 scroll-mt-24">
+        <div className="flex flex-wrap items-end justify-between gap-2 border-t border-[var(--border)] pt-6">
+          <div>
+            <h2 className="font-display text-lg font-bold uppercase tracking-wide text-[var(--text)]">
+              Default Documents
+            </h2>
+            <p className="text-xs text-[var(--muted)]">
+              Ready-made checklists. Add any one to My Documents to track your progress.
+            </p>
+          </div>
+          <Badge tone="navy">{DOCUMENT_CHECKLISTS.length} templates</Badge>
         </div>
+
+        <Card className="space-y-4">
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="min-w-[220px] flex-1">
+              <Input
+                placeholder="Search a document (e.g. Passport, PAN, e-Shram, Vehicle RC)..."
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                leftIcon={<Search className="h-4 w-4" />}
+                rightSlot={query ? (
+                  <button type="button" onClick={() => setQuery('')} aria-label="Clear search" className="rounded-md p-0.5 text-[var(--muted)] hover:text-[var(--text)]">
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                ) : undefined}
+              />
+            </div>
+            {query.trim().length > 1 && (
+              <Button variant="teal" size="sm" leftIcon={<Plus className="h-3.5 w-3.5" />} onClick={() => openCreateDocumentModal(query.trim())}>
+                Generate with AI
+              </Button>
+            )}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted-subtle)]">Popular:</span>
+            {QUICK_SEARCH_CHIPS.map((chip) => (
+              <button key={chip} type="button" onClick={() => setQuery(chip)} className="cursor-pointer rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] px-2.5 py-1 text-xs font-medium text-[var(--text)] transition hover:border-[var(--brand-teal)] hover:bg-[var(--brand-teal-soft)] hover:text-[var(--brand-teal)]">
+                {chip}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap gap-1.5 border-t border-[var(--border)] pt-3">
+            {CHECKLIST_CATEGORIES.map((cat) => (
+              <button key={cat} type="button" onClick={() => setCategory(cat)} className={`cursor-pointer rounded-full border px-3 py-1 text-xs font-medium transition ${category === cat ? 'border-[var(--brand-teal)] bg-[var(--brand-teal-soft)] text-[var(--brand-teal)]' : 'border-[var(--border)] bg-[var(--surface-subtle)] text-[var(--muted)] hover:border-[var(--border-strong)] hover:text-[var(--text)]'}`}>
+                {cat}
+              </button>
+            ))}
+          </div>
+        </Card>
 
         {filteredTemplates.length === 0 ? (
           <EmptyState
             icon={<ListChecks className="h-5 w-5" />}
-            title={`No preset checklist for "${query.trim()}"`}
-            description="You can still create a custom checklist right now and add the exact documents you need."
-            action={
-              <div className="flex flex-wrap items-center justify-center gap-2">
-                <Button
-                  variant="teal"
-                  size="sm"
-                  leftIcon={<Plus className="h-3.5 w-3.5" />}
-                  onClick={() => createCustomChecklist(query)}
-                >
-                  Create checklist for "{query.trim()}"
-                </Button>
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  onClick={() => {
-                    setQuery('');
-                    setCategory('All');
-                  }}
-                >
-                  Reset search
-                </Button>
-              </div>
-            }
+            title={query.trim() ? `No default checklist for “${query.trim()}”` : 'No documents in this category'}
+            description={query.trim() ? 'Create a document checklist with Sarvam AI. You can add your own items after it is generated.' : 'Choose another category to browse available document checklists.'}
+            action={query.trim() ? (
+              <Button variant="teal" size="sm" leftIcon={<Plus className="h-3.5 w-3.5" />} onClick={() => openCreateDocumentModal(query.trim())}>
+                Create with AI
+              </Button>
+            ) : (
+              <Button variant="secondary" size="sm" onClick={() => setCategory('All')}>Show all categories</Button>
+            )}
           />
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {filteredTemplates.map((tpl) => {
               const title = plainWords ? tpl.plainTitle : tpl.title;
               const summary = plainWords ? tpl.plainSummary : tpl.summary;
-              const reqCount = tpl.items.filter((i) => i.required).length;
-              const saved = savedList.find((s) => s.templateId === tpl.id);
-              const savedDone = saved ? saved.items.filter((i) => i.checked).length : 0;
-
+              const requiredCount = tpl.items.filter((item) => item.required).length;
+              const saved = savedList.find((item) => item.templateId === tpl.id || item.id === tpl.id);
+              const savedDone = saved ? saved.items.filter((item) => item.checked).length : 0;
               return (
-                <Card key={tpl.id} interactive className="flex flex-col justify-between gap-4">
+                <Card key={tpl.id} className="flex flex-col justify-between gap-4">
                   <div className="space-y-2.5">
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <Badge tone="navy">{tpl.category}</Badge>
-                        {saved && (
-                          <Badge tone="teal">
-                            Saved · {savedDone}/{saved.items.length}
-                          </Badge>
-                        )}
-                      </div>
-                      <span className="text-[11px] font-medium text-[var(--muted-subtle)] tabular-nums shrink-0">
-                        {reqCount} required
-                      </span>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <Badge tone="navy">{tpl.category}</Badge>
+                      <span className="text-[11px] font-medium text-[var(--muted-subtle)]">{requiredCount} required items</span>
                     </div>
                     <div>
-                      <h3 className="font-display text-base font-bold text-[var(--text)]">
-                        {title}
-                      </h3>
+                      <h3 className="font-display text-base font-bold text-[var(--text)]">{title}</h3>
                       <p className="text-xs text-[var(--muted)]">{tpl.department}</p>
                     </div>
                     <p className="text-xs leading-relaxed text-[var(--muted)]">{summary}</p>
                   </div>
-
                   <div className="space-y-3 border-t border-[var(--border)] pt-3">
                     <div className="flex flex-wrap gap-3 text-xs text-[var(--muted)]">
-                      <span className="inline-flex items-center gap-1">
-                        <Clock className="h-3.5 w-3.5 text-[var(--brand-teal)]" />
-                        {tpl.estimatedTime}
-                      </span>
-                      <span className="inline-flex items-center gap-1">
-                        <IndianRupee className="h-3.5 w-3.5 text-[var(--brand-teal)]" />
-                        {tpl.fee}
-                      </span>
+                      <span className="inline-flex items-center gap-1"><Clock className="h-3.5 w-3.5 text-[var(--brand-teal)]" />{tpl.estimatedTime}</span>
+                      <span className="inline-flex items-center gap-1"><IndianRupee className="h-3.5 w-3.5 text-[var(--brand-teal)]" />{tpl.fee}</span>
                     </div>
-                    <div className="flex items-center justify-between gap-2">
-                      <Button
-                        variant={saved ? 'teal' : 'primary'}
-                        size="sm"
-                        leftIcon={<ListChecks className="h-3.5 w-3.5" />}
-                        onClick={() => openTemplate(tpl)}
-                      >
-                        {saved ? 'Open saved checklist' : 'Prepare checklist'}
+                    {saved && <p className="text-[11px] font-medium text-[var(--brand-teal)]">In My Documents · {savedDone}/{saved.items.length} checked</p>}
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <Button variant={saved ? 'secondary' : 'teal'} size="sm" leftIcon={<ListChecks className="h-3.5 w-3.5" />} onClick={() => addTemplateToMyDocuments(tpl)}>
+                        {saved ? 'Open in My Documents' : 'Add to My Documents'}
                       </Button>
-                      <a
-                        href={tpl.officialUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--surface-subtle)] px-2.5 py-1.5 text-xs font-medium text-[var(--text)] hover:border-[var(--border-strong)]"
-                      >
-                        .gov.in
-                        <ExternalLink className="h-3 w-3" />
+                      <a href={tpl.officialUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--surface-subtle)] px-2.5 py-1.5 text-xs font-medium text-[var(--text)] hover:border-[var(--border-strong)]">
+                        Official portal <ExternalLink className="h-3 w-3" />
                       </a>
                     </div>
                   </div>
@@ -1471,9 +1161,113 @@ export function ChecklistPage() {
             })}
           </div>
         )}
-      </div>
-        </>
-      )}
+      </section>
+
+      {/* Application tracker is kept separate from document creation. */}
+      <section className="space-y-3 border-t border-[var(--border)] pt-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="font-display text-lg font-bold text-[var(--text)]">My Applications &amp; Status</h2>
+            <p className="text-xs text-[var(--muted)]">Track submitted applications separately from your document checklist.</p>
+          </div>
+          <Button variant="secondary" size="sm" leftIcon={<Plus className="h-4 w-4" />} onClick={() => setTrackerModalOpen(true)}>
+            Add application record
+          </Button>
+        </div>
+
+        {trackerNotice && (
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--brand-teal)]/35 bg-[var(--brand-teal-soft)] px-4 py-2.5 text-xs text-[var(--text)]">
+            <span><strong className="font-semibold">{trackerNotice.title}</strong> added to My Documents. Its checklist starts with every item unchecked.</span>
+            <button type="button" onClick={() => { setActiveId(trackerNotice.checklistId); setFilterMode('all'); }} className="font-semibold text-[var(--brand-teal)] hover:underline">Open checklist →</button>
+          </div>
+        )}
+
+        {trackerRecords.length === 0 ? (
+          <Card className="px-4 py-5 text-center text-xs text-[var(--muted)]">No application records yet.</Card>
+        ) : (
+          <div className="space-y-3">
+            {trackerRecords.map((rec) => {
+              const meta = STATUS_META[rec.status];
+              const targetId = getChecklistIdForRecord(rec);
+              const entry = savedList.find((item) => item.id === targetId || item.templateId === targetId);
+              return (
+                <Card key={rec.id} className="space-y-3">
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div className="space-y-1">
+                      <div className="flex flex-wrap items-center gap-2"><h3 className="font-display text-base font-bold">{rec.serviceTitle}</h3><Badge tone={meta.tone}>{meta.label}</Badge></div>
+                      <p className="text-xs text-[var(--muted)]">{rec.department} · Ref: <span className="font-mono text-[var(--text)]">{rec.referenceId}</span></p>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <div className="w-40">
+                        <Select aria-label="Update application status" value={rec.status} onChange={(event) => updateTrackerStatus(rec.id, event.target.value as ApplicationStatus)} options={Object.entries(STATUS_META).map(([value, item]) => ({ value, label: item.label }))} />
+                      </div>
+                      <button type="button" onClick={() => syncToChecklist(rec)} title={entry ? 'Open checklist in My Documents' : 'Add an unchecked checklist to My Documents'} aria-label={entry ? `Open ${rec.serviceTitle} checklist` : `Add ${rec.serviceTitle} checklist to My Documents`} className={`rounded-xl border p-2.5 transition ${entry ? 'border-[var(--brand-teal)]/50 bg-[var(--brand-teal-soft)] text-[var(--brand-teal)]' : 'border-[var(--border)] text-[var(--muted)] hover:border-[var(--brand-teal)]/40 hover:text-[var(--brand-teal)]'}`}>
+                        <ListChecks className="h-4 w-4" />
+                      </button>
+                      <button type="button" onClick={() => removeTrackerRecord(rec.id)} aria-label="Delete application record" className="rounded-xl border border-[var(--border)] p-2.5 text-[var(--muted)] transition hover:border-[var(--danger)]/40 hover:text-[var(--danger)]">
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-4 text-xs text-[var(--muted)] tabular-nums">
+                    <span>Submitted: {rec.submittedAt}</span>
+                    {rec.nextDeadline && <span className="inline-flex items-center gap-1 font-medium text-[var(--warning)]"><Calendar className="h-3.5 w-3.5" />Deadline: {rec.nextDeadline}</span>}
+                  </div>
+                  {rec.notes && <p className="text-xs text-[var(--muted)]">{rec.notes}</p>}
+                </Card>
+              );
+            })}
+          </div>
+        )}
+      </section>
+
+      <Modal
+        open={createDocumentModalOpen}
+        onClose={() => { if (!generatingChecklist) setCreateDocumentModalOpen(false); }}
+        title="Create a document checklist"
+        description="Enter only the document name. Sarvam AI will generate a starter checklist for it."
+      >
+        <form onSubmit={handleCreateDocumentSubmit} className="space-y-3.5">
+          <Input
+            label="Document name"
+            placeholder="e.g. Encumbrance Certificate"
+            value={documentName}
+            onChange={(event) => setDocumentName(event.target.value)}
+            maxLength={100}
+            required
+            disabled={generatingChecklist}
+            autoFocus
+          />
+          <p className="text-[11px] leading-relaxed text-[var(--muted)]">The checklist opens with every item unchecked. You can add your own checklist items after it is created.</p>
+          {generationError && <p role="alert" className="text-xs text-[var(--danger)]">{generationError}</p>}
+          <div className="flex justify-end gap-2 pt-1">
+            <Button variant="secondary" size="sm" onClick={() => setCreateDocumentModalOpen(false)} disabled={generatingChecklist}>Cancel</Button>
+            <Button type="submit" variant="teal" size="sm" loading={generatingChecklist} disabled={!documentName.trim() || generatingChecklist}>
+              {generatingChecklist ? 'Generating with Sarvam...' : 'Generate checklist'}
+            </Button>
+          </div>
+        </form>
+      </Modal>
+
+      <Modal
+        open={trackerModalOpen}
+        onClose={() => setTrackerModalOpen(false)}
+        title="Add submitted application"
+        description="This separate tracker record stores the application reference and department details."
+      >
+        <form onSubmit={handleAddTrackerRecord} className="space-y-3.5">
+          <Input label="Application / service name" placeholder="e.g. Caste Certificate Renewal" value={serviceTitle} onChange={(event) => setServiceTitle(event.target.value)} required />
+          <Input label="Department" placeholder="e.g. Revenue Department" value={department} onChange={(event) => setDepartment(event.target.value)} />
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <Input label="Reference ID" placeholder="e.g. CST-2026-1122" value={referenceId} onChange={(event) => setReferenceId(event.target.value)} />
+            <Input label="Next deadline (optional)" type="date" value={nextDeadline} onChange={(event) => setNextDeadline(event.target.value)} />
+          </div>
+          <div className="flex justify-end gap-2 pt-2">
+            <Button variant="secondary" size="sm" onClick={() => setTrackerModalOpen(false)}>Cancel</Button>
+            <Button type="submit" variant="teal" size="sm">Save application</Button>
+          </div>
+        </form>
+      </Modal>
     </div>
   );
 }

@@ -839,6 +839,24 @@ describe("CivicStep backend HTTP integration (mocked FFprobe & Sarvam)", () => {
             assert.equal(chat.status, 200);
             assert.equal((await chat.json()).data.reply, "Mock answer to: Hello");
 
+            const checklistRes = await fetch(`${base}/api/checklists/generate`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ documentName: "Birth Certificate" })
+            });
+            assert.equal(checklistRes.status, 200);
+            const generatedChecklist = (await checklistRes.json()).data;
+            assert.equal(generatedChecklist.title, "Birth Certificate");
+            assert.equal(generatedChecklist.items.length, 5);
+            assert.ok(generatedChecklist.items.every((item) => item.label && typeof item.required === "boolean"));
+
+            const invalidChecklist = await fetch(`${base}/api/checklists/generate`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ documentName: "x" })
+            });
+            assert.equal(invalidChecklist.status, 400);
+
             const translateRes = await fetch(`${base}/api/assistant/translate-ui`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },

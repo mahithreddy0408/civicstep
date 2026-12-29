@@ -34,6 +34,7 @@ const {
 const MAX_AUDIO_DURATION_SECONDS = 30;
 const MAX_AUDIO_FILE_BYTES = 4 * 1024 * 1024;
 const MAX_CHAT_MESSAGE_LENGTH = 2000;
+const MAX_DOCUMENT_NAME_LENGTH = 100;
 const MAX_TRANSLATION_LABELS = 50;
 const MAX_TRANSLATION_LABEL_LENGTH = 500;
 
@@ -425,6 +426,88 @@ app.post("/api/assistant/chat", providerRateLimiter, async (req, res) => {
             status: "error",
             message: "Sarvam AI request failed."
         });
+    }
+});
+
+// Generate a document-specific checklist with Sarvam AI.
+app.post("/api/checklists/generate", providerRateLimiter, async (req, res) => {
+    try {
+        if (!req.body || typeof req.body !== "object" || Array.isArray(req.body)) {
+            return res.status(400).json({ status: "error", message: "Please provide a valid JSON request body." });
+        }
+
+        const documentName = typeof req.body.documentName === "string" ? req.body.documentName.trim() : "";
+        if (documentName.length < 2 || documentName.length > MAX_DOCUMENT_NAME_LENGTH) {
+            return res.status(400).json({
+                status: "error",
+                message: `Document name must be between 2 and ${MAX_DOCUMENT_NAME_LENGTH} characters.`
+            });
+        }
+
+        const { generateChecklist } = await import("../sarvam-ai/conversation.mjs");
+        const generated = await generateChecklist(documentName);
+        const allowedCategories = new Set([
+            "Identity & IDs", "Certificates", "Welfare & Benefits", "Travel & Driving",
+            "Health", "Education & Jobs", "Housing & Land"
+        ]);
+        const allowedGroups = new Set(["Documents to carry", "Before you go", "At the counter"]);
+        const items = Array.isArray(generated?.items)
+            ? generated.items.slice(0, 10).filter((item) =>
+                item && typeof item.label === "string" && item.label.trim() &&
+                typeof item.required === "boolean" && allowedGroups.has(item.group)
+            ).map((item, index) => ({
+                id: `generated-${index + 1}`,
+                label: item.label.trim().slice(0, 180),
+                plainLabel: (typeof item.plainLabel === "string" && item.plainLabel.trim()
+                    ? item.plainLabel.trim() : item.label.trim()).slice(0, 180),
+                required: item.required,
+                group: item.group,
+                ...(typeof item.note === "string" && item.note.trim()
+                    ? { note: item.note.trim().slice(0, 240) } : {})
+            }))
+            : [];
+
+        if (items.length < 3) {
+            throw new Error("Generated checklist did not contain enough valid items.");
+        }
+
+        let officialUrl = "https://services.india.gov.in";
+        if (typeof generated.officialUrl === "string") {
+            try {
+                const candidate = new URL(generated.officialUrl);
+                if (candidate.protocol === "https:" &&
+                    (candidate.hostname.endsWith(".gov.in") || candidate.hostname.endsWith(".nic.in"))) {
+                    officialUrl = candidate.toString();
+                }
+            } catch {
+                // Keep the known Government Services Portal fallback.
+            }
+        }
+
+        const data = {
+            title: (typeof generated.title === "string" && generated.title.trim() ? generated.title.trim() : documentName).slice(0, 120),
+            category: allowedCategories.has(generated.category) ? generated.category : "Certificates",
+            department: (typeof generated.department === "string" && generated.department.trim()
+                ? generated.department.trim() : "Relevant government department").slice(0, 120),
+            estimatedTime: (typeof generated.estimatedTime === "string" && generated.estimatedTime.trim()
+                ? generated.estimatedTime.trim() : "Varies by state / department").slice(0, 100),
+            fee: (typeof generated.fee === "string" && generated.fee.trim()
+                ? generated.fee.trim() : "Check the official portal").slice(0, 80),
+            officialUrl,
+            summary: (typeof generated.summary === "string" && generated.summary.trim()
+                ? generated.summary.trim() : `Preparation checklist for ${documentName}.`).slice(0, 500),
+            plainSummary: (typeof generated.plainSummary === "string" && generated.plainSummary.trim()
+                ? generated.plainSummary.trim() : `A simple checklist to prepare for ${documentName}.`).slice(0, 500),
+            sourceNote: (typeof generated.sourceNote === "string" && generated.sourceNote.trim()
+                ? generated.sourceNote.trim()
+                : "Requirements can vary by state and issuing authority. Check the official portal before applying.").slice(0, 320),
+            items
+        };
+
+        res.json({ status: "success", data });
+    } catch (error) {
+        console.error("Sarvam checklist generation failed:", error.message);
+        res.status(502).json({ status: "error", message: "Could not generate the checklist. Please try again or use a default document checklist." });
     }
 });
 
