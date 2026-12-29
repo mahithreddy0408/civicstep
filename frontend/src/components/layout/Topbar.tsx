@@ -1,8 +1,8 @@
-import { Globe, Menu, Moon, PanelLeft, Search, Sun, Wifi, WifiOff } from 'lucide-react';
+import { Globe, Menu, Moon, PanelLeft, Search, Sun } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import { SUPPORTED_LOCALES } from '@/data/locales';
 import type { LocaleCode } from '@/types/civic';
-import { BrandLogo, TogglePill } from '@/components/ui';
+import { BrandLogo } from '@/components/ui';
 
 export interface TopbarProps {
   onOpenMobileMenu: () => void;
@@ -23,10 +23,6 @@ export function Topbar({
     locale,
     setLocale,
     t,
-    plainWords,
-    togglePlainWords,
-    simpleMode,
-    toggleSimpleMode,
     isOnline,
   } = useApp();
 
@@ -98,20 +94,6 @@ export function Topbar({
             </select>
           </label>
 
-          {/* Plain Words & Simple Mode */}
-          <TogglePill
-            active={plainWords}
-            onClick={togglePlainWords}
-            label={t.plainWords}
-          />
-          <span className="hidden sm:inline-flex">
-            <TogglePill
-              active={simpleMode}
-              onClick={toggleSimpleMode}
-              label={t.simpleMode}
-            />
-          </span>
-
           {/* Light / Dark Toggle */}
           <button
             type="button"
@@ -125,17 +107,35 @@ export function Topbar({
             </span>
           </button>
 
-          {/* Online Pill */}
-          <span
-            className={`hidden md:inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-medium ${
-              isOnline
-                ? 'bg-[var(--brand-teal-soft)] text-[var(--brand-teal)]'
-                : 'bg-[var(--danger-soft)] text-[var(--danger)]'
-            }`}
-          >
-            {isOnline ? <Wifi className="h-3.5 w-3.5" /> : <WifiOff className="h-3.5 w-3.5" />}
-            <span>{isOnline ? t.online : t.offline}</span>
-          </span>
+          {/* Online Glowing Indicator Dot */}
+          <div className="relative inline-flex group">
+            <button
+              type="button"
+              role="status"
+              aria-label={isOnline ? 'Website is online' : 'Website is offline'}
+              title={isOnline ? 'Website is online' : 'Website is offline'}
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] hover:border-[var(--border-strong)] transition cursor-default"
+            >
+              <span className="relative flex h-2.5 w-2.5">
+                {isOnline && (
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                )}
+                <span
+                  className={`relative inline-flex h-2.5 w-2.5 rounded-full ${
+                    isOnline
+                      ? 'bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.9)]'
+                      : 'bg-rose-500 shadow-[0_0_10px_rgba(244,63,94,0.85)]'
+                  }`}
+                />
+              </span>
+            </button>
+            <span
+              role="tooltip"
+              className="pointer-events-none absolute right-0 top-full z-40 mt-2 whitespace-nowrap rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-2.5 py-1 text-[11px] font-medium text-[var(--text)] opacity-0 shadow-lg transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100"
+            >
+              {isOnline ? 'Website is online' : 'Website is offline'}
+            </span>
+          </div>
         </div>
       </div>
     </header>
