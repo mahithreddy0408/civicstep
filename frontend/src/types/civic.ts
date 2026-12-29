@@ -45,8 +45,9 @@ export interface User {
 export interface AuthSession {
   user: User;
   token: string;
+  refreshToken?: string;
   expiresAt: string;
-  mode: 'remote' | 'local';
+  mode: 'remote';
 }
 
 export interface LoginCredentials {
@@ -141,20 +142,23 @@ export interface DocCheckResult {
 }
 
 export type ApplicationStatus =
-  | 'draft'
   | 'submitted'
-  | 'under_review'
-  | 'action_required'
-  | 'approved';
+  | 'verification'
+  | 'approval'
+  | 'ready';
 
 export interface ApplicationRecord {
   id: string;
   referenceId: string;
+  serviceId?: string;
+  schemeId?: string | null;
   serviceTitle: string;
   department: string;
   status: ApplicationStatus;
   submittedAt: string;
   nextDeadline?: string;
+  lastUpdate?: string;
+  nextActionI18n?: Record<string, string> | null;
   notes?: string;
 }
 

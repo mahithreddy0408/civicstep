@@ -1,9 +1,17 @@
 /**
  * CivicStep API Client
- * Reads VITE_API_URL (or VITE_API_BASE_URL) and attaches bearer tokens when present.
+ * Reads VITE_API_URL (or VITE_API_BASE_URL), attaches genuine Supabase Bearer tokens,
+ * and handles HTTP 401 by refreshing the session once and retrying.
  */
 
 const TOKEN_STORAGE_KEY = 'civicstep_auth_token';
+
+type RefreshHandler = () => Promise<string | null>;
+let unauthorizedRefreshHandler: RefreshHandler | null = null;
+
+export function setUnauthorizedRefreshHandler(handler: RefreshHandler | null): void {
+  unauthorizedRefreshHandler = handler;
+}
 
 export function getApiBaseUrl(): string {
   const raw = import.meta.env.VITE_API_URL || import.meta.env.VITE_API_BASE_URL || '';
@@ -45,12 +53,14 @@ export class ApiError extends Error {
 export interface RequestOptions extends Omit<RequestInit, 'body'> {
   body?: unknown;
   timeoutMs?: number;
+  /** Internal flag to prevent infinite 401 refresh loops */
+  _retried?: boolean;
 }
 
 export async function apiRequest<T>(path: string, options: RequestOptions = {}): Promise<T> {
   const baseUrl = getApiBaseUrl();
   if (!baseUrl) {
-    throw new ApiError('API base URL is not configured.', 0);
+    throw new ApiError('API base URL is not configured. Set VITE_API_URL in .env.local.', 0);
   }
 
   const controller = new AbortController();
@@ -75,13 +85,30 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
     body = JSON.stringify(options.body);
   }
 
+  const { _retried = false, ...fetchInit } = options;
+
   try {
     const response = await fetch(`${baseUrl}${path.startsWith('/') ? path : `/${path}`}`, {
-      ...options,
+      ...fetchInit,
       headers,
       body,
       signal: controller.signal,
     });
+
+    if (response.status === 401 && !_retried && unauthorizedRefreshHandler) {
+      window.clearTimeout(timeoutId);
+      const nextToken = await unauthorizedRefreshHandler();
+      if (nextToken) {
+        const retryHeaders = new Headers(options.headers);
+        retryHeaders.set('Authorization', `Bearer ${nextToken}`);
+        return apiRequest<T>(path, {
+          ...options,
+          headers: retryHeaders,
+          _retried: true,
+        });
+      }
+      throw new ApiError('Your session has expired. Please sign in again.', 401);
+    }
 
     const isJson = response.headers.get('content-type')?.includes('application/json');
     const payload = isJson ? await response.json() : await response.text();
