@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
+  AlertCircle,
   ArrowLeft,
   ArrowRight,
   Calendar,
@@ -14,10 +15,12 @@ import {
   FolderKanban,
   IndianRupee,
   ListChecks,
+  Loader2,
   MapPin,
   MessageCircle,
   Plus,
   Printer,
+  RefreshCw,
   RotateCcw,
   Search,
   Share2,
@@ -28,6 +31,7 @@ import {
   X,
 } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
+import { useAuth } from '@/context/AuthContext';
 import {
   buildSmsShareUrl,
   buildWhatsAppShareUrl,
@@ -44,7 +48,11 @@ import {
   type ChecklistItemGroup,
   type DocumentChecklistTemplate,
 } from '@/data/checklistData';
-import { INITIAL_TRACKER_RECORDS } from '@/data/mockCivicData';
+import {
+  APPLICATION_STATUS_META,
+  applicationService,
+  TRACKABLE_SERVICES,
+} from '@/services/applicationService';
 import type { ApplicationRecord, ApplicationStatus } from '@/types/civic';
 import {
   Badge,
@@ -55,28 +63,11 @@ import {
   ListenButton,
   Modal,
   Select,
-  type BadgeTone,
 } from '@/components/ui';
 
 const STORAGE_KEY = 'civicstep_saved_checklists_v1';
-const TRACKER_STORAGE_KEY = 'civicstep_tracker_records';
 
-const STATUS_META: Record<ApplicationStatus, { label: string; tone: BadgeTone }> = {
-  draft: { label: 'Draft', tone: 'neutral' },
-  submitted: { label: 'Submitted', tone: 'info' },
-  under_review: { label: 'Under Review', tone: 'navy' },
-  action_required: { label: 'Action Required', tone: 'warning' },
-  approved: { label: 'Approved', tone: 'success' },
-};
-
-function loadTrackerRecords(): ApplicationRecord[] {
-  try {
-    const raw = window.localStorage.getItem(TRACKER_STORAGE_KEY);
-    return raw ? (JSON.parse(raw) as ApplicationRecord[]) : INITIAL_TRACKER_RECORDS;
-  } catch {
-    return INITIAL_TRACKER_RECORDS;
-  }
-}
+const STATUS_META = APPLICATION_STATUS_META;
 
 function findMatchingTemplate(rec: ApplicationRecord): DocumentChecklistTemplate | null {
   const haystack = rec.serviceTitle.toLowerCase();
@@ -169,15 +160,21 @@ function buildSavedFromTemplate(tpl: DocumentChecklistTemplate): SavedChecklist 
 
 export function ChecklistPage() {
   const { plainWords } = useApp();
+  const { session } = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
   const [savedList, setSavedList] = useState<SavedChecklist[]>(loadSavedChecklists);
-  const [trackerRecords, setTrackerRecords] = useState<ApplicationRecord[]>(loadTrackerRecords);
+  const [trackerRecords, setTrackerRecords] = useState<ApplicationRecord[]>([]);
+  const [trackerLoading, setTrackerLoading] = useState(true);
+  const [trackerError, setTrackerError] = useState<string | null>(null);
+  const [trackerSuccess, setTrackerSuccess] = useState<string | null>(null);
+  const [trackerSaving, setTrackerSaving] = useState(false);
+  const [busyRecordIds, setBusyRecordIds] = useState<Record<string, boolean>>({});
   const [trackerNotice, setTrackerNotice] = useState<{ title: string; checklistId: string } | null>(null);
   const [trackerModalOpen, setTrackerModalOpen] = useState(false);
-  const [serviceTitle, setServiceTitle] = useState('');
-  const [department, setDepartment] = useState('');
+  const [selectedServiceId, setSelectedServiceId] = useState(TRACKABLE_SERVICES[0].id);
   const [referenceId, setReferenceId] = useState('');
   const [nextDeadline, setNextDeadline] = useState('');
+  const [trackerNotes, setTrackerNotes] = useState('');
   const [familyMembers] = useState<FamilyMember[]>(loadFamilyProfiles);
   const [digiLockerIds] = useState<string[]>(loadFetchedDigiLockerIds);
   const [viewTab, setViewTab] = useState<ViewTab>(() =>
@@ -215,13 +212,36 @@ export function ChecklistPage() {
     }
   }, [savedList]);
 
-  useEffect(() => {
+  const loadRemoteApplications = async () => {
+    setTrackerLoading(true);
+    setTrackerError(null);
     try {
-      window.localStorage.setItem(TRACKER_STORAGE_KEY, JSON.stringify(trackerRecords));
-    } catch {
-      // Ignore storage quota errors
+      const items = await applicationService.list();
+      setTrackerRecords(items);
+    } catch (err) {
+      setTrackerError(
+        err instanceof Error ? err.message : 'Unable to load applications from server.'
+      );
+    } finally {
+      setTrackerLoading(false);
     }
-  }, [trackerRecords]);
+  };
+
+  useEffect(() => {
+    if (session?.user.id) {
+      void loadRemoteApplications();
+    } else {
+      setTrackerRecords([]);
+      setTrackerLoading(false);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [session?.user.id]);
+
+  useEffect(() => {
+    if (!trackerSuccess) return;
+    const id = window.setTimeout(() => setTrackerSuccess(null), 4000);
+    return () => window.clearTimeout(id);
+  }, [trackerSuccess]);
 
   const switchTab = (next: ViewTab) => {
     setViewTab(next);
@@ -235,32 +255,82 @@ export function ChecklistPage() {
     setSearchParams(params, { replace: true });
   };
 
-  const handleAddTrackerRecord = (e: FormEvent) => {
+  const handleAddTrackerRecord = async (e: FormEvent) => {
     e.preventDefault();
-    if (!serviceTitle.trim()) return;
-    const item: ApplicationRecord = {
-      id: `app_${Date.now().toString(36)}`,
-      referenceId: referenceId.trim() || `REF-${Math.floor(10000 + Math.random() * 90000)}`,
-      serviceTitle: serviceTitle.trim(),
-      department: department.trim() || 'State e-District Portal',
-      status: 'submitted',
-      submittedAt: new Date().toISOString().slice(0, 10),
-      nextDeadline: nextDeadline || undefined,
-    };
-    setTrackerRecords((prev) => [item, ...prev]);
-    setServiceTitle('');
-    setDepartment('');
-    setReferenceId('');
-    setNextDeadline('');
-    setTrackerModalOpen(false);
+    const svc = TRACKABLE_SERVICES.find((s) => s.id === selectedServiceId) ?? TRACKABLE_SERVICES[0];
+    const refNo = referenceId.trim();
+    if (!refNo) {
+      setTrackerError('Please enter a reference ID.');
+      return;
+    }
+    const today = new Date().toISOString().slice(0, 10);
+
+    setTrackerSaving(true);
+    setTrackerError(null);
+    setTrackerSuccess(null);
+    try {
+      const created = await applicationService.create({
+        serviceId: svc.id,
+        referenceNo: refNo,
+        stage: 'submitted',
+        submittedAt: today,
+        expectedDate: nextDeadline || null,
+        notes: trackerNotes.trim() || null,
+      });
+      setTrackerRecords((prev) => [created, ...prev]);
+      setReferenceId('');
+      setNextDeadline('');
+      setTrackerNotes('');
+      setTrackerModalOpen(false);
+      setTrackerSuccess(`Application "${created.referenceId}" added.`);
+    } catch (err) {
+      setTrackerError(err instanceof Error ? err.message : 'Unable to save application.');
+    } finally {
+      setTrackerSaving(false);
+    }
   };
 
-  const updateTrackerStatus = (id: string, status: ApplicationStatus) => {
+  const updateTrackerStatus = async (id: string, status: ApplicationStatus) => {
+    const previous = trackerRecords;
+    setTrackerError(null);
+    setTrackerSuccess(null);
+    setBusyRecordIds((prev) => ({ ...prev, [id]: true }));
     setTrackerRecords((prev) => prev.map((r) => (r.id === id ? { ...r, status } : r)));
+    try {
+      const updated = await applicationService.update(id, { stage: status });
+      setTrackerRecords((prev) => prev.map((r) => (r.id === id ? updated : r)));
+      setTrackerSuccess(`Status updated to ${STATUS_META[status].label}.`);
+    } catch (err) {
+      setTrackerRecords(previous);
+      setTrackerError(err instanceof Error ? err.message : 'Unable to update application status.');
+    } finally {
+      setBusyRecordIds((prev) => {
+        const next = { ...prev };
+        delete next[id];
+        return next;
+      });
+    }
   };
 
-  const removeTrackerRecord = (id: string) => {
+  const removeTrackerRecord = async (id: string) => {
+    const previous = trackerRecords;
+    setTrackerError(null);
+    setTrackerSuccess(null);
+    setBusyRecordIds((prev) => ({ ...prev, [id]: true }));
     setTrackerRecords((prev) => prev.filter((r) => r.id !== id));
+    try {
+      await applicationService.remove(id);
+      setTrackerSuccess('Application deleted.');
+    } catch (err) {
+      setTrackerRecords(previous);
+      setTrackerError(err instanceof Error ? err.message : 'Unable to delete application.');
+    } finally {
+      setBusyRecordIds((prev) => {
+        const next = { ...prev };
+        delete next[id];
+        return next;
+      });
+    }
   };
 
   const syncToChecklistChecked = (rec: ApplicationRecord) => {
@@ -1053,6 +1123,46 @@ export function ChecklistPage() {
               </Button>
             </div>
 
+            {trackerSuccess && (
+              <div
+                role="status"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--brand-teal)]/35 bg-[var(--brand-teal-soft)] px-4 py-2.5 text-xs text-[var(--text)]"
+              >
+                <span className="inline-flex items-center gap-2 font-medium">
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[var(--brand-teal)]" />
+                  {trackerSuccess}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setTrackerSuccess(null)}
+                  className="text-[var(--muted)] hover:text-[var(--text)] cursor-pointer"
+                  aria-label="Dismiss message"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            )}
+
+            {trackerError && (
+              <div
+                role="alert"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--danger)]/35 bg-[var(--danger-soft)] px-4 py-2.5 text-xs text-[var(--danger)]"
+              >
+                <span className="inline-flex items-center gap-2 font-medium">
+                  <AlertCircle className="h-4 w-4 shrink-0" />
+                  {trackerError}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => void loadRemoteApplications()}
+                  className="inline-flex items-center gap-1 font-semibold underline cursor-pointer"
+                >
+                  <RefreshCw className="h-3 w-3" />
+                  Retry
+                </button>
+              </div>
+            )}
+
             {trackerNotice && (
               <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--brand-teal)]/35 bg-[var(--brand-teal-soft)] px-4 py-2.5 text-xs text-[var(--text)]">
                 <span>
@@ -1072,7 +1182,12 @@ export function ChecklistPage() {
               </div>
             )}
 
-            {trackerRecords.length === 0 ? (
+            {trackerLoading ? (
+              <div className="flex items-center justify-center gap-2 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-8 text-sm text-[var(--muted)]">
+                <Loader2 className="h-4 w-4 animate-spin text-[var(--brand-teal)]" />
+                Loading your applications…
+              </div>
+            ) : trackerRecords.length === 0 ? (
               <EmptyState
                 icon={<FolderKanban className="h-5 w-5" />}
                 title="No tracked applications"
@@ -1091,7 +1206,8 @@ export function ChecklistPage() {
             ) : (
               <div className="space-y-3">
                 {trackerRecords.map((rec) => {
-                  const meta = STATUS_META[rec.status];
+                  const meta = STATUS_META[rec.status] ?? STATUS_META.submitted;
+                  const isBusy = Boolean(busyRecordIds[rec.id]);
                   const targetId = getChecklistIdForRecord(rec);
                   const entry = savedList.find(
                     (c) => c.id === targetId || c.templateId === targetId
@@ -1100,7 +1216,7 @@ export function ChecklistPage() {
                     entry && entry.items.length > 0 && entry.items.every((i) => i.checked)
                   );
                   return (
-                    <Card key={rec.id} className="space-y-3">
+                    <Card key={rec.id} className={`space-y-3 ${isBusy ? 'opacity-70' : ''}`}>
                       <div className="flex flex-wrap items-start justify-between gap-3">
                         <div className="space-y-1">
                           <div className="flex flex-wrap items-center gap-2">
@@ -1118,8 +1234,9 @@ export function ChecklistPage() {
                             <Select
                               aria-label="Update application status"
                               value={rec.status}
+                              disabled={isBusy}
                               onChange={(e) =>
-                                updateTrackerStatus(rec.id, e.target.value as ApplicationStatus)
+                                void updateTrackerStatus(rec.id, e.target.value as ApplicationStatus)
                               }
                               options={Object.entries(STATUS_META).map(([value, m]) => ({
                                 value,
@@ -1150,9 +1267,10 @@ export function ChecklistPage() {
                           </button>
                           <button
                             type="button"
-                            onClick={() => removeTrackerRecord(rec.id)}
+                            disabled={isBusy}
+                            onClick={() => void removeTrackerRecord(rec.id)}
                             aria-label="Delete application"
-                            className="rounded-xl border border-[var(--border)] p-2.5 text-[var(--muted)] hover:text-[var(--danger)] hover:border-[var(--danger)]/40 transition cursor-pointer"
+                            className="rounded-xl border border-[var(--border)] p-2.5 text-[var(--muted)] hover:text-[var(--danger)] hover:border-[var(--danger)]/40 transition cursor-pointer disabled:opacity-50"
                           >
                             <Trash2 className="h-4 w-4" />
                           </button>
@@ -1180,21 +1298,17 @@ export function ChecklistPage() {
             open={trackerModalOpen}
             onClose={() => setTrackerModalOpen(false)}
             title="Add Application to My Documents"
-            description="Stored locally on your device so you never lose a reference number."
+            description="Synced securely to your CivicStep account."
           >
-            <form onSubmit={handleAddTrackerRecord} className="space-y-3.5">
-              <Input
-                label="Service title"
-                placeholder="e.g. Caste Certificate Renewal"
-                value={serviceTitle}
-                onChange={(e) => setServiceTitle(e.target.value)}
-                required
-              />
-              <Input
-                label="Department"
-                placeholder="e.g. Revenue Department"
-                value={department}
-                onChange={(e) => setDepartment(e.target.value)}
+            <form onSubmit={(e) => void handleAddTrackerRecord(e)} className="space-y-3.5">
+              <Select
+                label="Service"
+                value={selectedServiceId}
+                onChange={(e) => setSelectedServiceId(e.target.value)}
+                options={TRACKABLE_SERVICES.map((svc) => ({
+                  value: svc.id,
+                  label: `${svc.label} (${svc.department})`,
+                }))}
               />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <Input
@@ -1202,19 +1316,31 @@ export function ChecklistPage() {
                   placeholder="e.g. CST-2026-1122"
                   value={referenceId}
                   onChange={(e) => setReferenceId(e.target.value)}
+                  required
                 />
                 <Input
-                  label="Next deadline (optional)"
+                  label="Expected date (optional)"
                   type="date"
                   value={nextDeadline}
                   onChange={(e) => setNextDeadline(e.target.value)}
                 />
               </div>
+              <Input
+                label="Notes (optional)"
+                placeholder="e.g. Verification scheduled with Tehsildar"
+                value={trackerNotes}
+                onChange={(e) => setTrackerNotes(e.target.value)}
+              />
+              {trackerError && (
+                <p role="alert" className="text-xs font-medium text-[var(--danger)]">
+                  {trackerError}
+                </p>
+              )}
               <div className="flex justify-end gap-2 pt-2">
                 <Button variant="secondary" size="sm" onClick={() => setTrackerModalOpen(false)}>
                   Cancel
                 </Button>
-                <Button type="submit" variant="teal" size="sm">
+                <Button type="submit" variant="teal" size="sm" loading={trackerSaving}>
                   Save record
                 </Button>
               </div>
