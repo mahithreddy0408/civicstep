@@ -36,12 +36,12 @@ const STATIC_ITEMS: CommandItem[] = [
   { id: 'p-services', title: 'Public Services', subtitle: 'Fees, timelines, official links', group: 'Pages', to: '/services', icon: LayoutGrid, keywords: 'services directory guides' },
   { id: 'p-form', title: 'Form Helper', subtitle: 'Plain explanations for form fields', group: 'Pages', to: '/form-helper', icon: FileText, keywords: 'form helper ifsc ews vid' },
   { id: 'p-checklist', title: 'Checklist', subtitle: 'Prepare & share document lists', group: 'Pages', to: '/checklist', icon: CheckSquare, keywords: 'checklist documents carry' },
+  { id: 'p-mydocs', title: 'My Documents', subtitle: 'Saved checklists & application status tracker', group: 'Pages', to: '/checklist?tab=my-documents', icon: ListChecks, keywords: 'my documents tracker status application saved' },
   { id: 'p-docscan', title: 'DocScan', subtitle: 'Zero-upload local clarity check', group: 'Pages', to: '/docscan', icon: FileSearch, keywords: 'docscan scan blur photo' },
   { id: 'p-digi', title: 'DigiLocker Guide', subtitle: 'Instant digital vs office visit', group: 'Pages', to: '/digilocker', icon: ShieldCheck, keywords: 'digilocker wallet online' },
   { id: 'p-renewals', title: 'Expiry & Renewals', subtitle: 'Track renewal dates locally', group: 'Pages', to: '/renewals', icon: CalendarClock, keywords: 'expiry renewal alert date' },
   { id: 'p-family', title: 'Family Profiles', subtitle: 'Household members & tags', group: 'Pages', to: '/family', icon: Users, keywords: 'family profile member parent child' },
   { id: 'p-offices', title: 'Find a Center', subtitle: 'Nearest offices & Google Maps', group: 'Pages', to: '/offices', icon: MapPin, keywords: 'find center office map nearby' },
-  { id: 'p-tracker', title: 'Status Tracker', subtitle: 'Submitted application records', group: 'Pages', to: '/tracker', icon: ListChecks, keywords: 'tracker status application' },
   { id: 'p-insights', title: 'Insights', subtitle: 'CivicStep usage overview', group: 'Pages', to: '/insights', icon: BarChart3, keywords: 'insights overview stats' },
 ];
 

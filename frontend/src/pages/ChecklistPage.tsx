@@ -4,12 +4,14 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowLeft,
   ArrowRight,
+  Calendar,
   Check,
   CheckCircle2,
   Clock,
   Copy,
   ExternalLink,
   FileSearch,
+  FolderKanban,
   IndianRupee,
   ListChecks,
   MapPin,
@@ -42,9 +44,59 @@ import {
   type ChecklistItemGroup,
   type DocumentChecklistTemplate,
 } from '@/data/checklistData';
-import { Badge, Button, Card, EmptyState, Input, ListenButton, Modal } from '@/components/ui';
+import { INITIAL_TRACKER_RECORDS } from '@/data/mockCivicData';
+import type { ApplicationRecord, ApplicationStatus } from '@/types/civic';
+import {
+  Badge,
+  Button,
+  Card,
+  EmptyState,
+  Input,
+  ListenButton,
+  Modal,
+  Select,
+  type BadgeTone,
+} from '@/components/ui';
 
 const STORAGE_KEY = 'civicstep_saved_checklists_v1';
+const TRACKER_STORAGE_KEY = 'civicstep_tracker_records';
+
+const STATUS_META: Record<ApplicationStatus, { label: string; tone: BadgeTone }> = {
+  draft: { label: 'Draft', tone: 'neutral' },
+  submitted: { label: 'Submitted', tone: 'info' },
+  under_review: { label: 'Under Review', tone: 'navy' },
+  action_required: { label: 'Action Required', tone: 'warning' },
+  approved: { label: 'Approved', tone: 'success' },
+};
+
+function loadTrackerRecords(): ApplicationRecord[] {
+  try {
+    const raw = window.localStorage.getItem(TRACKER_STORAGE_KEY);
+    return raw ? (JSON.parse(raw) as ApplicationRecord[]) : INITIAL_TRACKER_RECORDS;
+  } catch {
+    return INITIAL_TRACKER_RECORDS;
+  }
+}
+
+function findMatchingTemplate(rec: ApplicationRecord): DocumentChecklistTemplate | null {
+  const haystack = rec.serviceTitle.toLowerCase();
+  const byTitle = DOCUMENT_CHECKLISTS.find(
+    (tpl) =>
+      haystack.includes(tpl.title.toLowerCase()) ||
+      haystack.includes(tpl.plainTitle.toLowerCase())
+  );
+  if (byTitle) return byTitle;
+
+  const byAlias = DOCUMENT_CHECKLISTS.find((tpl) =>
+    tpl.aliases.some((alias) => alias.length >= 4 && haystack.includes(alias.toLowerCase()))
+  );
+  return byAlias ?? null;
+}
+
+function getChecklistIdForRecord(rec: ApplicationRecord): string {
+  const matched = findMatchingTemplate(rec);
+  return matched ? matched.id : `tracker-${rec.id}`;
+}
 
 interface SavedChecklistItem {
   id: string;
@@ -75,6 +127,7 @@ interface SavedChecklist {
 }
 
 type FilterMode = 'all' | 'pending' | 'ready';
+type ViewTab = 'browse' | 'my-documents';
 
 const GROUP_ORDER: ChecklistItemGroup[] = [
   'Documents to carry',
@@ -116,10 +169,22 @@ function buildSavedFromTemplate(tpl: DocumentChecklistTemplate): SavedChecklist 
 
 export function ChecklistPage() {
   const { plainWords } = useApp();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [savedList, setSavedList] = useState<SavedChecklist[]>(loadSavedChecklists);
+  const [trackerRecords, setTrackerRecords] = useState<ApplicationRecord[]>(loadTrackerRecords);
+  const [trackerNotice, setTrackerNotice] = useState<{ title: string; checklistId: string } | null>(null);
+  const [trackerModalOpen, setTrackerModalOpen] = useState(false);
+  const [serviceTitle, setServiceTitle] = useState('');
+  const [department, setDepartment] = useState('');
+  const [referenceId, setReferenceId] = useState('');
+  const [nextDeadline, setNextDeadline] = useState('');
   const [familyMembers] = useState<FamilyMember[]>(loadFamilyProfiles);
   const [digiLockerIds] = useState<string[]>(loadFetchedDigiLockerIds);
+  const [viewTab, setViewTab] = useState<ViewTab>(() =>
+    searchParams.get('tab') === 'my-documents' || searchParams.get('tab') === 'my-space'
+      ? 'my-documents'
+      : 'browse'
+  );
   const [activeId, setActiveId] = useState<string | null>(() => searchParams.get('open'));
   const [query, setQuery] = useState(() => searchParams.get('q') ?? '');
   const [category, setCategory] = useState<string>('All');
@@ -130,12 +195,118 @@ export function ChecklistPage() {
   const [shareOpen, setShareOpen] = useState(false);
 
   useEffect(() => {
+    const tabParam = searchParams.get('tab');
+    if (tabParam === 'my-documents' || tabParam === 'my-space') {
+      setViewTab('my-documents');
+    } else if (tabParam === 'browse') {
+      setViewTab('browse');
+    }
+    const openParam = searchParams.get('open');
+    if (openParam) {
+      setActiveId(openParam);
+    }
+  }, [searchParams]);
+
+  useEffect(() => {
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(savedList));
     } catch {
       // Ignore storage quota errors
     }
   }, [savedList]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(TRACKER_STORAGE_KEY, JSON.stringify(trackerRecords));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [trackerRecords]);
+
+  const switchTab = (next: ViewTab) => {
+    setViewTab(next);
+    const params = new URLSearchParams(searchParams);
+    if (next === 'my-documents') {
+      params.set('tab', 'my-documents');
+    } else {
+      params.delete('tab');
+    }
+    params.delete('open');
+    setSearchParams(params, { replace: true });
+  };
+
+  const handleAddTrackerRecord = (e: FormEvent) => {
+    e.preventDefault();
+    if (!serviceTitle.trim()) return;
+    const item: ApplicationRecord = {
+      id: `app_${Date.now().toString(36)}`,
+      referenceId: referenceId.trim() || `REF-${Math.floor(10000 + Math.random() * 90000)}`,
+      serviceTitle: serviceTitle.trim(),
+      department: department.trim() || 'State e-District Portal',
+      status: 'submitted',
+      submittedAt: new Date().toISOString().slice(0, 10),
+      nextDeadline: nextDeadline || undefined,
+    };
+    setTrackerRecords((prev) => [item, ...prev]);
+    setServiceTitle('');
+    setDepartment('');
+    setReferenceId('');
+    setNextDeadline('');
+    setTrackerModalOpen(false);
+  };
+
+  const updateTrackerStatus = (id: string, status: ApplicationStatus) => {
+    setTrackerRecords((prev) => prev.map((r) => (r.id === id ? { ...r, status } : r)));
+  };
+
+  const removeTrackerRecord = (id: string) => {
+    setTrackerRecords((prev) => prev.filter((r) => r.id !== id));
+  };
+
+  const syncToChecklistChecked = (rec: ApplicationRecord) => {
+    const matched = findMatchingTemplate(rec);
+    const targetId = matched ? matched.id : `tracker-${rec.id}`;
+    const now = new Date().toISOString();
+    let openedId = targetId;
+
+    setSavedList((prev) => {
+      const existingIndex = prev.findIndex(
+        (c) => c.id === targetId || c.templateId === targetId
+      );
+      if (existingIndex >= 0) {
+        const existing = prev[existingIndex];
+        openedId = existing.id;
+        return prev.map((c, idx) =>
+          idx === existingIndex
+            ? {
+                ...existing,
+                updatedAt: now,
+                items: existing.items.map((item) => ({ ...item, checked: true })),
+              }
+            : c
+        );
+      }
+      const tpl = matched ?? createCustomChecklistTemplate(rec.serviceTitle);
+      const created: SavedChecklist = {
+        id: targetId,
+        templateId: targetId,
+        title: tpl.title,
+        plainTitle: tpl.plainTitle,
+        category: tpl.category,
+        department: rec.department || tpl.department,
+        estimatedTime: tpl.estimatedTime,
+        fee: tpl.fee,
+        officialUrl: tpl.officialUrl,
+        summary: tpl.summary,
+        plainSummary: tpl.plainSummary,
+        updatedAt: now,
+        items: tpl.items.map((item) => ({ ...item, checked: true })),
+      };
+      return [created, ...prev];
+    });
+
+    setTrackerNotice({ title: rec.serviceTitle, checklistId: openedId });
+  };
 
   const activeChecklist = useMemo(
     () => savedList.find((c) => c.id === activeId) ?? null,
@@ -722,11 +893,336 @@ export function ChecklistPage() {
         <div>
           <h1 className="font-display text-2xl font-bold tracking-tight">Document Checklist</h1>
           <p className="text-sm text-[var(--muted)]">
-            Search any government document or service to prepare your step-by-step checklist.
+            Prepare step-by-step checklists or manage your saved documents and applications in My Documents.
           </p>
         </div>
         <Badge tone="teal">{DOCUMENT_CHECKLISTS.length} templates ready</Badge>
       </div>
+
+      {/* Section Tabs: Browse vs My Documents */}
+      <div
+        role="tablist"
+        aria-label="Checklist sections"
+        className="inline-flex flex-wrap items-center gap-1.5 rounded-2xl border border-[var(--border)] bg-[var(--surface-subtle)] p-1.5"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected={viewTab === 'browse'}
+          onClick={() => switchTab('browse')}
+          className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition cursor-pointer ${
+            viewTab === 'browse'
+              ? 'bg-[var(--surface)] text-[var(--text)] shadow-sm ring-1 ring-[var(--border)]'
+              : 'text-[var(--muted)] hover:text-[var(--text)]'
+          }`}
+        >
+          <ListChecks className="h-4 w-4 text-[var(--brand-teal)]" />
+          All Checklists
+          <span className="rounded-full bg-[var(--surface-subtle)] px-2 py-0.5 text-[11px] font-medium tabular-nums text-[var(--muted)]">
+            {DOCUMENT_CHECKLISTS.length}
+          </span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={viewTab === 'my-documents'}
+          onClick={() => switchTab('my-documents')}
+          className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition cursor-pointer ${
+            viewTab === 'my-documents'
+              ? 'bg-[var(--surface)] text-[var(--text)] shadow-sm ring-1 ring-[var(--border)]'
+              : 'text-[var(--muted)] hover:text-[var(--text)]'
+          }`}
+        >
+          <FolderKanban className="h-4 w-4 text-[var(--brand-teal)]" />
+          My Documents
+          <span className="rounded-full bg-[var(--brand-teal-soft)] px-2 py-0.5 text-[11px] font-semibold tabular-nums text-[var(--brand-teal)]">
+            {savedList.length + trackerRecords.length}
+          </span>
+        </button>
+      </div>
+
+      {viewTab === 'my-documents' ? (
+        <div className="space-y-6">
+          {/* Saved Checklists inside My Documents */}
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 className="font-display text-lg font-bold text-[var(--text)]">
+                  Saved Checklists
+                </h2>
+                <p className="text-xs text-[var(--muted)]">
+                  Your in-progress and completed document preparation lists.
+                </p>
+              </div>
+              <Button
+                variant="secondary"
+                size="sm"
+                leftIcon={<Plus className="h-3.5 w-3.5" />}
+                onClick={() => switchTab('browse')}
+              >
+                Browse templates
+              </Button>
+            </div>
+
+            {savedList.length === 0 ? (
+              <Card className="p-6 text-center space-y-2">
+                <p className="text-sm font-medium text-[var(--text)]">No saved checklists yet</p>
+                <p className="text-xs text-[var(--muted)]">
+                  Open any template from All Checklists or mark an application below to save it here.
+                </p>
+              </Card>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                {savedList.map((saved) => {
+                  const done = saved.items.filter((i) => i.checked).length;
+                  const total = saved.items.length;
+                  const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+                  return (
+                    <Card
+                      key={saved.id}
+                      interactive
+                      className="flex flex-col justify-between gap-3 p-4"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setActiveId(saved.id);
+                            setFilterMode('all');
+                          }}
+                          className="text-left min-w-0 flex-1 cursor-pointer"
+                        >
+                          <div className="text-sm font-bold text-[var(--text)] truncate">
+                            {plainWords ? saved.plainTitle : saved.title}
+                          </div>
+                          <div className="text-[11px] text-[var(--muted)] truncate">
+                            {done}/{total} ready · {pct}%
+                          </div>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => deleteSavedChecklist(saved.id)}
+                          aria-label={`Delete ${saved.title}`}
+                          className="rounded-lg p-1 text-[var(--muted)] hover:bg-[var(--surface-subtle)] hover:text-[var(--danger)] transition cursor-pointer"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                      <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--surface-subtle)]">
+                        <div
+                          className="h-full rounded-full bg-[var(--brand-teal)] transition-all"
+                          style={{ width: `${pct}%` }}
+                        />
+                      </div>
+                      <Button
+                        variant="secondary"
+                        size="sm"
+                        onClick={() => {
+                          setActiveId(saved.id);
+                          setFilterMode('all');
+                        }}
+                        rightIcon={<ArrowRight className="h-3.5 w-3.5" />}
+                      >
+                        Resume checklist
+                      </Button>
+                    </Card>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+
+          {/* Integrated Application Status Tracker inside My Documents */}
+          <div className="space-y-3 border-t border-[var(--border)] pt-6">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 className="font-display text-lg font-bold text-[var(--text)]">
+                  My Applications &amp; Status
+                </h2>
+                <p className="text-xs text-[var(--muted)]">
+                  Track reference IDs, current verification stages, deadlines, and sync docs straight into your checklist.
+                </p>
+              </div>
+              <Button
+                variant="teal"
+                size="sm"
+                leftIcon={<Plus className="h-4 w-4" />}
+                onClick={() => setTrackerModalOpen(true)}
+              >
+                Add application
+              </Button>
+            </div>
+
+            {trackerNotice && (
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--brand-teal)]/35 bg-[var(--brand-teal-soft)] px-4 py-2.5 text-xs text-[var(--text)]">
+                <span>
+                  <strong className="font-semibold">{trackerNotice.title}</strong> updated in
+                  Checklist and marked checked.
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveId(trackerNotice.checklistId);
+                    setFilterMode('all');
+                  }}
+                  className="font-semibold text-[var(--brand-teal)] hover:underline cursor-pointer"
+                >
+                  Open checklist →
+                </button>
+              </div>
+            )}
+
+            {trackerRecords.length === 0 ? (
+              <EmptyState
+                icon={<FolderKanban className="h-5 w-5" />}
+                title="No tracked applications"
+                description="Add a submitted government application to keep its reference ID and status right alongside your checklists."
+                action={
+                  <Button
+                    variant="teal"
+                    size="sm"
+                    leftIcon={<Plus className="h-4 w-4" />}
+                    onClick={() => setTrackerModalOpen(true)}
+                  >
+                    Add application
+                  </Button>
+                }
+              />
+            ) : (
+              <div className="space-y-3">
+                {trackerRecords.map((rec) => {
+                  const meta = STATUS_META[rec.status];
+                  const targetId = getChecklistIdForRecord(rec);
+                  const entry = savedList.find(
+                    (c) => c.id === targetId || c.templateId === targetId
+                  );
+                  const isChecklistChecked = Boolean(
+                    entry && entry.items.length > 0 && entry.items.every((i) => i.checked)
+                  );
+                  return (
+                    <Card key={rec.id} className="space-y-3">
+                      <div className="flex flex-wrap items-start justify-between gap-3">
+                        <div className="space-y-1">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <h3 className="font-display text-base font-bold">{rec.serviceTitle}</h3>
+                            <Badge tone={meta.tone}>{meta.label}</Badge>
+                          </div>
+                          <p className="text-xs text-[var(--muted)]">
+                            {rec.department} · Ref:{' '}
+                            <span className="font-mono text-[var(--text)]">{rec.referenceId}</span>
+                          </p>
+                        </div>
+
+                        <div className="flex items-center gap-2">
+                          <div className="w-40">
+                            <Select
+                              aria-label="Update application status"
+                              value={rec.status}
+                              onChange={(e) =>
+                                updateTrackerStatus(rec.id, e.target.value as ApplicationStatus)
+                              }
+                              options={Object.entries(STATUS_META).map(([value, m]) => ({
+                                value,
+                                label: m.label,
+                              }))}
+                            />
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => syncToChecklistChecked(rec)}
+                            title={
+                              isChecklistChecked
+                                ? 'Updated & checked in Checklist'
+                                : 'Update & mark checked in Checklist'
+                            }
+                            aria-label={
+                              isChecklistChecked
+                                ? `${rec.serviceTitle} checked in Checklist`
+                                : `Add ${rec.serviceTitle} to Checklist as checked`
+                            }
+                            className={`rounded-xl border p-2.5 transition cursor-pointer ${
+                              isChecklistChecked
+                                ? 'border-[var(--brand-teal)]/50 bg-[var(--brand-teal-soft)] text-[var(--brand-teal)] hover:border-[var(--brand-teal)]'
+                                : 'border-[var(--border)] text-[var(--muted)] hover:text-[var(--brand-teal)] hover:border-[var(--brand-teal)]/40'
+                            }`}
+                          >
+                            <ListChecks className="h-4 w-4" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => removeTrackerRecord(rec.id)}
+                            aria-label="Delete application"
+                            className="rounded-xl border border-[var(--border)] p-2.5 text-[var(--muted)] hover:text-[var(--danger)] hover:border-[var(--danger)]/40 transition cursor-pointer"
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </button>
+                        </div>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-4 text-xs text-[var(--muted)] tabular-nums">
+                        <span>Submitted: {rec.submittedAt}</span>
+                        {rec.nextDeadline && (
+                          <span className="inline-flex items-center gap-1 font-medium text-[var(--warning)]">
+                            <Calendar className="h-3.5 w-3.5" />
+                            Deadline: {rec.nextDeadline}
+                          </span>
+                        )}
+                      </div>
+                      {rec.notes && <p className="text-xs text-[var(--muted)]">{rec.notes}</p>}
+                    </Card>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+
+          <Modal
+            open={trackerModalOpen}
+            onClose={() => setTrackerModalOpen(false)}
+            title="Add Application to My Documents"
+            description="Stored locally on your device so you never lose a reference number."
+          >
+            <form onSubmit={handleAddTrackerRecord} className="space-y-3.5">
+              <Input
+                label="Service title"
+                placeholder="e.g. Caste Certificate Renewal"
+                value={serviceTitle}
+                onChange={(e) => setServiceTitle(e.target.value)}
+                required
+              />
+              <Input
+                label="Department"
+                placeholder="e.g. Revenue Department"
+                value={department}
+                onChange={(e) => setDepartment(e.target.value)}
+              />
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <Input
+                  label="Reference ID"
+                  placeholder="e.g. CST-2026-1122"
+                  value={referenceId}
+                  onChange={(e) => setReferenceId(e.target.value)}
+                />
+                <Input
+                  label="Next deadline (optional)"
+                  type="date"
+                  value={nextDeadline}
+                  onChange={(e) => setNextDeadline(e.target.value)}
+                />
+              </div>
+              <div className="flex justify-end gap-2 pt-2">
+                <Button variant="secondary" size="sm" onClick={() => setTrackerModalOpen(false)}>
+                  Cancel
+                </Button>
+                <Button type="submit" variant="teal" size="sm">
+                  Save record
+                </Button>
+              </div>
+            </form>
+          </Modal>
+        </div>
+      ) : (
+        <>
 
       {/* Search Box + Quick Suggestions + Category Filters */}
       <Card className="space-y-4">
@@ -976,6 +1472,8 @@ export function ChecklistPage() {
           </div>
         )}
       </div>
+        </>
+      )}
     </div>
   );
 }

@@ -6,7 +6,6 @@ import {
   FileText,
   Home,
   LayoutGrid,
-  ListChecks,
   MapPin,
   ShieldCheck,
   Users,
@@ -51,7 +50,6 @@ export const NAV_GROUPS: NavGroupConfig[] = [
     items: [
       { path: '/family', labelKey: 'family', icon: Users },
       { path: '/offices', labelKey: 'offices', icon: MapPin },
-      { path: '/tracker', labelKey: 'tracker', icon: ListChecks },
     ],
   },
   {

@@ -35,9 +35,6 @@ const DigiLockerGuidePage = lazy(() =>
 const FormHelperPage = lazy(() =>
   import('@/pages/FormHelperPage').then((m) => ({ default: m.FormHelperPage }))
 );
-const TrackerPage = lazy(() =>
-  import('@/pages/TrackerPage').then((m) => ({ default: m.TrackerPage }))
-);
 const InsightsPage = lazy(() =>
   import('@/pages/InsightsPage').then((m) => ({ default: m.InsightsPage }))
 );
@@ -76,7 +73,7 @@ export default function App() {
           <Route path="/offices" element={<OfficeLocatorPage />} />
           <Route path="/family" element={<FamilyProfilesPage />} />
           <Route path="/form-helper" element={<FormHelperPage />} />
-          <Route path="/tracker" element={<TrackerPage />} />
+          <Route path="/tracker" element={<Navigate to="/checklist?tab=my-documents" replace />} />
           <Route path="/insights" element={<InsightsPage />} />
         </Route>
 
