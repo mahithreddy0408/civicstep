@@ -38,6 +38,93 @@ interface SupabaseAuthResponse {
 type SessionChangeListener = (session: AuthSession | null) => void;
 const listeners = new Set<SessionChangeListener>();
 let inFlightRefresh: Promise<AuthSession | null> | null = null;
+let inFlightCallback: Promise<AuthSession | null> | null = null;
+
+function getAuthRedirectUrl(path = '/'): string | undefined {
+  if (typeof window === 'undefined' || !window.location?.origin) {
+    return undefined;
+  }
+  const { protocol, origin } = window.location;
+  if (protocol !== 'http:' && protocol !== 'https:') {
+    return undefined;
+  }
+  return new URL(path, origin).toString();
+}
+
+function clearAuthHash(): void {
+  if (typeof window === 'undefined' || !window.history?.replaceState) {
+    return;
+  }
+  window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
+}
+
+function consumeAuthCallbackFromUrl(): Promise<AuthSession | null> | null {
+  if (inFlightCallback) {
+    return inFlightCallback;
+  }
+  if (typeof window === 'undefined' || !window.location?.hash) {
+    return null;
+  }
+
+  const rawHash = window.location.hash.startsWith('#')
+    ? window.location.hash.slice(1)
+    : window.location.hash;
+  if (!rawHash) {
+    return null;
+  }
+
+  const params = new URLSearchParams(rawHash);
+  const hasAuthParam =
+    params.has('access_token') ||
+    params.has('error') ||
+    params.has('error_code') ||
+    params.has('error_description');
+  if (!hasAuthParam) {
+    return null;
+  }
+
+  const accessToken = params.get('access_token')?.trim() || '';
+  const refreshToken = params.get('refresh_token')?.trim() || undefined;
+  const expiresInRaw = Number(params.get('expires_in'));
+  const expiresAtRaw = Number(params.get('expires_at'));
+  const hasError = params.has('error') || params.has('error_code');
+
+  // Remove sensitive auth tokens/error params from the URL bar immediately.
+  clearAuthHash();
+
+  if (hasError || !accessToken) {
+    return null;
+  }
+
+  inFlightCallback = (async () => {
+    try {
+      const res = await supabaseAuthFetch('user', {
+        method: 'GET',
+        accessToken,
+      });
+      const verifiedUser = res.data as unknown as SupabaseAuthUser;
+      if (!res.ok || !verifiedUser?.id) {
+        return null;
+      }
+
+      const session = mapSupabaseSession({
+        access_token: accessToken,
+        refresh_token: refreshToken,
+        expires_in: Number.isFinite(expiresInRaw) && expiresInRaw > 0 ? expiresInRaw : undefined,
+        expires_at: Number.isFinite(expiresAtRaw) && expiresAtRaw > 0 ? expiresAtRaw : undefined,
+        user: verifiedUser,
+      });
+      saveSession(session);
+      return session;
+    } catch {
+      return null;
+    } finally {
+      inFlightCallback = null;
+    }
+  })();
+
+  return inFlightCallback;
+}
 
 function notifySessionChange(session: AuthSession | null): void {
   for (const listener of listeners) {
@@ -137,14 +224,39 @@ async function supabaseAuthFetch(
     headers['Content-Type'] = 'application/json';
   }
 
-  const response = await fetch(`${url}/auth/v1/${path}`, {
-    method: options.method,
-    headers,
-    body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
-  });
+  let response: Response;
+  try {
+    response = await fetch(`${url}/auth/v1/${path}`, {
+      method: options.method,
+      headers,
+      body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
+    });
+  } catch (err) {
+    if (isAbortError(err)) {
+      throw new Error('Request was cancelled or timed out. Please try again.');
+    }
+    throw err;
+  }
 
   const data = (await response.json().catch(() => ({}))) as SupabaseAuthResponse;
   return { ok: response.ok, status: response.status, data };
+}
+
+function isAbortError(err: unknown): boolean {
+  return (
+    typeof err === 'object' &&
+    err !== null &&
+    'name' in err &&
+    (err as { name?: unknown }).name === 'AbortError'
+  );
+}
+
+function isEmailRateLimitError(status: number, data: SupabaseAuthResponse): boolean {
+  if (status === 429 || data.error_code === 'over_email_send_rate_limit') {
+    return true;
+  }
+  const msg = `${data.error_description || ''} ${data.msg || ''} ${data.message || ''}`.toLowerCase();
+  return msg.includes('email rate limit');
 }
 
 function getAuthErrorMessage(data: SupabaseAuthResponse, fallback: string): string {
@@ -188,6 +300,11 @@ export const authService = {
   },
 
   async getSession(): Promise<AuthSession | null> {
+    const callbackPromise = consumeAuthCallbackFromUrl();
+    if (callbackPromise) {
+      return callbackPromise;
+    }
+
     const stored = readStoredSession();
     if (!stored) {
       setStoredToken(null);
@@ -239,7 +356,12 @@ export const authService = {
       throw new Error('Password must be at least 6 characters.');
     }
 
-    const res = await supabaseAuthFetch('signup', {
+    const redirectTo = getAuthRedirectUrl('/');
+    const signupPath = redirectTo
+      ? `signup?redirect_to=${encodeURIComponent(redirectTo)}`
+      : 'signup';
+
+    const res = await supabaseAuthFetch(signupPath, {
       method: 'POST',
       body: {
         email,
@@ -254,6 +376,9 @@ export const authService = {
     });
 
     if (!res.ok) {
+      if (isEmailRateLimitError(res.status, res.data)) {
+        throw new Error('Email sending limit reached. Please try again later.');
+      }
       throw new Error(getAuthErrorMessage(res.data, 'Unable to create account.'));
     }
 
@@ -272,12 +397,20 @@ export const authService = {
       throw new Error('Enter a valid email address.');
     }
 
-    const res = await supabaseAuthFetch('recover', {
+    const redirectTo = getAuthRedirectUrl('/');
+    const recoverPath = redirectTo
+      ? `recover?redirect_to=${encodeURIComponent(redirectTo)}`
+      : 'recover';
+
+    const res = await supabaseAuthFetch(recoverPath, {
       method: 'POST',
       body: { email: normalized },
     });
 
     if (!res.ok) {
+      if (isEmailRateLimitError(res.status, res.data)) {
+        throw new Error('Email sending limit reached. Please try again later.');
+      }
       throw new Error(getAuthErrorMessage(res.data, 'Unable to send password reset email.'));
     }
 

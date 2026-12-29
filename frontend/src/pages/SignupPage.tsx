@@ -42,6 +42,7 @@ export function SignupPage() {
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
+    if (loading) return;
     setError(null);
     if (!fullName.trim()) {
       setError('Please enter your full name.');
