@@ -1,275 +1,376 @@
-# CivicStep (Enhanced v2)
+<div align="center">
+  <img src="frontend/public/civicstep-logo.png" alt="CivicStep logo" width="84" />
+  <h1>CivicStep</h1>
+  <p><strong>Clear steps to Indian public services — in 11 Indian languages.</strong></p>
+  <p>
+    A multilingual civic guidance web application built for the Sarvam AI Hackathon to help citizens understand public services, build document checklists, check documents locally before uploading, ask voice/text questions, and track submitted applications.
+  </p>
 
-Multilingual civic guidance platform built for the Sarvam AI Hackathon to help citizens navigate Indian government services, prepare & share document checklists, track expiry/renewals, locate nearby centers, check DigiLocker readiness, manage family profiles, verify document clarity locally, and ask questions in 11 Indian languages.
+  <p>
+    <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=111" alt="React 19" />
+    <img src="https://img.shields.io/badge/TypeScript-5.7-3178C6?logo=typescript&logoColor=fff" alt="TypeScript 5.7" />
+    <img src="https://img.shields.io/badge/Vite-6.2-646CFF?logo=vite&logoColor=fff" alt="Vite 6.2" />
+    <img src="https://img.shields.io/badge/Tailwind_CSS-4.0-06B6D4?logo=tailwindcss&logoColor=fff" alt="Tailwind CSS 4.0" />
+    <img src="https://img.shields.io/badge/Express-5.3-000000?logo=express&logoColor=fff" alt="Express 5.3" />
+    <img src="https://img.shields.io/badge/Supabase-PostgreSQL_%26_Auth-3ECF8E?logo=supabase&logoColor=111" alt="Supabase" />
+    <img src="https://img.shields.io/badge/Sarvam_AI-SDK_1.1.25-1A365D" alt="Sarvam AI" />
+  </p>
 
-- **Frontend:** https://civicstep-v1.vercel.app
-- **Backend API:** https://civicstep-xi.vercel.app
-- **UI Prototype (reference):** https://civicstep-prototype.vercel.app
-- **Repository branch:** `main` (v2 Enhanced; backup snapshot preserved on `feature/checklist`)
+  <p>
+    <a href="https://civicstep-v1.vercel.app">Live Frontend</a> ·
+    <a href="https://civicstep-xi.vercel.app/api/health">Backend Health</a> ·
+    <a href="https://civicstep-prototype.vercel.app">UI Prototype</a> ·
+    <a href="https://github.com/mahithreddy0408/civicstep">GitHub Repository</a>
+  </p>
+</div>
 
-> **Status note:** CivicStep is a hackathon project, not an official government portal. Catalog seed data is draft-only, and client-side features (Checklists, DigiLocker progress, Expiry & Renewals, Family Profiles, DocScan) store data 100% locally in the browser with zero document uploads.
+> **Disclaimer:** CivicStep is a hackathon MVP — **not** an official government portal and **not** affiliated with or endorsed by any government agency. Always verify fees, timelines, eligibility criteria, and final submissions on the relevant official `.gov.in` / `.nic.in` portal.
 
 ---
 
-## 1. Problem Statement & Overview
+## Links & Demo Status
 
-Citizens frequently face fragmented portals, unfamiliar bureaucratic acronyms, language barriers, and rejected paperwork when applying for basic government services and welfare schemes. CivicStep brings the core guidance flow into one multilingual web application:
-
-- Plain-language service and scheme discovery across **11 Indian languages** (`en-IN`, `hi-IN`, `bn-IN`, `gu-IN`, `kn-IN`, `ml-IN`, `mr-IN`, `od-IN`, `pa-IN`, `ta-IN`, `te-IN`).
-- Voice and text Q&A powered by **Sarvam AI** (with deterministic mock mode and browser fallbacks).
-- Privacy-preserving **local-only document pre-checks** in the browser (`DocScanPage.tsx` — zero files uploaded).
-- Quick 3-question demo eligibility check with explicit uncertainty and official-portal disclaimers.
-- Application tracker UI (currently `localStorage`) alongside newly implemented backend `/api/applications` CRUD APIs prepared for Supabase PostgreSQL + RLS.
-
----
-
-## 2. Enhanced v2 Features
-
-### Navigation & Design System
-- **Redesigned Task-Based Sidebar:** Regrouped into **Explore** (`Home`, `Public Services`, `Form Helper`), **My Documents** (`Checklist`, `DocScan`, `DigiLocker Guide`, `Expiry & Renewals`), **Household & Tracking** (`Family Profiles`, `Find a Center`, `Status Tracker`), and **Overview** (`Insights`, hidden in Simple Mode).
-- **Hover-to-Expand + Pin Toggle Sidebar:** Compact `68px` icon rail by default that smoothly expands on hover and includes a pin/collapse toggle in both the sidebar header and topbar (persisted in `localStorage`).
-- **Quick Jump Command Palette (`Ctrl+K` / `Cmd+K`):** Keyboard-first launcher accessible globally or from the Topbar to jump straight to any page, document checklist, or local center.
-- **Refined Soft Slate Mist Light Theme & Dark Mode:** Layered `#e4ebf2` canvas, `#f0f4f8` chrome, crisp elevated `#fcfdfe` cards with inner specular highlights, refined badges, tactile buttons, and subtle custom scrollbars.
-- **Home Page Personal Hub:** Dynamic strip below Quick Actions that surfaces active checklist progress, upcoming/expired renewal badges, DigiLocker wallet readiness, and saved family profiles.
-
-### Citizen Features
-
-| Feature | Route / Status | Notes |
+| Resource | URL | Notes |
 | --- | --- | --- |
-| **Document Checklist Builder** | `/checklist` (Implemented) | 17 searchable default templates + a `My Documents` section for user-created / saved checklists; Sarvam AI generates document-specific starter checklists, every new item starts unchecked, users can add their own items, and default templates can be added to `My Documents`. Includes progress, `All`/`Pending`/`Ready` filters, print view, `DigiLocker` badges, Family member assignment, and `localStorage` persistence. |
-| **WhatsApp / SMS Share Pack** | Inside `/checklist` (Implemented) | One-tap share modal generating formatted checklists with official `.gov.in` links for **WhatsApp**, **SMS**, or clipboard copy. |
-| **DigiLocker Guide** | `/digilocker` (Implemented) | Searchable guide separating **Instant Digital** (fetch online), **Hybrid**, and **Office Visit Required** documents with a saved-in-DigiLocker readiness progress bar. |
-| **Expiry & Renewals** | `/renewals` (Implemented) | Tracks document expiry dates with KPI counters (`Expired`, `Due in 30 days`, `Due in 90 days`, `Up to date`), quick-add presets, Family Profile owner dropdown, `+1 year renewed` action, and direct links to renewal checklists. |
-| **Find a Center** | `/offices` (Implemented) | Local center finder (Aadhaar Seva Kendra, PSK, RTO, MeeSeva/CSC, Tehsildar, Municipal, Ration Office, Sub-Registrar) with saved city/PIN, one-tap **Google Maps** directions, timings, tips, and checklist shortcuts. |
-| **Family Profiles** | `/family` (Implemented) | Manage household members with age group, state, and tags; shows tailored document recommendations plus live assigned checklist and due-soon renewal counts. |
-| **Public Services** | `/services` (Implemented) | Searchable catalog with fees, timelines, required docs, listen support, and official portal links. |
-| **Local-Only DocScan** | `/docscan` (Implemented) | Runs client-side in the browser; checks blur, resolution, and file size with zero uploads. |
-| **Form Helper** | `/form-helper` (Implemented) | Plain-language explanations and common mistakes for acronyms and fields (IFSC, EWS, VID, etc.). |
-| **CoPilot Chat & Voice** | `/` (Implemented) | Multilingual voice/text Q&A across 11 Indian languages backed by Sarvam AI (with deterministic mock mode and browser fallbacks). |
-| **Application Tracker UI** | `/tracker` (Local-only) | Persists to `localStorage` (`civicstep_tracker_records`); backend `/api/applications` CRUD APIs prepared for Supabase PostgreSQL + RLS. |
-| **Insights** | `/insights` (Implemented) | Usage overview metrics (hidden in Simple Mode). |
-| **Authentication** | Local demo fallback | `/api/auth/*` endpoints are not implemented yet; `authService.ts` falls back to `localStorage` demo accounts. |
+| **Frontend App** | https://civicstep-v1.vercel.app | React + Vite SPA hosted on Vercel (ensure production domain points to latest `main` build). |
+| **Backend API** | https://civicstep-xi.vercel.app | Express 5 serverless API (`index.js` → `backend/server.js`). |
+| **Backend Health** | https://civicstep-xi.vercel.app/api/health | Public readiness probe (`200 OK`). |
+| **UI Prototype** | https://civicstep-prototype.vercel.app | Read-only design reference (`prototype/`). |
+| **Repository** | https://github.com/mahithreddy0408/civicstep | Primary integration branch: `main`. |
 
 ---
 
-## 3. Architecture Overview
+## Problem Statement
 
-```text
-React + Vite SPA (frontend/, https://civicstep-v1.vercel.app)
-   │  CORS (exact-origin allowlist)
-   ▼
-Express 5 API (index.js → backend/server.js, https://civicstep-xi.vercel.app)
-   ├── Sarvam AI module (sarvam-ai/sarvam.mjs)
-   │     ├── Chat (sarvam-105b-conversations)
-   │     ├── STT  (saaras:v4)  ◄── FFprobe validation (backend/audio-duration.js)
-   │     ├── TTS  (bulbul:v4-flash, speaker: simran_en_customer)
-   │     └── Text translation (bounded LRU + TTL cache)
-   ├── Pure eligibility evaluator (backend/eligibility.js)
-   └── Supabase PostgREST client (backend/supabase.js, Node fetch)
-         └── Verifies caller JWT via GET /auth/v1/user
-         └── Forwards caller JWT + SUPABASE_ANON_KEY to /rest/v1/applications (RLS enforced)
+Applying for basic Indian public services and welfare schemes is often frustrating for everyday citizens:
+
+- Requirements, fees, and portal links are scattered across separate central and state websites.
+- Forms rely on dense legal and bureaucratic terms (such as IFSC, EWS, or VID).
+- Most portals prioritize English over regional Indian languages.
+- Minor document mistakes (blurry scans, wrong file size, missing proof) lead to avoidable rejections and repeated office visits.
+
+## Our Solution
+
+CivicStep brings preparation, plain-language guidance, and post-submission tracking into a single accessible web app:
+
+1. **Ask naturally** in text or voice across 11 Indian languages using Sarvam AI (with deterministic mock mode for local development).
+2. **Prepare once** using 17 built-in document checklist templates, Sarvam AI–generated starter checklists, DigiLocker guidance, and expiry reminders.
+3. **Check locally** with zero-upload browser-based document clarity checks (`DocScan`).
+4. **Track securely** with real Supabase Auth and Row-Level-Security (RLS)–enforced application CRUD (`/api/applications`).
+
+---
+
+## Key Features
+
+| Feature | Route | Storage / Backend | Description |
+| --- | --- | --- | --- |
+| **Home Co-Pilot & Voice** | `/` | Express + Sarvam AI | Multilingual chat, voice recording/transcription, TTS playback, UI translation, and personal readiness summary. |
+| **Document Checklists & My Documents** | `/checklist` | `localStorage` (checklists) + Backend (apps) | Always-first `My Documents` section, 17 searchable default templates, Sarvam AI checklist generator (`POST /api/checklists/generate`), WhatsApp/SMS/copy share pack, print view, and embedded `My Applications & Status`. |
+| **Application Status Tracker** | `/tracker` | **Supabase PostgreSQL** via `/api/applications` | Redirects to `/checklist?tab=my-documents`; `TrackerPage.tsx` and `ChecklistPage.tsx` support authenticated `GET`/`POST`/`PATCH`/`DELETE` for `income-cert` and `aadhaar` across stages `submitted`, `verification`, `approval`, and `ready`. |
+| **Public Services Directory** | `/services` | Static catalog (`frontend/src/data/`) | Searchable service guidance with typical fees, timelines, listen support, and official portal links. |
+| **Form Helper** | `/form-helper` | Static guide | Plain-language explanations and common mistakes for confusing form fields and acronyms. |
+| **Local-Only DocScan** | `/docscan` | **On-device browser only** | Checks document blur, resolution, and file size client-side with **zero file uploads**. |
+| **DigiLocker Guide** | `/digilocker` | `localStorage` | Separates Instant Digital, Hybrid, and Office Visit Required documents with a readiness tracker. |
+| **Expiry & Renewals** | `/renewals` | `localStorage` | Tracks document expiry dates with due-soon counters, presets, family assignment, and quick renewal links. |
+| **Family Profiles** | `/family` | `localStorage` | Household member profiles with tailored recommendations and linked checklist/renewal counts. |
+| **Find a Center** | `/offices` | Static directory + Maps links | Locates Aadhaar Seva Kendra, PSK, RTO, CSC/MeeSeva, Tehsildar, and Municipal offices with directions links. |
+| **Insights** | `/insights` | Local summary | Lightweight usage overview metrics (hidden in Simple Mode). |
+| **Authentication** | `/login`, `/signup`, `/forgot-password` | **Supabase Auth REST** | Direct `/auth/v1/*` signup, login, refresh, logout, and password recovery with `window.location.origin` `?redirect_to=` handling and URL hash token cleanup. |
+| **Command Palette** | Global (`Ctrl+K` / `Cmd+K`) | Client-side | Keyboard-first quick jump across pages, checklists, and offices. |
+
+> **Storage distinction:** Only user authentication and tracked application records (`public.applications`) persist to Supabase. Checklists (`civicstep_saved_checklists_v1`), DigiLocker progress, renewals, family profiles, and DocScan checks run locally in the browser with no document uploads.
+
+---
+
+## Supported Languages
+
+Verified from [`frontend/src/data/locales.ts`](frontend/src/data/locales.ts) — all **11** Sarvam AI supported Indian languages:
+
+| Code | Language | Native Name | Script | Short Label |
+| --- | --- | --- | --- | --- |
+| `en-IN` | English (India) | English | Latin | EN |
+| `hi-IN` | Hindi | हिन्दी | Devanagari | हिं |
+| `bn-IN` | Bengali | বাংলা | Bengali | বাং |
+| `gu-IN` | Gujarati | ગુજરાતી | Gujarati | ગુજ |
+| `kn-IN` | Kannada | ಕನ್ನಡ | Kannada | ಕನ್ನ |
+| `ml-IN` | Malayalam | മലയാളം | Malayalam | മല |
+| `mr-IN` | Marathi | मराठी | Devanagari | मरा |
+| `od-IN` | Odia *(speech code: `or-IN`)* | ଓଡ଼ିଆ | Odia | ଓଡ଼ି |
+| `pa-IN` | Punjabi | ਪੰਜਾਬੀ | Gurmukhi | ਪੰਜ |
+| `ta-IN` | Tamil | தமிழ் | Tamil | தமி |
+| `te-IN` | Telugu | తెలుగు | Telugu | తెలు |
+
+---
+
+## Screenshots
+
+No application screenshots are currently committed in this repository. Only the brand asset ([`frontend/public/civicstep-logo.png`](frontend/public/civicstep-logo.png)) is bundled.
+
+---
+
+## Technology Stack
+
+| Layer | Technologies (verified from `package.json`) |
+| --- | --- |
+| **Frontend** | React `^19.0.0`, TypeScript `^5.7.3`, Vite `^6.2.0`, Tailwind CSS `^4.0.9`, React Router `^7.2.0`, Framer Motion `^12.4.0`, Lucide Icons `^0.475.0` |
+| **Backend** | Node.js (CommonJS, built-in `fetch` & `node:test`), Express `^5.3.0`, Multer `^2.5.0`, `@ffprobe-installer/ffprobe@2.1.2` |
+| **AI & Speech** | Sarvam AI SDK (`sarvamai@^1.1.25`) — `sarvam-105b-conversations` (chat & checklists), `saaras:v4` (STT), `bulbul:v4-flash` (TTS, speaker `simran_en_customer`), translation API |
+| **Database & Auth** | Supabase PostgreSQL (4 SQL migrations, 13 tables, 31 RLS policies, 16 indexes, 10 triggers) & Supabase Auth REST (`/auth/v1/*`) |
+| **Hosting** | Vercel (two separate projects: Vite frontend in `frontend/` and serverless Express API via root `index.js`) |
+
+---
+
+## System Architecture
+
+```mermaid
+flowchart TB
+    Citizen["Citizen Browser (React 19 + Vite SPA)"]
+    LocalData["Browser Local Storage (Checklists, Family, Renewals, DigiLocker)"]
+    DocScan["Client-Side DocScan (Zero Uploads)"]
+    SupaAuth["Supabase Auth (/auth/v1/*)"]
+    ExpressAPI["Express 5 Serverless API (index.js -> backend/server.js)"]
+    Sarvam["Sarvam AI SDK (Chat, Checklists, STT, TTS, Translate)"]
+    FFprobe["FFprobe Audio Validator (max 30s, 4 MB)"]
+    Elig["Eligibility Evaluator (backend/eligibility.js)"]
+    PostgREST["Supabase PostgREST (/rest/v1/applications + RLS)"]
+    Postgres["PostgreSQL (13 Tables, 31 RLS Policies)"]
+
+    Citizen --> LocalData
+    Citizen --> DocScan
+    Citizen -->|"Signup / Login / Refresh"| SupaAuth
+    Citizen -->|"CORS + Bearer JWT"| ExpressAPI
+
+    ExpressAPI -->|"Verified via GET /auth/v1/user"| SupaAuth
+    ExpressAPI -->|"Forwarded Caller JWT + Anon Key"| PostgREST
+    PostgREST --> Postgres
+
+    ExpressAPI --> FFprobe
+    FFprobe --> Sarvam
+    ExpressAPI --> Sarvam
+    ExpressAPI --> Elig
 ```
 
 ---
 
-## 4. Technology Stack
-
-- **Root / Backend:** Node.js (CommonJS, built-in `fetch` and `node:test`), `express@^5.3.0`, `multer@^2.5.0`, `sarvamai@^1.1.25`, `@ffprobe-installer/ffprobe@2.1.2`
-- **Frontend (`frontend/`):** React `^19.0.0`, TypeScript `^5.7.3`, Vite `^6.2.0`, Tailwind CSS `^4.0.9`, `react-router-dom@^7.2.0`, `framer-motion@^12.4.0`, `lucide-react@^0.475.0`
-- **Database (schema prepared):** Supabase PostgreSQL (4 SQL migrations, 13 tables, 31 RLS policies, 16 indexes, 10 `updated_at` triggers)
-- **Hosting:** Two separate Vercel projects from `mahithreddy0408/civicstep` (`pr6-resolution`): frontend (`frontend/`) and backend Express serverless entry (`.`, root `index.js`)
-
----
-
-## 5. Repository Structure
+## Project Folder Structure
 
 ```text
 civicstep/
-├── index.js                    # Root Express entry discovered by Vercel
-├── vercel.json                 # Bundles @ffprobe-installer/linux-x64/** into index.js
-├── package.json                # Backend scripts & dependencies
-├── .env.example                # Backend & Supabase env var template (no secrets)
-├── THIRD_PARTY_NOTICES.md      # FFprobe wrapper/binary licenses & source-gap notes
+├── index.js                      # Root Express entrypoint discovered by Vercel
+├── vercel.json                   # Bundles @ffprobe-installer/linux-x64/** into index.js
+├── package.json                  # Backend scripts and dependencies
+├── .env.example                  # Backend & Supabase env var template (no secrets)
+├── THIRD_PARTY_NOTICES.md        # FFprobe wrapper/binary license notices
 ├── backend/
-│   ├── server.js               # Express 5 routes, CORS, Multer, rate limiter, errors
-│   ├── supabase.js             # Zero-dep PostgREST/Auth fetch client & validators
-│   ├── eligibility.js          # Pure 3-question demo eligibility evaluator
-│   ├── audio-duration.js       # FFprobe wrapper (metadata + packet scan + timeouts)
-│   ├── scripts/                # Catalog seed validator & idempotent PostgREST CLI
-│   └── tests/                  # node:test unit & HTTP integration suites
+│   ├── server.js                 # Express 5 routes, CORS, Multer, rate limiter, errors
+│   ├── supabase.js               # Zero-dep PostgREST/Auth fetch client & validators
+│   ├── auth.js                   # Backend auth helper module
+│   ├── check-supabase.js         # Supabase connectivity check script
+│   ├── eligibility.js            # Pure 3-question demo eligibility evaluator
+│   ├── audio-duration.js         # FFprobe wrapper with timeouts & stream validation
+│   ├── scripts/                  # Seed validator & idempotent PostgREST seed CLI
+│   └── tests/                    # 7 node:test suites (applications, audio, eligibility, index, sarvam, seed, server)
 ├── sarvam-ai/
-│   ├── sarvam.mjs              # Sarvam AI SDK integration & mock mode
-│   └── test.mjs                # Standalone Sarvam mock/smoke check
-├── frontend/                   # React 19 + Vite SPA (civicstep-v1)
-│   ├── .env.example            # Frontend env var template (VITE_API_URL)
-│   ├── package.json            # Frontend scripts & dependencies
-│   ├── vercel.json             # SPA rewrite config
-│   └── src/                    # Pages, components, context, services, i18n, mock data
+│   ├── sarvam.mjs                # Sarvam AI SDK integration & deterministic mock mode
+│   ├── conversation.mjs          # Conversation & checklist generation helpers
+│   └── test.mjs                  # Standalone Sarvam smoke check
+├── frontend/
+│   ├── package.json              # Frontend scripts and dependencies
+│   ├── vercel.json               # SPA rewrite rules
+│   ├── .env.example              # Frontend env var template
+│   ├── public/civicstep-logo.png # Brand logo
+│   └── src/
+│       ├── pages/                # 13 route pages (Home, Checklist, Tracker, DocScan, Services, etc.)
+│       ├── services/             # api, authService, applicationService, assistantService, checklistService, translateService, voiceService
+│       ├── components/           # Layout shell, feature widgets, UI primitives
+│       ├── context/              # AuthContext & AppContext
+│       ├── hooks/                # usePageTranslation, useVoiceRecorder
+│       ├── data/                 # 11 locales, 17 checklist templates, civic hub & mock data
+│       └── types/                # Shared TypeScript interfaces
 ├── supabase/
-│   ├── migrations/             # 0001..0004 (13 tables, RLS, indexes, triggers)
-│   ├── seed/                   # 7 draft-only JSON files (176 rows) + guarded dev_demo.sql
-│   └── tests/                  # 3 SQL verification suites
-└── prototype/                  # Reference UI prototype (read-only)
+│   ├── migrations/               # 0001..0004 (13 tables, RLS policies, indexes, triggers)
+│   ├── seed/                     # 7 draft/unpublished JSON files + guarded dev_demo.sql
+│   └── tests/                    # 3 SQL verification suites
+└── prototype/                    # Read-only UI prototype reference
 ```
 
 ---
 
-## 6. Local Development Setup
+## Local Installation & Setup
 
-### Backend (repository root)
+### Prerequisites
+
+- **Node.js** 20+ (built-in `fetch` and `node:test`)
+- **npm**
+- *(Optional)* A Supabase project for live Auth / tracker persistence
+- *(Optional)* A Sarvam AI API key (not required when `SARVAM_MOCK=true`)
+
+### 1. Backend Setup (repository root)
 
 ```powershell
-# 1. Copy environment template and configure values locally (never commit .env)
 Copy-Item .env.example .env
-
-# 2. Install backend dependencies
 npm install
 
-# 3. Run in safe mock mode (no paid Sarvam calls)
+# Run safely without paid Sarvam AI calls
 $env:SARVAM_MOCK="true"
 npm run dev
 ```
 
-`npm start` runs `node backend/server.js`; `npm run dev` runs `node --env-file-if-exists=.env backend/server.js` (default port `3000`).
+- `npm start` runs `node backend/server.js` (default port `3000`).
+- `npm run dev` runs `node --env-file-if-exists=.env backend/server.js`.
 
-### Frontend (`frontend/`)
+### 2. Frontend Setup (`frontend/`)
 
 ```powershell
 cd frontend
 Copy-Item .env.example .env.local
-# Confirm VITE_API_URL=http://localhost:3000
+# Edit .env.local with your API URL, Supabase project URL, and publishable/anon key
 npm ci
 npm run dev
 ```
 
 Vite serves the frontend on `http://localhost:5173`.
 
----
-
-## 7. Environment Variable Configuration
-
-Refer to [.env.example](.env.example) (backend) and [frontend/.env.example](frontend/.env.example) (frontend). Never commit `.env` or `.env.local`, and never expose secret keys in client code or logs.
-
-### Backend (`.env.example`)
-
-| Variable | Default / Example | Purpose |
-| --- | --- | --- |
-| `PORT` | `3000` | Express listening port |
-| `TRUST_PROXY` | `false` | Express `trust proxy` setting (use `1` behind Vercel proxy) |
-| `CORS_ALLOWED_ORIGINS` | *(optional)* | Extra comma-separated exact origins allowed alongside `http://localhost:5173` and `https://civicstep-v1.vercel.app` (never `*`) |
-| `SARVAM_API_KEY` | *(secret)* | Server-side Sarvam AI key (unused when `SARVAM_MOCK=true`) |
-| `SARVAM_MOCK` | `false` | Must be `"true"` strictly to enable mock AI responses |
-| `SARVAM_TRANSCRIBE_TIMEOUT_MS` | `30000` | Overall Sarvam STT timeout |
-| `SARVAM_TRANSLATE_CACHE_MAX` | `500` | Translation cache max LRU entries |
-| `SARVAM_TRANSLATE_CACHE_TTL_MS` | `3600000` | Translation cache TTL (ms) |
-| `FFPROBE_PATH` | `ffprobe` | Explicit FFprobe binary override (precedence: `FFPROBE_PATH` → bundled `@ffprobe-installer/ffprobe` → system `PATH`) |
-| `FFPROBE_TIMEOUT_MS` | `5000` | FFprobe inspection deadline (ms) |
-| `RATE_LIMIT_MAX_REQUESTS` | `30` | In-memory per-instance rate limit for paid AI endpoints |
-| `RATE_LIMIT_WINDOW_MS` | `60000` | Rate-limit window (ms) |
-| `RATE_LIMIT_MAX_KEYS` | `10000` | Rate-limit bucket map cap |
-| `SUPABASE_URL` | *(project URL)* | Supabase project URL (`https://...`; local `http://localhost` / `127.0.0.1` allowed for dev/tests) |
-| `SUPABASE_ANON_KEY` | *(public anon key)* | Required with caller Bearer JWT for RLS-enforced `/api/applications` requests |
-| `SUPABASE_SERVICE_ROLE_KEY` | *(admin secret)* | **Seed CLI (`backend/scripts/seed.js`) only.** Never read or used by citizen CRUD APIs or exposed to the frontend |
-
-### Frontend (`frontend/.env.example`)
-
-- `VITE_API_URL` — Backend base URL (e.g., `http://localhost:3000` locally or `https://civicstep-xi.vercel.app` in production).
-- `VITE_API_BASE_URL` — Supported fallback read by `frontend/src/services/api.ts`.
-
----
-
-## 8. Backend API Endpoint Reference
-
-All JSON endpoints use the envelope `{ "status": "success", "data": ... }` (or `{ "status": "success", "message": ... }` for health) and `{ "status": "error", "message": "..." }` on errors.
-
-| Method & Path | Auth / Limits | Request | Response / Notes |
-| --- | --- | --- | --- |
-| `GET /api/health` | Public | — | `200 { status: "success", message: "CivicStep backend is running!" }` |
-| `POST /api/assistant/chat` | Rate-limited | `{ "message": string }` | `200 { status: "success", data: { reply } }` (`400` invalid input, `502` provider failure) |
-| `POST /api/checklists/generate` | Rate-limited | `{ "documentName": string }` (2–100 characters) | Sarvam-generated document checklist; all items are returned as uncompleted app tasks (`400` invalid name, `502` provider failure) |
-| `POST /api/assistant/translate-ui` | Rate-limited | `{ "labels": Record<string, string>, "language": string }` | Max 50 labels, 500 chars each; 11 supported locales; `200 { status: "success", data: translatedLabels }` |
-| `POST /api/voice/speak` | Rate-limited | `{ "text": string, "language"?: string }` | Max 2500 chars; default `en-IN`; `200 { status: "success", data: { audioBase64 } }` |
-| `POST /api/voice/transcribe` | Rate-limited | `multipart/form-data`, field `audio` | Max **4 MB**, max **30 s** (FFprobe verified); `audio/wav`, `audio/x-wav`, `audio/mpeg`, `audio/mp4`, `audio/webm`, `audio/ogg`, `audio/aac`; `200 { status: "success", data: { transcript } }`, `413` oversized, `422` unverifiable audio, `400` >30s/unsupported, `504` timeout |
-| `POST /api/eligibility/check` | Public (pure) | `{ "role"?, "income"?, "area"? }` | Allowed enums: `role` (`student`, `farmer`, `woman`, `senior`), `income` (`low_income`, `middle_income`, `other`), `area` (`rural`, `urban`). Returns `{ isDemoEstimate, dataSource, disclaimer, answers, summary, results }`. |
-| `GET /api/applications` | Bearer JWT + Supabase env | Optional `?stage=` | Lists caller's rows ordered by `last_update.desc` (`503` unconfigured, `401` missing/invalid JWT, `400` bad stage, `502` malformed upstream, `504` timeout) |
-| `POST /api/applications` | Bearer JWT + Supabase env | `{ service_id, reference_no, submitted_at, scheme_id?, stage?, expected_date?, next_action_i18n?, notes? }` | `201` with created row; `user_id` set strictly from verified `/auth/v1/user` (client `user_id` rejected `400`); `409` duplicate (`23505`), `400` missing FK (`23503`) |
-| `PATCH /api/applications/:id` | Bearer JWT + Supabase env | Allowlisted: `{ stage?, expected_date?, next_action_i18n?, notes? }` | `:id` must be UUID; sets `last_update` server-side; `200` updated row or `404` when absent/hidden by RLS |
-| `DELETE /api/applications/:id` | Bearer JWT + Supabase env | — | `:id` must be UUID; `200 { status: "success", data: { id, deleted: true } }` or `404` when absent/hidden by RLS |
-
-Database `stage` values strictly match the SQL `CHECK` constraint: `submitted`, `verification`, `approval`, `ready`.
-
----
-
-## 9. Sarvam AI Integration & Mock Mode
-
-`sarvam-ai/sarvam.mjs` uses `sarvamai@1.1.25` strictly server-side:
-
-- **Chat:** `sarvam().chat.completionsV2({ model: "sarvam-105b-conversations", ... })`
-- **Speech-to-Text:** `sarvam().speechToText.transcribe({ model: "saaras:v4", mode: "transcribe", ... })` with timeout, retry (`maxRetries: 1`), abort handling, and stream cleanup
-- **Text-to-Speech:** `sarvam().textToSpeech.convert({ model: "bulbul:v4-flash", speaker: "simran_en_customer", ... })`
-- **Translation:** `sarvam().text.translate(...)` with bounded LRU + TTL cache and in-flight deduplication
-
-When `SARVAM_MOCK === "true"`, **no paid provider calls are made** and deterministic mock responses are returned:
-- Chat → `` `Mock answer to: ${message}` ``
-- STT → `"Mock transcript"`
-- TTS → empty buffer (`audioBase64: ""`)
-- Translate → `` `[${normalizedLanguage}] ${text}` `` (English returned unchanged)
-
-Do not treat mock responses as real Sarvam AI outputs. Deployed backend smoke tests on `https://civicstep-xi.vercel.app` (health, chat, and 1-second silent WAV STT) passed under `SARVAM_MOCK=true`.
-
----
-
-## 10. Eligibility Engine & Demo Limitations
-
-`backend/eligibility.js` is a pure, deterministic demo evaluator over the 6 schemes from `frontend/src/data/mockCivicData.ts` (`sch-pm-kisan`, `sch-nsp`, `sch-ujjwala`, `sch-pmjay`, `sch-pmay`, `sch-vayo`):
-
-- Returns `likely_match`, `insufficient_info`, or `not_match` — never arbitrary percentage match scores.
-- Every response includes `isDemoEstimate: true`, `dataSource: "demo_mvp_unverified"`, `missingInfo`, and an official-portal verification disclaimer.
-- `sch-pmjay` (Ayushman Bharat PM-JAY) never rejects applicants based on profile alone; it returns `insufficient_info` because beneficiary/SECC entitlement is not collected by the 3-question form.
-- Official scheme rules are **not** yet backed by verified Supabase `eligibility_rules` rows.
-
----
-
-## 11. Supabase Integration Status
-
-- **Prepared database schema (`supabase/migrations/0001..0004`):** 13 tables (7 public catalog tables, 6 owner-only user tables), `private` non-exposed helper schema, active-session RLS checks (`private.is_current_auth_session_active()`), 31 RLS policies, 16 indexes, 10 `updated_at` triggers, and 3 SQL test files.
-- **Seed data (`supabase/seed/`):** 7 draft-only catalog JSON files (176 rows, all `is_active: false` / `is_published: false`) plus a guarded `dev_demo.sql` script (`RAISE EXCEPTION` safety guard). Dry-run validator CLI: `node backend/scripts/seed.js --dry-run --seed-dir supabase/seed`.
-- **Backend APIs (`backend/supabase.js` + `backend/server.js`):** Implemented and verified with 11 mocked-`fetch` tests (auth gate, JWT forwarding, RLS-safe errors, `502` malformed-response checks, `504` body-read timeouts, zero `service_role` usage).
-- **Still pending (NOT yet connected end-to-end):**
-  1. Setting `SUPABASE_URL` and `SUPABASE_ANON_KEY` on the deployed Vercel backend (`GET /api/applications` currently returns `503 "Application storage is not configured."`).
-  2. Live authenticated database verification using a real Supabase Auth JWT and active `auth.sessions` row.
-  3. Reconciling frontend `TrackerPage.tsx` mismatches (`localStorage`, free-text `serviceTitle` instead of required `service_id` FK, `ApplicationStatus` 5 values vs DB `stage` 4 values, and fake local auth tokens).
-  4. Human verification and publication of draft catalog seed records before querying published catalog data.
-
----
-
-## 12. Running Tests & Builds
+### 3. Tests, Typecheck & Offline Seed Validation
 
 ```powershell
-# Backend unit & HTTP integration suite (sequential, mocked FFprobe/Sarvam/Supabase)
+# Backend test suite (run from repository root)
 npm test
 
-# Standalone Sarvam mock check
+# Offline catalog seed dry-run validator (zero database writes)
+node backend/scripts/seed.js --dry-run --seed-dir supabase/seed
+
+# Standalone Sarvam AI mock check
 $env:SARVAM_MOCK="true"
 node sarvam-ai/test.mjs
-
-# Offline catalog seed dry-run validator (zero DB writes)
-node backend/scripts/seed.js --dry-run --seed-dir supabase/seed
 
 # Frontend TypeScript check and production build
 npm run typecheck --prefix frontend
 npm run build --prefix frontend
 ```
 
-Latest verified backend test run on the tracked test files (`pr6-resolution`): `86` tests, `6` suites — `85` passed, `0` failed, `1` skipped (POSIX `0700`/`0600` permissions test skipped on Windows). Local working trees that include the untracked `backend/tests/seed.test.js` file will run `19` additional seed-validator tests (`105` total in that local tree); those `19` tests are not part of the pushed branch.
+---
+
+## Environment Variables
+
+Copy [`.env.example`](.env.example) → `.env` (backend) and [`frontend/.env.example`](frontend/.env.example) → `frontend/.env.local` (frontend). **Never commit `.env` or `.env.local`.**
+
+### Backend (`.env`)
+
+| Variable | Default / Example | Purpose |
+| --- | --- | --- |
+| `PORT` | `3000` | Express listening port |
+| `TRUST_PROXY` | `false` | Express `trust proxy` setting (use `1` behind Vercel proxy) |
+| `CORS_ALLOWED_ORIGINS` | *(optional)* | Extra comma-separated exact origins alongside `http://localhost:5173` and `https://civicstep-v1.vercel.app` (never `*`) |
+| `SARVAM_API_KEY` | *(secret)* | Server-side Sarvam AI key (unused when `SARVAM_MOCK=true`) |
+| `SARVAM_MOCK` | `false` | Set `"true"` for deterministic mock responses without paid calls |
+| `SARVAM_TRANSCRIBE_TIMEOUT_MS` | `30000` | Overall Sarvam STT timeout (ms) |
+| `SARVAM_TRANSLATE_CACHE_MAX` | `500` | Translation cache max LRU entries |
+| `SARVAM_TRANSLATE_CACHE_TTL_MS` | `3600000` | Translation cache TTL (ms) |
+| `FFPROBE_PATH` | `ffprobe` | Optional override (precedence: `FFPROBE_PATH` → bundled `@ffprobe-installer/ffprobe` → system `PATH`) |
+| `FFPROBE_TIMEOUT_MS` | `5000` | FFprobe inspection deadline (ms) |
+| `RATE_LIMIT_MAX_REQUESTS` | `30` | In-memory per-instance limit for paid AI endpoints |
+| `RATE_LIMIT_WINDOW_MS` | `60000` | Rate-limit window (ms) |
+| `RATE_LIMIT_MAX_KEYS` | `10000` | Rate-limit bucket map cap |
+| `SUPABASE_URL` | `https://your-project-ref.supabase.co` | Supabase project URL |
+| `SUPABASE_ANON_KEY` | `your-supabase-anon-key` | Publishable/anon key sent with caller JWT for RLS-enforced CRUD |
+| `SUPABASE_SERVICE_ROLE_KEY` | *(admin secret)* | **Seed CLI (`backend/scripts/seed.js`) only.** Never used by citizen APIs or exposed to clients |
+
+### Frontend (`frontend/.env.local`)
+
+| Variable | Example | Purpose |
+| --- | --- | --- |
+| `VITE_API_URL` | `http://localhost:3000` | Backend API base URL (`https://civicstep-xi.vercel.app` in production) |
+| `VITE_API_BASE_URL` | `http://localhost:3000` | Optional fallback read by `frontend/src/services/api.ts` |
+| `VITE_SUPABASE_URL` | `https://your-project-ref.supabase.co` | Supabase project URL for Auth REST calls |
+| `VITE_SUPABASE_ANON_KEY` | `your-supabase-publishable-key` | Client-safe publishable/anon key (never a secret/service-role key) |
 
 ---
 
-## 13. Deployment Architecture
+## Supabase Authentication & Database Architecture
 
-Two independent Vercel projects track `mahithreddy0408/civicstep` on branch `pr6-resolution`:
+### Authentication Flow
+- The frontend calls Supabase Auth REST (`/auth/v1/signup`, `/auth/v1/token`, `/auth/v1/recover`, `/auth/v1/logout`) directly via [`frontend/src/services/authService.ts`](frontend/src/services/authService.ts).
+- Signup and password-recovery calls pass `?redirect_to=` derived dynamically from `window.location.origin`.
+- Returned `#access_token=...` hash fragments are stripped from the address bar immediately via `window.history.replaceState` and validated against `GET /auth/v1/user` before saving a session.
+- HTTP `401` responses from backend APIs trigger a single-shot token refresh and retry (`_retried: true`).
+- Email rate-limit responses (`429` / `over_email_send_rate_limit`) and `AbortError` cancellations surface friendly messages without automatic retries or duplicate submissions.
 
-1. **Frontend (`civicstep-v1`):** Root directory `frontend/`, built with Vite (`dist/`), SPA rewrites via `frontend/vercel.json`, configured with `VITE_API_URL=https://civicstep-xi.vercel.app`.
-2. **Backend (`civicstep-xi`):** Root directory `.`, serverless Express entry [index.js](index.js) mounting [backend/server.js](backend/server.js), configured via [vercel.json](vercel.json) to bundle `@ffprobe-installer/linux-x64/**`.
+> **Demo Auth Note (Email Confirmation & SMTP):** In temporary hackathon demo setups where Supabase **Confirm Email** is disabled in the Dashboard to avoid built-in email rate limits, user email ownership is **not** verified at signup. That setting is a Dashboard-level toggle (not tracked in Git). Before restoring Confirm Email for public production use, configure a **custom SMTP provider** and ensure Supabase **Site URL** and **Redirect URLs** allowlist your exact frontend origins.
 
-See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for verified `@ffprobe-installer` license details (`LGPL-2.1` wrapper vs `GPL-3.0` standalone binaries), missing tarball `LICENSE` files, and the upstream corresponding-source gap if binaries are ever redistributed.
+### Database Schema (`supabase/migrations/0001..0004`)
+- **13 tables:** 7 public catalog tables (`official_sources`, `services`, `service_offices`, `government_schemes`, `eligibility_rules`, `required_documents`, `application_steps`) and 6 owner-only user tables (including `public.applications`).
+- **Security:** `private` non-exposed schema, **31 RLS policies** (active-session checks), **16 custom indexes**, **10 `updated_at` triggers**, and **3 SQL verification suites** in `supabase/tests/`.
+- **Seed data status (`supabase/seed/`):** Validated offline with `seed.js --dry-run` — **23** records marked `readyUnpublished` (`is_active: false`, `is_published: false`), **155** records marked `draftOnly`, and **0** `readyPublished`. `dev_demo.sql` includes a `RAISE EXCEPTION` safety guard.
+
+---
+
+## API Endpoint Overview
+
+Verified directly from [`backend/server.js`](backend/server.js). Responses use `{ "status": "success", "data": ... }` (or `{ "status": "success", "message": ... }` for health) and `{ "status": "error", "message": "..." }` on errors.
+
+| Method & Path | Auth / Limits | Purpose & Key Constraints |
+| --- | --- | --- |
+| `GET /api/health` | Public | Returns backend liveness (`200`). |
+| `POST /api/assistant/chat` | Rate-limited | Conversational Q&A via Sarvam AI (`message` max `2000` chars). |
+| `POST /api/checklists/generate` | Rate-limited | Generates a starter document checklist via Sarvam AI (`documentName` 2–100 chars; up to 10 unchecked items). |
+| `POST /api/assistant/translate-ui` | Rate-limited | Translates UI label maps into any of the 11 supported locales (LRU + TTL cached). |
+| `POST /api/voice/speak` | Rate-limited | Text-to-speech via Sarvam Bulbul v4 Flash (`audioBase64`). |
+| `POST /api/voice/transcribe` | Rate-limited | Speech-to-text via Sarvam Saaras v4 (`multipart/form-data`, field `audio`, max **30 s** via FFprobe). |
+| `POST /api/eligibility/check` | Public (pure) | Deterministic 3-question demo eligibility check (`role`, `income`, `area`) returning `likely_match`, `insufficient_info`, or `not_match` with explicit demo disclaimer. |
+| `GET /api/applications` | Bearer JWT | Lists only the authenticated caller's rows (optional `?stage=`). |
+| `POST /api/applications` | Bearer JWT | Creates an application (`service_id`: `income-cert` or `aadhaar`, `reference_no`, `submitted_at`, optional `scheme_id`, `stage`, `expected_date`, `notes`). `user_id` is derived strictly from verified `/auth/v1/user` (client `user_id` rejected `400`). |
+| `PATCH /api/applications/:id` | Bearer JWT | Updates allowlisted fields (`stage`, `expected_date`, `next_action_i18n`, `notes`) for caller-owned UUID rows. |
+| `DELETE /api/applications/:id` | Bearer JWT | Deletes a caller-owned application row by UUID. |
+
+Allowed `stage` values match the database `CHECK` constraint: `submitted`, `verification`, `approval`, `ready`.
+
+---
+
+## Privacy & Security Practices
+
+- **Zero document uploads:** `DocScan` analyzes document clarity, resolution, and file size strictly in the browser.
+- **No `service_role` in citizen paths:** Citizen CRUD forwards the caller's real Supabase JWT plus the publishable/anon key to PostgREST so PostgreSQL RLS enforces per-user isolation.
+- **Server-side AI keys:** `SARVAM_API_KEY` stays strictly on the backend and is unused when `SARVAM_MOCK=true`.
+- **Exact-origin CORS:** Allows configured origins without wildcard `*`.
+- **Safe URL callbacks:** OAuth/email redirect hash tokens are removed from the address bar immediately and verified with Supabase Auth before persisting.
+- **FFprobe license notice:** See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for `@ffprobe-installer` license and corresponding-source details.
+
+---
+
+## Known Limitations & Current MVP Status
+
+- **Draft/unpublished catalog data:** Catalog seed records remain unpublished (`0` `readyPublished`); users should confirm all official rules, fees, and timelines on `.gov.in` / `.nic.in` portals.
+- **Limited tracked service IDs:** Application tracker persistence currently supports the seeded MVP service IDs `income-cert` and `aadhaar`.
+- **Demo eligibility evaluator:** `backend/eligibility.js` uses 3 questionnaire answers over 6 demo schemes and returns `insufficient_info` when entitlement cannot be established (for example, PM-JAY / SECC eligibility).
+- **Local-only citizen tools:** Checklists, DigiLocker progress, renewals, and family profiles persist in browser `localStorage` rather than syncing across devices.
+- **Password reset completion UI:** `/forgot-password` triggers Supabase recovery emails and the callback strips/verifies returned tokens, but a dedicated "Set new password" screen is not yet implemented.
+- **Deployment domain check:** Ensure the `https://civicstep-v1.vercel.app` Vercel domain points to the latest `main` deployment with Production `VITE_API_URL`, `VITE_SUPABASE_URL`, and `VITE_SUPABASE_ANON_KEY` configured.
+- **Rate-limit scope:** Backend AI rate limiting is in-memory per serverless instance.
+- **Temporary demo auth setting:** Restoring Supabase Confirm Email requires configuring custom SMTP first.
+
+---
+
+## Future Improvements
+
+- Complete human verification and publish curated catalog/scheme records to Supabase.
+- Add a dedicated password-update screen (`/reset-password`) for the recovery flow.
+- Sync checklists, family profiles, and renewal reminders across devices via existing Supabase user tables.
+- Expand verified `service_id` coverage and database-backed eligibility rules.
+- Replace in-memory rate limiting with a distributed store for serverless deployments.
+- Add custom SMTP and re-enable Confirm Email for public production use.
+- Add automated end-to-end browser tests and code-split the main frontend bundle (currently triggers a Vite `>500 kB` chunk warning).
+
+---
+
+## Team & Contributors
+
+Contributors verified from Git commit history on `main`:
+
+- **mahithreddy0408**
+- **Hibruh-codah**
+- **Kalyan Chakravarthi**
+
+---
+
+*Built for the Sarvam AI Hackathon. Always confirm official procedures on authorized government portals.*
