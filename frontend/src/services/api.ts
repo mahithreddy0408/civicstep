@@ -122,6 +122,16 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
     }
 
     return payload as T;
+  } catch (err) {
+    if (
+      typeof err === 'object' &&
+      err !== null &&
+      'name' in err &&
+      (err as { name?: unknown }).name === 'AbortError'
+    ) {
+      throw new ApiError('Request timed out or was cancelled. Please try again.', 0);
+    }
+    throw err;
   } finally {
     window.clearTimeout(timeoutId);
   }
