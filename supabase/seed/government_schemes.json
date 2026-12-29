@@ -1,0 +1,452 @@
+[
+  {
+    "id": "gruha-lakshmi",
+    "category": "benefits",
+    "name_i18n": {
+      "en-IN": "Gruha Lakshmi Scheme",
+      "kn-IN": "ಗೃಹ ಲಕ್ಷ್ಮಿ ಯೋಜನೆ",
+      "hi-IN": "गृह लक्ष्मी योजना"
+    },
+    "benefit_i18n": {
+      "en-IN": "₹2,000 / month DBT",
+      "kn-IN": "ತಿಂಗಳಿಗೆ ₹2,000 ನೇರ ಜಮೆ",
+      "hi-IN": "₹2,000 / माह सीधे खाते में"
+    },
+    "summary_i18n": {
+      "en-IN": "Monthly financial assistance transferred directly to the Aadhaar-seeded bank account of the woman head of eligible Karnataka households.",
+      "kn-IN": "ಕರ್ನಾಟಕದ ಅರ್ಹ ಕುಟುಂಬಗಳ ಯಜಮಾನಿ ಮಹಿಳೆಯ ಆಧಾರ್-ಲಿಂಕ್ ಬ್ಯಾಂಕ್ ಖಾತೆಗೆ ಪ್ರತಿ ತಿಂಗಳು ₹2,000 ನೇರ ಆರ್ಥಿಕ ಸಹಾಯ.",
+      "hi-IN": "कर्नाटक के पात्र परिवारों की महिला मुखिया के आधार-लिंक बैंक खाते में हर महीने ₹2,000 की सीधी आर्थिक सहायता।"
+    },
+    "plain_summary_i18n": {
+      "en-IN": "If a woman is listed as head of family on the Ration Card (and doesn’t pay income tax/GST), she gets ₹2,000 every month.",
+      "kn-IN": "ರೇಷನ್ ಕಾರ್ಡ್‌ನಲ್ಲಿ ಕುಟುಂಬದ ಯಜಮಾನಿಯಾಗಿರುವ ಅರ್ಹ ಮಹಿಳೆಗೆ ಪ್ರತಿ ತಿಂಗಳು ₹2,000 ಖಾತೆಗೆ ಬರುತ್ತದೆ.",
+      "hi-IN": "राशन कार्ड में परिवार की मुखिया दर्ज पात्र महिला को हर महीने ₹2,000 मिलते हैं।"
+    },
+    "tags_i18n": [
+      {
+        "en-IN": "Karnataka Guarantee",
+        "kn-IN": "ಕರ್ನಾಟಕ ಗ್ಯಾರಂಟಿ",
+        "hi-IN": "कर्नाटक गारंटी"
+      },
+      {
+        "en-IN": "Monthly DBT",
+        "kn-IN": "ಮಾಸಿಕ ನೇರ ಜಮೆ",
+        "hi-IN": "मासिक DBT"
+      }
+    ],
+    "linked_service_id": "ration-card",
+    "source_id": "sevasindhu-gs",
+    "source_url": "https://sevasindhugs.karnataka.gov.in/",
+    "official_fee_i18n": {
+      "en-IN": "Free (₹0 on Seva Sindhu / Bengaluru One)"
+    },
+    "last_verified_at": null,
+    "is_published": false,
+    "draftNotes": "Prototype draft input (hint: Dec 2026). Original prototype sourceName (stripped from DB row): \"Seva Sindhu — Dept. of Women & Child Development, Karnataka\". Prototype trust.lastUpdated and trust.verifiedBy stripped. official_fee_i18n was converted from plain prototype string; add reviewed kn-IN/hi-IN translations and verify official fee/benefits before publication. Occupation rule OMITTED because prototype occupations array included \"all\" ([\"homemaker\",\"daily_wage\",\"self_employed\",\"farmer\",\"senior\",\"all\"]). Human reviewer must verify actual statutory occupation, gender, student/graduate, or residency eligibility before publication."
+  },
+  {
+    "id": "gruha-jyothi",
+    "category": "benefits",
+    "name_i18n": {
+      "en-IN": "Gruha Jyothi Scheme",
+      "kn-IN": "ಗೃಹ ಜ್ಯೋತಿ ಯೋಜನೆ",
+      "hi-IN": "गृह ज्योति योजना"
+    },
+    "benefit_i18n": {
+      "en-IN": "Up to 200 units free power / month",
+      "kn-IN": "ತಿಂಗಳಿಗೆ 200 ಯೂನಿಟ್ ವರೆಗೆ ಉಚಿತ ವಿದ್ಯುತ್",
+      "hi-IN": "200 यूनिट / माह तक मुफ़्त बिजली"
+    },
+    "summary_i18n": {
+      "en-IN": "Free domestic electricity for eligible residential meters in Karnataka based on prior average consumption plus 10% buffer, capped at 200 units.",
+      "kn-IN": "ಕರ್ನಾಟಕದ ಅರ್ಹ ಗೃಹ ವಿದ್ಯುತ್ ಮೀಟರ್‌ಗಳಿಗೆ ಹಿಂದಿನ ಸರಾಸರಿ ಬಳಕೆ + 10% (ಗರಿಷ್ಠ 200 ಯೂನಿಟ್) ಉಚಿತ ವಿದ್ಯುತ್ ಸೌಲಭ್ಯ.",
+      "hi-IN": "कर्नाटक के पात्र घरेलू बिजली कनेक्शनों के लिए पिछली औसत खपत + 10% (अधिकतम 200 यूनिट) तक मुफ़्त बिजली।"
+    },
+    "plain_summary_i18n": {
+      "en-IN": "Zero electricity bill for normal home usage up to 200 units. Tenants can also register using their Aadhaar and meter ID.",
+      "kn-IN": "ಸಾಮಾನ್ಯ ಮನೆ ಬಳಕೆಗೆ 200 ಯೂನಿಟ್ ವರೆಗೆ ವಿದ್ಯುತ್ ಬಿಲ್ ಉಚಿತ. ಬಾಡಿಗೆದಾರರೂ ಆಧಾರ್ ಮತ್ತು ಮೀಟರ್ ಸಂಖ್ಯೆಯಿಂದ ನೋಂದಾಯಿಸಬಹುದು.",
+      "hi-IN": "200 यूनिट तक सामान्य घरेलू बिजली बिल मुफ़्त। किराएदार भी आधार और मीटर नंबर से पंजीकरण कर सकते हैं।"
+    },
+    "tags_i18n": [
+      {
+        "en-IN": "Karnataka Guarantee",
+        "kn-IN": "ಕರ್ನಾಟಕ ಗ್ಯಾರಂಟಿ",
+        "hi-IN": "कर्नाटक गारंटी"
+      },
+      {
+        "en-IN": "Electricity",
+        "kn-IN": "ವಿದ್ಯುತ್",
+        "hi-IN": "बिजली"
+      }
+    ],
+    "linked_service_id": "aadhaar",
+    "source_id": "sevasindhu-gs",
+    "source_url": "https://sevasindhugs.karnataka.gov.in/",
+    "official_fee_i18n": {
+      "en-IN": "Free (₹0)"
+    },
+    "last_verified_at": null,
+    "is_published": false,
+    "draftNotes": "Prototype draft input (hint: Dec 2026). Original prototype sourceName (stripped from DB row): \"Seva Sindhu — Energy Department, Karnataka\". Prototype trust.lastUpdated and trust.verifiedBy stripped. official_fee_i18n was converted from plain prototype string; add reviewed kn-IN/hi-IN translations and verify official fee/benefits before publication. Occupation rule OMITTED because prototype occupations array included \"all\" ([\"all\",\"homemaker\",\"daily_wage\",\"self_employed\",\"farmer\",\"student\",\"senior\"]). Human reviewer must verify actual statutory occupation, gender, student/graduate, or residency eligibility before publication."
+  },
+  {
+    "id": "shakti-free-bus",
+    "category": "travel",
+    "name_i18n": {
+      "en-IN": "Shakti Free Bus Travel",
+      "kn-IN": "ಶಕ್ತಿ ಉಚಿತ ಬಸ್ ಪ್ರಯಾಣ",
+      "hi-IN": "शक्ति मुफ़्त बस यात्रा"
+    },
+    "benefit_i18n": {
+      "en-IN": "100% free ordinary state bus rides",
+      "kn-IN": "ಸಾಮಾನ್ಯ ಸರ್ಕಾರಿ ಬಸ್‌ಗಳಲ್ಲಿ ಉಚಿತ ಪ್ರಯಾಣ",
+      "hi-IN": "सामान्य सरकारी बसों में मुफ़्त यात्रा"
+    },
+    "summary_i18n": {
+      "en-IN": "Zero-fare travel across non-premium BMTC, KSRTC, NWKRTC, and KKRTC buses within Karnataka for domiciled women and girl students.",
+      "kn-IN": "ಕರ್ನಾಟಕದ ಮಹಿಳೆಯರು ಮತ್ತು ವಿದ್ಯಾರ್ಥಿನಿಯರಿಗೆ BMTC, KSRTC, NWKRTC ಮತ್ತು KKRTC ಸಾಮಾನ್ಯ ಬಸ್‌ಗಳಲ್ಲಿ ಉಚಿತ ಪ್ರಯಾಣ.",
+      "hi-IN": "कर्नाटक की निवासी महिलाओं व छात्राओं के लिए BMTC, KSRTC, NWKRTC और KKRTC की सामान्य बसों में मुफ़्त यात्रा।"
+    },
+    "plain_summary_i18n": {
+      "en-IN": "Show any Karnataka address ID (Aadhaar, Voter ID, or DL) to get a zero-rupee ticket on ordinary and express buses.",
+      "kn-IN": "ಸಾಮಾನ್ಯ ಮತ್ತು ವೇಗದೂತ ಬಸ್‌ಗಳಲ್ಲಿ ಕರ್ನಾಟಕ ವಿಳಾಸವಿರುವ ಆಧಾರ್ ಅಥವಾ ಮತದಾರರ ಚೀಟಿ ತೋರಿಸಿ ಉಚಿತ ಟಿಕೆಟ್ ಪಡೆಯಿರಿ.",
+      "hi-IN": "सामान्य व एक्सप्रेस बसों में कर्नाटक पते वाला आधार या वोटर आईडी दिखाकर मुफ़्त टिकट लें।"
+    },
+    "tags_i18n": [
+      {
+        "en-IN": "Karnataka Guarantee",
+        "kn-IN": "ಕರ್ನಾಟಕ ಗ್ಯಾರಂಟಿ",
+        "hi-IN": "कर्नाटक गारंटी"
+      },
+      {
+        "en-IN": "Women & Students",
+        "kn-IN": "ಮಹಿಳೆಯರು & ವಿದ್ಯಾರ್ಥಿನಿಯರು",
+        "hi-IN": "महिलाएँ व छात्राएँ"
+      }
+    ],
+    "linked_service_id": "voter-id",
+    "source_id": "sevasindhu-gs",
+    "source_url": "https://sevasindhugs.karnataka.gov.in/",
+    "official_fee_i18n": {
+      "en-IN": "Free (₹0)"
+    },
+    "last_verified_at": null,
+    "is_published": false,
+    "draftNotes": "Prototype draft input (hint: Dec 2026). Original prototype sourceName (stripped from DB row): \"Transport Department, Government of Karnataka\". Prototype trust.lastUpdated and trust.verifiedBy stripped. official_fee_i18n was converted from plain prototype string; add reviewed kn-IN/hi-IN translations and verify official fee/benefits before publication. Occupation rule OMITTED because prototype occupations array included \"all\" ([\"all\",\"student\",\"homemaker\",\"daily_wage\",\"self_employed\",\"senior\",\"farmer\"]). Human reviewer must verify actual statutory occupation, gender, student/graduate, or residency eligibility before publication."
+  },
+  {
+    "id": "yuva-nidhi",
+    "category": "education",
+    "name_i18n": {
+      "en-IN": "Yuva Nidhi Scheme",
+      "kn-IN": "ಯುವ ನಿಧಿ ಯೋಜನೆ",
+      "hi-IN": "युवा निधि योजना"
+    },
+    "benefit_i18n": {
+      "en-IN": "₹3,000/mo (Degree) · ₹1,500/mo (Diploma)",
+      "kn-IN": "₹3,000/ತಿಂಗಳು (ಪದವಿ) · ₹1,500/ತಿಂಗಳು (ಡಿಪ್ಲೊಮಾ)",
+      "hi-IN": "₹3,000/माह (डिग्री) · ₹1,500/माह (डिप्लोमा)"
+    },
+    "summary_i18n": {
+      "en-IN": "Temporary unemployment allowance for up to 2 years for Karnataka domicile graduates and diploma holders who remain unemployed 6 months after passing.",
+      "kn-IN": "ಉತ್ತೀರ್ಣರಾದ 6 ತಿಂಗಳ ನಂತರವೂ ಉದ್ಯೋಗ ಸಿಗದ ಕರ್ನಾಟಕದ ಪದವೀಧರರು ಮತ್ತು ಡಿಪ್ಲೊಮಾಧಾರರಿಗೆ 2 ವರ್ಷಗಳ ವರೆಗೆ ಮಾಸಿಕ ಭತ್ಯೆ.",
+      "hi-IN": "उत्तीर्ण होने के 6 माह बाद भी बेरोज़गार कर्नाटक के डिग्री व डिप्लोमा धारकों के लिए 2 साल तक मासिक सहायता।"
+    },
+    "plain_summary_i18n": {
+      "en-IN": "Finished college or diploma in Karnataka and still searching for a job after 6 months? You can claim monthly support while skilling up.",
+      "kn-IN": "ಪದವಿ ಅಥವಾ ಡಿಪ್ಲೊಮಾ ಮುಗಿಸಿ 6 ತಿಂಗಳಾದರೂ ಕೆಲಸ ಸಿಗದಿದ್ದರೆ ತರಬೇತಿಯೊಂದಿಗೆ ಮಾಸಿಕ ಸಹಾಯ ಪಡೆಯಬಹುದು.",
+      "hi-IN": "डिग्री या डिप्लोमा पूरा होने के 6 महीने बाद भी नौकरी नहीं मिली है तो हर महीने आर्थिक मदद मिल सकती है।"
+    },
+    "tags_i18n": [
+      {
+        "en-IN": "Youth & Graduates",
+        "kn-IN": "ಯುವಜನ & ಪದವೀಧರರು",
+        "hi-IN": "युवा व स्नातक"
+      },
+      {
+        "en-IN": "Karnataka Guarantee",
+        "kn-IN": "ಕರ್ನಾಟಕ ಗ್ಯಾರಂಟಿ",
+        "hi-IN": "कर्नाटक गारंटी"
+      }
+    ],
+    "linked_service_id": "aadhaar",
+    "source_id": "sevasindhu-gs",
+    "source_url": "https://sevasindhugs.karnataka.gov.in/",
+    "official_fee_i18n": {
+      "en-IN": "Free (₹0)"
+    },
+    "last_verified_at": null,
+    "is_published": false,
+    "draftNotes": "Prototype draft input (hint: Dec 2026). Original prototype sourceName (stripped from DB row): \"Kaushalya Karnataka / Seva Sindhu\". Prototype trust.lastUpdated and trust.verifiedBy stripped. official_fee_i18n was converted from plain prototype string; add reviewed kn-IN/hi-IN translations and verify official fee/benefits before publication. Occupation rule OMITTED because prototype occupations array included \"all\" ([\"student\",\"all\"]). Human reviewer must verify actual statutory occupation, gender, student/graduate, or residency eligibility before publication."
+  },
+  {
+    "id": "ssp-postmatric",
+    "category": "education",
+    "name_i18n": {
+      "en-IN": "SSP Post-Matric Scholarship",
+      "kn-IN": "SSP ಮೆಟ್ರಿಕ್-ನಂತರದ ವಿದ್ಯಾರ್ಥಿವೇತನ",
+      "hi-IN": "SSP पोस्ट-मैट्रिक छात्रवृत्ति"
+    },
+    "benefit_i18n": {
+      "en-IN": "Tuition fee waiver + annual maintenance",
+      "kn-IN": "ಬೋಧನಾ ಶುಲ್ಕ ಮರುಪಾವತಿ + ವಾರ್ಷಿಕ ಭತ್ಯೆ",
+      "hi-IN": "ट्यूशन फ़ीस प्रतिपूर्ति + वार्षिक भत्ता"
+    },
+    "summary_i18n": {
+      "en-IN": "Karnataka State Scholarship Portal funding for SC, ST, OBC, Minority, and eligible EWS students studying PUC, Degree, Diploma, or PG courses.",
+      "kn-IN": "PUC, ಪದವಿ, ಡಿಪ್ಲೊಮಾ ಮತ್ತು ಸ್ನಾತಕೋತ್ತರ SC, ST, OBC, ಅಲ್ಪಸಂಖ್ಯಾತ ಮತ್ತು ಅರ್ಹ ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ ರಾಜ್ಯ ಸರ್ಕಾರದ ವಿದ್ಯಾರ್ಥಿವೇತನ.",
+      "hi-IN": "PUC, डिग्री, डिप्लोमा और PG पढ़ने वाले SC, ST, OBC, अल्पसंख्यक व पात्र छात्रों के लिए कर्नाटक छात्रवृत्ति योजना।"
+    },
+    "plain_summary_i18n": {
+      "en-IN": "Apply once a year on SSP using your Income Certificate RD number to get college fees refunded directly to your bank account.",
+      "kn-IN": "ನಿಮ್ಮ ಆದಾಯ ಪ್ರಮಾಣಪತ್ರದ RD ಸಂಖ್ಯೆ ಬಳಸಿ ವರ್ಷಕ್ಕೊಮ್ಮೆ SSP ನಲ್ಲಿ ಅರ್ಜಿ ಸಲ್ಲಿಸಿದರೆ ಶುಲ್ಕ ನಿಮ್ಮ ಖಾತೆಗೆ ಬರುತ್ತದೆ.",
+      "hi-IN": "साल में एक बार SSP पर अपने आय प्रमाण पत्र के RD नंबर से आवेदन कर कॉलेज फ़ीस सीधे खाते में पाएँ।"
+    },
+    "tags_i18n": [
+      {
+        "en-IN": "Student Aid",
+        "kn-IN": "ವಿದ್ಯಾರ್ಥಿ ಸಹಾಯ",
+        "hi-IN": "छात्र सहायता"
+      },
+      {
+        "en-IN": "RD Number Needed",
+        "kn-IN": "RD ಸಂಖ್ಯೆ ಅಗತ್ಯ",
+        "hi-IN": "RD नंबर ज़रूरी"
+      }
+    ],
+    "linked_service_id": "scholarship",
+    "source_id": "ssp-karnataka",
+    "source_url": "https://ssp.postmatric.karnataka.gov.in/",
+    "official_fee_i18n": {
+      "en-IN": "Free (₹0)"
+    },
+    "last_verified_at": null,
+    "is_published": false,
+    "draftNotes": "Prototype draft input (hint: Oct 2026). Original prototype sourceName (stripped from DB row): \"State Scholarship Portal (SSP), Karnataka\". Prototype trust.lastUpdated and trust.verifiedBy stripped. official_fee_i18n was converted from plain prototype string; add reviewed kn-IN/hi-IN translations and verify official fee/benefits before publication. Human reviewer must verify statutory eligibility criteria, age bounds, and income limits against official guidelines. Freshness review reminder: prototype month hint (Oct 2026) predates Dec 2026 entries."
+  },
+  {
+    "id": "pm-kisan",
+    "category": "benefits",
+    "name_i18n": {
+      "en-IN": "PM-KISAN Samman Nidhi",
+      "kn-IN": "ಪಿಎಂ-ಕಿಸಾನ್ ಸಮ್ಮಾನ್ ನಿಧಿ",
+      "hi-IN": "पीएम-किसान सम्मान निधि"
+    },
+    "benefit_i18n": {
+      "en-IN": "₹6,000 / year (3 × ₹2,000)",
+      "kn-IN": "ವರ್ಷಕ್ಕೆ ₹6,000 (3 × ₹2,000)",
+      "hi-IN": "₹6,000 / वर्ष (3 × ₹2,000)"
+    },
+    "summary_i18n": {
+      "en-IN": "Central government direct income support of ₹6,000 annually paid in three equal instalments to eligible landholding farmer families.",
+      "kn-IN": "ಅರ್ಹ ಕೃಷಿ ಭೂಮಿ ಹೊಂದಿರುವ ರೈತ ಕುಟುಂಬಗಳಿಗೆ ಕೇಂದ್ರ ಸರ್ಕಾರದಿಂದ ವರ್ಷಕ್ಕೆ ₹6,000 ನೇರ ಆರ್ಥಿಕ ಸಹಾಯ.",
+      "hi-IN": "पात्र भूमिधारक किसान परिवारों को केंद्र सरकार द्वारा तीन किस्तों में सालाना ₹6,000 की सीधी आर्थिक सहायता।"
+    },
+    "plain_summary_i18n": {
+      "en-IN": "Farmers with cultivable land in their name get ₹2,000 every 4 months straight into their bank account once e-KYC is active.",
+      "kn-IN": "ಸ್ವಂತ ಕೃಷಿ ಭೂಮಿ ಇರುವ ರೈತರು e-KYC ಮಾಡಿದರೆ ಪ್ರತಿ 4 ತಿಂಗಳಿಗೆ ₹2,000 ನೇರವಾಗಿ ಬ್ಯಾಂಕ್ ಖಾತೆಗೆ ಜಮೆಯಾಗುತ್ತದೆ.",
+      "hi-IN": "e-KYC पूरा करने वाले भूमिधारक किसानों को हर 4 महीने में ₹2,000 सीधे बैंक खाते में मिलते हैं।"
+    },
+    "tags_i18n": [
+      {
+        "en-IN": "Central Scheme",
+        "kn-IN": "ಕೇಂದ್ರ ಯೋಜನೆ",
+        "hi-IN": "केंद्र योजना"
+      },
+      {
+        "en-IN": "Farmers",
+        "kn-IN": "ರೈತರು",
+        "hi-IN": "किसान"
+      }
+    ],
+    "linked_service_id": "aadhaar",
+    "source_id": "pm-kisan",
+    "source_url": "https://pmkisan.gov.in/",
+    "official_fee_i18n": {
+      "en-IN": "Free (₹0 self-registration)"
+    },
+    "last_verified_at": null,
+    "is_published": false,
+    "draftNotes": "Prototype draft input (hint: Dec 2026). Original prototype sourceName (stripped from DB row): \"Ministry of Agriculture & Farmers Welfare, GoI\". Prototype trust.lastUpdated and trust.verifiedBy stripped. official_fee_i18n was converted from plain prototype string; add reviewed kn-IN/hi-IN translations and verify official fee/benefits before publication. Human reviewer must verify statutory eligibility criteria, age bounds, and income limits against official guidelines."
+  },
+  {
+    "id": "e-shram",
+    "category": "identity",
+    "name_i18n": {
+      "en-IN": "e-Shram Unorganised Worker Card",
+      "kn-IN": "ಇ-ಶ್ರಮ್ ಅಸಂಘಟಿತ ಕಾರ್ಮಿಕ ಕಾರ್ಡ್",
+      "hi-IN": "ई-श्रम असंगठित कामगार कार्ड"
+    },
+    "benefit_i18n": {
+      "en-IN": "₹2 Lakh accidental cover + social schemes",
+      "kn-IN": "₹2 ಲಕ್ಷ ಅಪಘಾತ ವಿಮೆ + ಸಾಮಾಜಿಕ ಭದ್ರತೆ",
+      "hi-IN": "₹2 लाख दुर्घटना बीमा + योजनाएँ"
+    },
+    "summary_i18n": {
+      "en-IN": "National database card (UAN) for auto drivers, construction workers, street vendors, domestic helpers, and gig workers aged 16–59.",
+      "kn-IN": "ಆಟೋ ಚಾಲಕರು, ಕಟ್ಟಡ ಕಾರ್ಮಿಕರು, ಬೀದಿ ವ್ಯಾಪಾರಿಗಳು ಮತ್ತು ಗಿಗ್ ಕಾರ್ಮಿಕರಿಗಾಗಿ (16–59 ವಯಸ್ಸು) ರಾಷ್ಟ್ರೀಯ UAN ಕಾರ್ಡ್.",
+      "hi-IN": "ऑटो चालकों, निर्माण मज़दूरों, रेहड़ी-पटरी वालों व गिग कामगारों (16–59 वर्ष) के लिए राष्ट्रीय UAN कार्ड।"
+    },
+    "plain_summary_i18n": {
+      "en-IN": "Free ID card for drivers, vendors, and daily-wage workers that links you to government accident insurance and welfare schemes.",
+      "kn-IN": "ಚಾಲಕರು, ವ್ಯಾಪಾರಿಗಳು ಮತ್ತು ಕೂಲಿ ಕಾರ್ಮಿಕರಿಗೆ ಅಪಘಾತ ವಿಮೆ ಮತ್ತು ಕಲ್ಯಾಣ ಯೋಜನೆಗಳನ್ನು ಜೋಡಿಸುವ ಉಚಿತ ಕಾರ್ಡ್.",
+      "hi-IN": "चालकों, विक्रेताओं और दैनिक मज़दूरों के लिए मुफ़्त कार्ड जो सरकारी बीमा और कल्याण योजनाओं से जोड़ता है।"
+    },
+    "tags_i18n": [
+      {
+        "en-IN": "Drivers & Workers",
+        "kn-IN": "ಚಾಲಕರು & ಕಾರ್ಮಿಕರು",
+        "hi-IN": "चालक व कामगार"
+      },
+      {
+        "en-IN": "Central Scheme",
+        "kn-IN": "ಕೇಂದ್ರ ಯೋಜನೆ",
+        "hi-IN": "केंद्र योजना"
+      }
+    ],
+    "linked_service_id": "aadhaar",
+    "source_id": "eshram",
+    "source_url": "https://eshram.gov.in/",
+    "official_fee_i18n": {
+      "en-IN": "Free (₹0 self-online)"
+    },
+    "last_verified_at": null,
+    "is_published": false,
+    "draftNotes": "Prototype draft input (hint: Dec 2026). Original prototype sourceName (stripped from DB row): \"Ministry of Labour & Employment, GoI\". Prototype trust.lastUpdated and trust.verifiedBy stripped. official_fee_i18n was converted from plain prototype string; add reviewed kn-IN/hi-IN translations and verify official fee/benefits before publication. Human reviewer must verify statutory eligibility criteria, age bounds, and income limits against official guidelines."
+  },
+  {
+    "id": "sandhya-suraksha",
+    "category": "benefits",
+    "name_i18n": {
+      "en-IN": "Sandhya Suraksha Senior Pension",
+      "kn-IN": "ಸಂಧ್ಯಾ ಸುರಕ್ಷಾ ಹಿರಿಯ ನಾಗರಿಕರ ಪಿಂಚಣಿ",
+      "hi-IN": "संध्या सुरक्षा वरिष्ठ नागरिक पेंशन"
+    },
+    "benefit_i18n": {
+      "en-IN": "₹1,200 / month pension",
+      "kn-IN": "ತಿಂಗಳಿಗೆ ₹1,200 ಪಿಂಚಣಿ",
+      "hi-IN": "₹1,200 / माह पेंशन"
+    },
+    "summary_i18n": {
+      "en-IN": "Karnataka state social security pension providing monthly income support to senior citizens aged 65+ (and select categories from 60+) below income thresholds.",
+      "kn-IN": "ಕಡಿಮೆ ಆದಾಯದ ಹಿರಿಯ ನಾಗರಿಕರಿಗೆ ಕರ್ನಾಟಕ ಸರ್ಕಾರ ನೀಡುವ ಮಾಸಿಕ ಸಾಮಾಜಿಕ ಭದ್ರತಾ ಪಿಂಚಣಿ ಯೋಜನೆ.",
+      "hi-IN": "कम आय वाले वरिष्ठ नागरिकों को कर्नाटक सरकार की मासिक सामाजिक सुरक्षा पेंशन सहायता।"
+    },
+    "plain_summary_i18n": {
+      "en-IN": "If you are a senior citizen in Karnataka with low family income and no regular govt pension, you can apply at Nadakacheri for monthly support.",
+      "kn-IN": "ಕಡಿಮೆ ಆದಾಯ ಮತ್ತು ಸರ್ಕಾರಿ ಪಿಂಚಣಿ ಇಲ್ಲದ ಕರ್ನಾಟಕದ ಹಿರಿಯ ನಾಗರಿಕರು ನಾಡಕಚೇರಿಯಲ್ಲಿ ಮಾಸಿಕ ಪಿಂಚಣಿಗೆ ಅರ್ಜಿ ಸಲ್ಲಿಸಬಹುದು.",
+      "hi-IN": "कम आय और बिना सरकारी पेंशन वाले कर्नाटक के वरिष्ठ नागरिक नाडकाचेरी से मासिक पेंशन के लिए आवेदन कर सकते हैं।"
+    },
+    "tags_i18n": [
+      {
+        "en-IN": "Senior Citizens",
+        "kn-IN": "ಹಿರಿಯ ನಾಗರಿಕರು",
+        "hi-IN": "वरिष्ठ नागरिक"
+      },
+      {
+        "en-IN": "Monthly Pension",
+        "kn-IN": "ಮಾಸಿಕ ಪಿಂಚಣಿ",
+        "hi-IN": "मासिक पेंशन"
+      }
+    ],
+    "linked_service_id": "income-cert",
+    "source_id": "nadakacheri",
+    "source_url": "https://nadakacheri.karnataka.gov.in/",
+    "official_fee_i18n": {
+      "en-IN": "Free (nominal ₹15–₹25 service charge at kiosk)"
+    },
+    "last_verified_at": null,
+    "is_published": false,
+    "draftNotes": "Prototype draft input (hint: Nov 2026). Original prototype sourceName (stripped from DB row): \"Nadakacheri / Directorate of Social Security, Karnataka\". Prototype trust.lastUpdated and trust.verifiedBy stripped. official_fee_i18n was converted from plain prototype string; add reviewed kn-IN/hi-IN translations and verify official fee/benefits before publication. Human reviewer must verify statutory eligibility criteria, age bounds, and income limits against official guidelines. Freshness review reminder: prototype month hint (Nov 2026) predates Dec 2026 entries."
+  },
+  {
+    "id": "arogya-karnataka",
+    "category": "benefits",
+    "name_i18n": {
+      "en-IN": "Ayushman Bharat — Arogya Karnataka",
+      "kn-IN": "ಆಯುಷ್ಮಾನ್ ಭಾರತ್ — ಆರೋಗ್ಯ ಕರ್ನಾಟಕ",
+      "hi-IN": "आयुष्मान भारत — आरोग्य कर्नाटक"
+    },
+    "benefit_i18n": {
+      "en-IN": "Up to ₹5 Lakh / yr hospital cover",
+      "kn-IN": "ವರ್ಷಕ್ಕೆ ₹5 ಲಕ್ಷ ವರೆಗೆ ಆಸ್ಪತ್ರೆ ಚಿಕಿತ್ಸೆ",
+      "hi-IN": "₹5 लाख / वर्ष तक अस्पताल इलाज"
+    },
+    "summary_i18n": {
+      "en-IN": "Cashless secondary and tertiary treatment across empanelled government and private hospitals for BPL families (₹5L) and co-paid cover for APL families.",
+      "kn-IN": "ಬಿಪಿಎಲ್ ಕುಟುಂಬಗಳಿಗೆ ₹5 ಲಕ್ಷ ವರೆಗೆ ನಗದು-ರಹಿತ ಚಿಕಿತ್ಸೆ ಮತ್ತು ಎಪಿಎಲ್ ಕುಟುಂಬಗಳಿಗೆ ಸಹ-ಪಾವತಿ ಆರೋಗ್ಯ ರಕ್ಷಣೆ.",
+      "hi-IN": "बीपीएल परिवारों को ₹5 लाख तक कैशलेस इलाज और एपीएल परिवारों को सह-भुगतान स्वास्थ्य सुरक्षा।"
+    },
+    "plain_summary_i18n": {
+      "en-IN": "Get your AB-ArK health card using Ration Card and Aadhaar for cashless major treatments at listed hospitals.",
+      "kn-IN": "ರೇಷನ್ ಕಾರ್ಡ್ ಮತ್ತು ಆಧಾರ್ ಮೂಲಕ AB-ArK ಕಾರ್ಡ್ ಪಡೆದರೆ ನೋಂದಾಯಿತ ಆಸ್ಪತ್ರೆಗಳಲ್ಲಿ ಉಚಿತ/ಸಹಾಯಧನ ಚಿಕಿತ್ಸೆ ಸಿಗುತ್ತದೆ.",
+      "hi-IN": "राशन कार्ड और आधार से AB-ArK कार्ड बनवाकर सूचीबद्ध अस्पतालों में कैशलेस इलाज कराएँ।"
+    },
+    "tags_i18n": [
+      {
+        "en-IN": "Health Cover",
+        "kn-IN": "ಆರೋಗ್ಯ ವಿಮೆ",
+        "hi-IN": "स्वास्थ्य बीमा"
+      },
+      {
+        "en-IN": "Cashless",
+        "kn-IN": "ನಗದು-ರಹಿತ",
+        "hi-IN": "कैशलेस"
+      }
+    ],
+    "linked_service_id": "ration-card",
+    "source_id": "arogya-karnataka",
+    "source_url": "https://arogya.karnataka.gov.in/",
+    "official_fee_i18n": {
+      "en-IN": "Free at Govt Hospital · ₹10 card print at Bengaluru One"
+    },
+    "last_verified_at": null,
+    "is_published": false,
+    "draftNotes": "Prototype draft input (hint: Dec 2026). Original prototype sourceName (stripped from DB row): \"Suvarna Arogya Suraksha Trust, Karnataka\". Prototype trust.lastUpdated and trust.verifiedBy stripped. official_fee_i18n was converted from plain prototype string; add reviewed kn-IN/hi-IN translations and verify official fee/benefits before publication. Occupation rule OMITTED because prototype occupations array included \"all\" ([\"all\",\"farmer\",\"daily_wage\",\"self_employed\",\"homemaker\",\"senior\",\"student\"]). Human reviewer must verify actual statutory occupation, gender, student/graduate, or residency eligibility before publication."
+  },
+  {
+    "id": "pm-svanidhi",
+    "category": "benefits",
+    "name_i18n": {
+      "en-IN": "PM SVANidhi & Micro-Credit Support",
+      "kn-IN": "ಪಿಎಂ ಸ್ವನಿಧಿ ಕಿರು-ಸಾಲ ಯೋಜನೆ",
+      "hi-IN": "पीएम स्वनिधि सूक्ष्म-ऋण योजना"
+    },
+    "benefit_i18n": {
+      "en-IN": "Collateral-free ₹10K–₹50K working loan",
+      "kn-IN": "ಭದ್ರತೆ-ರಹಿತ ₹10,000–₹50,000 ಸಾಲ",
+      "hi-IN": "बिना गारंटी ₹10,000–₹50,000 ऋण"
+    },
+    "summary_i18n": {
+      "en-IN": "Working capital micro-loans with 7% interest subsidy and digital cashback rewards for street vendors and small urban micro-enterprises.",
+      "kn-IN": "ಬೀದಿ ವ್ಯಾಪಾರಿಗಳು ಮತ್ತು ಸಣ್ಣ ಉದ್ಯಮಿಗಳಿಗೆ 7% ಬಡ್ಡಿ ಸಹಾಯಧನದೊಂದಿಗೆ ಭದ್ರತೆ-ರಹಿತ ವ್ಯಾಪಾರ ಸಾಲ.",
+      "hi-IN": "रेहड़ी-पटरी वालों व छोटे शहरी कामगारों के लिए 7% ब्याज सब्सिडी वाला बिना गारंटी कार्यशील ऋण।"
+    },
+    "plain_summary_i18n": {
+      "en-IN": "Small vendors and self-employed workers can get a low-interest ₹10,000 starter loan, repay it cleanly, and unlock bigger loans.",
+      "kn-IN": "ಸಣ್ಣ ವ್ಯಾಪಾರಿಗಳು ಮತ್ತು ಸ್ವಯಂ ಉದ್ಯೋಗಿಗಳು ಕಡಿಮೆ ಬಡ್ಡಿಯ ₹10,000 ಸಾಲ ಪಡೆದು ಸಮಯಕ್ಕೆ ಮರುಪಾವತಿಸಿದರೆ ಹೆಚ್ಚಿನ ಸಾಲ ಪಡೆಯಬಹುದು.",
+      "hi-IN": "छोटे विक्रेता व स्वरोज़गारी कम ब्याज पर ₹10,000 का शुरुआती ऋण लेकर आगे ₹50,000 तक बढ़ा सकते हैं।"
+    },
+    "tags_i18n": [
+      {
+        "en-IN": "Self-Employed",
+        "kn-IN": "ಸ್ವಯಂ ಉದ್ಯೋಗಿ",
+        "hi-IN": "स्वरोज़गार"
+      },
+      {
+        "en-IN": "Interest Subsidy",
+        "kn-IN": "ಬಡ್ಡಿ ಸಹಾಯಧನ",
+        "hi-IN": "ब्याज सब्सिडी"
+      }
+    ],
+    "linked_service_id": "pan",
+    "source_id": "pm-svanidhi",
+    "source_url": "https://pmsvanidhi.mohua.gov.in/",
+    "official_fee_i18n": {
+      "en-IN": "Free (₹0 application fee)"
+    },
+    "last_verified_at": null,
+    "is_published": false,
+    "draftNotes": "Prototype draft input (hint: Dec 2026). Original prototype sourceName (stripped from DB row): \"Ministry of Housing & Urban Affairs, GoI\". Prototype trust.lastUpdated and trust.verifiedBy stripped. official_fee_i18n was converted from plain prototype string; add reviewed kn-IN/hi-IN translations and verify official fee/benefits before publication. Human reviewer must verify statutory eligibility criteria, age bounds, and income limits against official guidelines."
+  }
+]

@@ -1,0 +1,2360 @@
+[
+  {
+    "id": "aadhaar-address-proof",
+    "service_id": "aadhaar",
+    "scheme_id": null,
+    "sort_order": 1,
+    "name_i18n": {
+      "en-IN": "Proof of Address (POA)",
+      "kn-IN": "ವಿಳಾಸದ ದಾಖಲೆ (POA)",
+      "hi-IN": "पते का प्रमाण (POA)"
+    },
+    "plain_name_i18n": {
+      "en-IN": "Any recent bill, bank passbook, or Ration Card showing your address",
+      "kn-IN": "ನಿಮ್ಮ ವಿಳಾಸವಿರುವ ವಿದ್ಯುತ್ ಬಿಲ್, ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್ ಅಥವಾ ರೇಷನ್ ಕಾರ್ಡ್",
+      "hi-IN": "पते वाला बिजली बिल, बैंक पासबुक या राशन कार्ड"
+    },
+    "description_i18n": {
+      "en-IN": "Electricity/water/gas bill (not older than 3 months), scheduled/cooperative bank passbook with applicant name & photo cross-stamped with bank seal and signed by a bank official (or stamped/signed Post Office passbook), Voter ID, Passport, or Ration Card.",
+      "kn-IN": "3 ತಿಂಗಳಿಗಿಂತ ಹಳೆಯದಲ್ಲದ ವಿದ್ಯುತ್/ನೀರು/ಗ್ಯಾಸ್ ಬಿಲ್, ಬ್ಯಾಂಕ್ ಸೀಲ್ ಕ್ರಾಸ್-ಸ್ಟ್ಯಾಂಪ್ ಹಾಗೂ ಬ್ಯಾಂಕ್ ಅಧಿಕಾರಿಯ ಸಹಿ ಇರುವ ಹೆಸರು ಮತ್ತು ಫೋಟೋ ಸಹಿತ ಅನುಸೂಚಿತ/ಸಹಕಾರಿ ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್ (ಅಥವಾ ಸಹಿ/ಮುದ್ರೆ ಇರುವ ಅಂಚೆ ಕಚೇರಿ ಪಾಸ್‌ಬುಕ್), ಮತದಾರರ ಚೀಟಿ, ಪಾಸ್‌ಪೋರ್ಟ್ ಅಥವಾ ರೇಷನ್ ಕಾರ್ಡ್.",
+      "hi-IN": "3 माह से पुराना न हो ऐसा बिजली/पानी/गैस बिल, बैंक मुहर क्रॉस-स्टैम्प व बैंक अधिकारी के हस्ताक्षर वाली नाम व फ़ोटो सहित अनुसूचित/सहकारी बैंक पासबुक (या हस्ताक्षरित/मुहरबंद डाकघर पासबुक), वोटर आईडी, पासपोर्ट या राशन कार्ड।"
+    },
+    "where_to_get_i18n": {
+      "en-IN": "BESCOM/BWSSB portal, bank branch, or gas agency app",
+      "kn-IN": "BESCOM/BWSSB ಪೋರ್ಟಲ್, ಬ್ಯಾಂಕ್ ಶಾಖೆ ಅಥವಾ ಗ್ಯಾಸ್ ಏಜೆನ್ಸಿ",
+      "hi-IN": "बिजली/पानी पोर्टल, बैंक शाखा या गैस एजेंसी"
+    },
+    "fee_hint_i18n": {
+      "en-IN": "Free to download",
+      "kn-IN": "ಡೌನ್‌ಲೋಡ್ ಉಚಿತ",
+      "hi-IN": "डाउनलोड निःशुल्क"
+    },
+    "category": "address",
+    "required": true,
+    "original_needed": true,
+    "client_spec_json": {
+      "format": "PDF / JPEG / PNG",
+      "maxSizeKB": 2048,
+      "dimensions": null,
+      "tip": {
+        "en-IN": "Ensure all 4 corners, issue date, and applicant name match clearly without glare.",
+        "kn-IN": "ನಾಲ್ಕು ಮೂಲೆಗಳು, ದಿನಾಂಕ ಮತ್ತು ಹೆಸರು ಹೊಳಪಿಲ್ಲದೆ ಸ್ಪಷ್ಟವಾಗಿ ಕಾಣಬೇಕು.",
+        "hi-IN": "चारों कोने, तारीख़ और नाम बिना चमक के साफ़ दिखने चाहिए।"
+      },
+      "acceptedTypes": [
+        "application/pdf",
+        "image/jpeg",
+        "image/png"
+      ],
+      "maxSizeLabel": "2 MB"
+    },
+    "draftNotes": "Namespaced from prototype id 'address-proof'. Dropped prototype-only sampleExpiry. Updated 2026-12-27 per UIDAI List of Acceptable Documents (May 2026, List IV #15): bank passbook requires name, photo, cross-stamp with bank seal, and bank official signature. kn-IN/hi-IN require human bilingual review."
+  },
+  {
+    "id": "aadhaar-identity-proof",
+    "service_id": "aadhaar",
+    "scheme_id": null,
+    "sort_order": 2,
+    "name_i18n": {
+      "en-IN": "Proof of Identity (POI)",
+      "kn-IN": "ಗುರುತಿನ ದಾಖಲೆ (POI)",
+      "hi-IN": "पहचान का प्रमाण (POI)"
+    },
+    "plain_name_i18n": {
+      "en-IN": "Passport, Voter ID, Driving Licence, or Govt Service Photo ID",
+      "kn-IN": "ಪಾಸ್‌ಪೋರ್ಟ್, ಮತದಾರರ ಚೀಟಿ, ಡ್ರೈವಿಂಗ್ ಲೈಸೆನ್ಸ್ ಅಥವಾ ಸರ್ಕಾರಿ ಸೇವಾ ಫೋಟೋ ID",
+      "hi-IN": "पासपोर्ट, वोटर आईडी, ड्राइविंग लाइसेंस या सरकारी सेवा फ़ोटो ID"
+    },
+    "description_i18n": {
+      "en-IN": "Required for new enrolment, name correction, or 10-year document update. Spelling must match requested name.",
+      "kn-IN": "ಹೊಸ ನೋಂದಣಿ, ಹೆಸರು ತಿದ್ದುಪಡಿ ಅಥವಾ 10 ವರ್ಷದ ಅಪ್‌ಡೇಟ್‌ಗೆ ಅಗತ್ಯ. ಅಕ್ಷರ ವಿನ್ಯಾಸ ನಿಖರವಾಗಿರಬೇಕು.",
+      "hi-IN": "नए नामांकन, नाम सुधार या 10-वर्षीय अपडेट हेतु ज़रूरी। वर्तनी बिल्कुल सही होनी चाहिए।"
+    },
+    "where_to_get_i18n": {
+      "en-IN": "Existing government ID card",
+      "kn-IN": "ನಿಮ್ಮ ಬಳಿಯಿರುವ ಸರ್ಕಾರಿ ಗುರುತಿನ ಚೀಟಿ",
+      "hi-IN": "मौजूदा सरकारी पहचान पत्र"
+    },
+    "fee_hint_i18n": {
+      "en-IN": "Already issued",
+      "kn-IN": "ಈಗಾಗಲೇ ಇರುವ ದಾಖಲೆ",
+      "hi-IN": "पहले से उपलब्ध"
+    },
+    "category": "identity",
+    "required": true,
+    "original_needed": true,
+    "client_spec_json": {
+      "format": "PDF / JPEG / PNG",
+      "maxSizeKB": 2048,
+      "dimensions": null,
+      "tip": {
+        "en-IN": "Do not upload black-and-white photocopies — scan the original coloured card.",
+        "kn-IN": "ಕಪ್ಪು-ಬಿಳುಪು ಜೆರಾಕ್ಸ್ ಬೇಡ — ಮೂಲ ಬಣ್ಣದ ಕಾರ್ಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ.",
+        "hi-IN": "ब्लैक-एंड-व्हाइट कॉपी न दें — असली रंगीन कार्ड स्कैन करें।"
+      },
+      "acceptedTypes": [
+        "application/pdf",
+        "image/jpeg",
+        "image/png"
+      ],
+      "maxSizeLabel": "2 MB"
+    },
+    "draftNotes": "Namespaced from prototype id 'identity-proof'. Updated 2026-12-27: removed PAN Card per UIDAI List of Acceptable Documents (May 2026) — PAN does not appear in List III (18+ enrolment) or List IV (update). Verify final wording against official May 2026 PDF. kn-IN/hi-IN require human bilingual review."
+  },
+  {
+    "id": "aadhaar-dob-proof",
+    "service_id": "aadhaar",
+    "scheme_id": null,
+    "sort_order": 3,
+    "name_i18n": {
+      "en-IN": "Date of Birth Proof (if correcting DOB)",
+      "kn-IN": "ಜನ್ಮ ದಿನಾಂಕ ದಾಖಲೆ (ತಿದ್ದುಪಡಿಗೆ)",
+      "hi-IN": "जन्म तिथि प्रमाण (सुधार हेतु)"
+    },
+    "plain_name_i18n": {
+      "en-IN": "Birth Certificate, SSLC Marks Card, or Passport",
+      "kn-IN": "ಜನನ ಪ್ರಮಾಣಪತ್ರ, SSLC ಅಂಕಪಟ್ಟಿ ಅಥವಾ ಪಾಸ್‌ಪೋರ್ಟ್",
+      "hi-IN": "जन्म प्रमाण पत्र, 10वीं अंकपत्र या पासपोर्ट"
+    },
+    "description_i18n": {
+      "en-IN": "Only needed if updating date of birth. For residents under 18 with declared/approximate DOB, a Birth Certificate is mandatory (UIDAI May 2026 Note (d)(i)(a)). Normal limits apply under UIDAI SOP.",
+      "kn-IN": "ಜನ್ಮ ದಿನಾಂಕ ತಿದ್ದುಪಡಿಗೆ ಮಾತ್ರ. 18 ವರ್ಷದೊಳಗಿನ ನಿವಾಸಿಗಳಿಗೆ ಘೋಷಿತ/ಅಂದಾಜು DOB ನವೀಕರಿಸಲು ಜನನ ಪ್ರಮಾಣಪತ್ರ ಕಡ್ಡಾಯ (UIDAI ಮೇ 2026 ಟಿಪ್ಪಣಿ (d)(i)(a)). UIDAI SOP ಅಡಿಯಲ್ಲಿ ಸಾಮಾನ್ಯ ಮಿತಿಗಳು ಅನ್ವಯಿಸುತ್ತವೆ.",
+      "hi-IN": "केवल जन्म तिथि सुधारने के लिए। 18 वर्ष से कम आयु के निवासियों के घोषित/अनुमानित DOB अपडेट हेतु जन्म प्रमाण पत्र अनिवार्य है (UIDAI मई 2026 नोट (d)(i)(a))। UIDAI SOP के तहत सामान्य सीमाएँ लागू होती हैं।"
+    },
+    "where_to_get_i18n": {
+      "en-IN": "BBMP e-JanMa / School Board / Passport",
+      "kn-IN": "BBMP ಇ-ಜನ್ಮ / ಶಾಲಾ ಮಂಡಳಿ / ಪಾಸ್‌ಪೋರ್ಟ್",
+      "hi-IN": "नगर निगम जन्म रिकॉर्ड / स्कूल बोर्ड / पासपोर्ट"
+    },
+    "fee_hint_i18n": {
+      "en-IN": "₹0–₹20 for digital copy",
+      "kn-IN": "ಡಿಜಿಟಲ್ ಪ್ರತಿಗೆ ₹0–₹20",
+      "hi-IN": "डिजिटल कॉपी ₹0–₹20"
+    },
+    "category": "age",
+    "required": false,
+    "original_needed": true,
+    "client_spec_json": {
+      "format": "PDF / JPEG",
+      "maxSizeKB": 2048,
+      "dimensions": null,
+      "tip": {
+        "en-IN": "Make sure day/month/year order is crisp and readable.",
+        "kn-IN": "ದಿನ/ತಿಂಗಳು/ವರ್ಷ ಸ್ಪಷ್ಟವಾಗಿ ಓದಲು ಸಿಗುವಂತಿರಲಿ.",
+        "hi-IN": "दिन/माह/वर्ष बिल्कुल साफ़ दिखाई देना चाहिए।"
+      },
+      "acceptedTypes": [
+        "application/pdf",
+        "image/jpeg"
+      ],
+      "maxSizeLabel": "2 MB"
+    },
+    "draftNotes": "Updated 2026-12-27 per UIDAI List of Acceptable Documents (May 2026, Note (d)(i)(a)): added mandatory Birth Certificate rule for <18 declared/approximate DOB updates. kn-IN/hi-IN require human bilingual review."
+  },
+  {
+    "id": "aadhaar-passport-photo",
+    "service_id": "aadhaar",
+    "scheme_id": null,
+    "sort_order": 4,
+    "name_i18n": {
+      "en-IN": "Existing Aadhaar Copy / Old Slip",
+      "kn-IN": "ಹಳೆಯ ಆಧಾರ್ ಪ್ರತಿ / ನೋಂದಣಿ ಚೀಟಿ",
+      "hi-IN": "मौजूदा आधार कॉपी / पुरानी पर्ची"
+    },
+    "plain_name_i18n": {
+      "en-IN": "Your current Aadhaar number card or e-Aadhaar printout",
+      "kn-IN": "ನಿಮ್ಮ ಈಗಿನ ಆಧಾರ್ ಕಾರ್ಡ್ ಅಥವಾ ಇ-ಆಧಾರ್ ಪ್ರಿಂಟ್",
+      "hi-IN": "आपका वर्तमान आधार कार्ड या ई-आधार प्रिंट"
+    },
+    "description_i18n": {
+      "en-IN": "Needed at the counter to fetch your existing profile and record the URN update slip.",
+      "kn-IN": "ಕೌಂಟರ್‌ನಲ್ಲಿ ನಿಮ್ಮ ವಿವರಗಳನ್ನು ತೆಗೆದುಕೊಂಡು URN ಅಪ್‌ಡೇಟ್ ರಸೀದಿ ನೀಡಲು ಬೇಕಾಗುತ್ತದೆ.",
+      "hi-IN": "काउंटर पर आपका रिकॉर्ड खोलने और URN अपडेट पर्ची बनाने के लिए उपयोगी।"
+    },
+    "where_to_get_i18n": {
+      "en-IN": "Download from myaadhaar.uidai.gov.in",
+      "kn-IN": "myaadhaar.uidai.gov.in ನಿಂದ ಡೌನ್‌ಲೋಡ್",
+      "hi-IN": "myaadhaar.uidai.gov.in से डाउनलोड"
+    },
+    "fee_hint_i18n": {
+      "en-IN": "Free",
+      "kn-IN": "ಉಚಿತ",
+      "hi-IN": "निःशुल्क"
+    },
+    "category": "supporting",
+    "required": false,
+    "original_needed": false,
+    "client_spec_json": {
+      "format": "PDF",
+      "maxSizeKB": 2048,
+      "dimensions": null,
+      "tip": {
+        "en-IN": "Password for e-Aadhaar is first 4 letters of name (CAPS) + birth year.",
+        "kn-IN": "ಇ-ಆಧಾರ್ ಪಾಸ್‌ವರ್ಡ್: ಹೆಸರಿನ ಮೊದಲ 4 ಅಕ್ಷರಗಳು (CAPS) + ಜನನ ವರ್ಷ.",
+        "hi-IN": "ई-आधार पासवर्ड: नाम के पहले 4 अक्षर (बड़े) + जन्म वर्ष।"
+      },
+      "acceptedTypes": [
+        "application/pdf",
+        "image/jpeg",
+        "image/png"
+      ],
+      "maxSizeLabel": "2 MB"
+    },
+    "draftNotes": "Namespaced from prototype id 'passport-photo' to enforce global required_documents.id PK uniqueness."
+  },
+  {
+    "id": "pan-pan-aadhaar",
+    "service_id": "pan",
+    "scheme_id": null,
+    "sort_order": 1,
+    "name_i18n": {
+      "en-IN": "Aadhaar Card (with full DOB)",
+      "kn-IN": "ಆಧಾರ್ ಕಾರ್ಡ್ (ಪೂರ್ಣ ಜನ್ಮ ದಿನಾಂಕ ಸಹಿತ)",
+      "hi-IN": "आधार कार्ड (पूरी जन्म तिथि सहित)"
+    },
+    "plain_name_i18n": {
+      "en-IN": "Aadhaar card showing full DD/MM/YYYY birth date",
+      "kn-IN": "ದಿನ/ತಿಂಗಳು/ವರ್ಷ ಪೂರ್ಣವಾಗಿರುವ ಆಧಾರ್ ಕಾರ್ಡ್",
+      "hi-IN": "दिन/माह/वर्ष पूरी जन्म तिथि वाला आधार"
+    },
+    "description_i18n": {
+      "en-IN": "Must have complete date of birth (not just year) and active mobile link for OTP.",
+      "kn-IN": "ಕೇವಲ ವರ್ಷವಲ್ಲ, ಪೂರ್ಣ ಜನ್ಮ ದಿನಾಂಕ ಮತ್ತು OTP ಗಾಗಿ ಮೊಬೈಲ್ ಲಿಂಕ್ ಇರಬೇಕು.",
+      "hi-IN": "केवल वर्ष नहीं बल्कि पूरी जन्म तिथि और OTP हेतु मोबाइल लिंक ज़रूरी है।"
+    },
+    "where_to_get_i18n": {
+      "en-IN": "myaadhaar.uidai.gov.in",
+      "kn-IN": "myaadhaar.uidai.gov.in",
+      "hi-IN": "myaadhaar.uidai.gov.in"
+    },
+    "fee_hint_i18n": {
+      "en-IN": "Free",
+      "kn-IN": "ಉಚಿತ",
+      "hi-IN": "निःशुल्क"
+    },
+    "category": "identity",
+    "required": true,
+    "original_needed": false,
+    "client_spec_json": {
+      "format": "PDF / JPEG",
+      "maxSizeKB": 300,
+      "dimensions": null,
+      "tip": {
+        "en-IN": "Protean/UTI limits PDF attachments strictly to 300 KB.",
+        "kn-IN": "Protean/UTI ನಲ್ಲಿ PDF ಗಾತ್ರ 300 KB ಒಳಗೆ ಇರಬೇಕು.",
+        "hi-IN": "Protean/UTI में PDF साइज़ 300 KB से कम होना चाहिए।"
+      },
+      "acceptedTypes": [
+        "application/pdf",
+        "image/jpeg"
+      ],
+      "maxSizeLabel": "300 KB"
+    }
+  },
+  {
+    "id": "pan-pan-photo",
+    "service_id": "pan",
+    "scheme_id": null,
+    "sort_order": 2,
+    "name_i18n": {
+      "en-IN": "Passport-size Colour Photo",
+      "kn-IN": "ಪಾಸ್‌ಪೋರ್ಟ್ ಗಾತ್ರದ ಬಣ್ಣದ ಫೋಟೋ",
+      "hi-IN": "पासपोर्ट साइज़ रंगीन फ़ोटो"
+    },
+    "plain_name_i18n": {
+      "en-IN": "Clear recent photo against a white/light background",
+      "kn-IN": "ಬಿಳಿ ಹಿನ್ನೆಲೆಯ ಸ್ಪಷ್ಟ ಇತ್ತೀಚಿನ ಫೋಟೋ",
+      "hi-IN": "सफ़ेद/हल्की पृष्ठभूमि वाली साफ़ फ़ोटो"
+    },
+    "description_i18n": {
+      "en-IN": "Needed for physical card via Protean/UTI (not needed for Instant e-PAN).",
+      "kn-IN": "Protean/UTI ಭೌತಿಕ ಕಾರ್ಡ್‌ಗೆ ಅಗತ್ಯ (ಇ-ಪ್ಯಾನ್‌ಗೆ ಬೇಕಿಲ್ಲ).",
+      "hi-IN": "Protean/UTI प्लास्टिक कार्ड के लिए (ई-पैन में ज़रूरी नहीं)।"
+    },
+    "where_to_get_i18n": {
+      "en-IN": "Any local photo studio",
+      "kn-IN": "ಸಮೀಪದ ಫೋಟೋ ಸ್ಟುಡಿಯೋ",
+      "hi-IN": "नज़दीकी फ़ोटो स्टूडियो"
+    },
+    "fee_hint_i18n": {
+      "en-IN": "₹40–₹60 soft copy",
+      "kn-IN": "ಸಾಫ್ಟ್ ಕಾಪಿ ₹40–₹60",
+      "hi-IN": "सॉफ़्ट कॉपी ₹40–₹60"
+    },
+    "category": "photo",
+    "required": false,
+    "original_needed": false,
+    "client_spec_json": {
+      "format": "JPEG",
+      "maxSizeKB": 50,
+      "dimensions": "213 × 213 px (200 DPI)",
+      "tip": {
+        "en-IN": "Keep file strictly under 50 KB — oversized photos fail upload immediately.",
+        "kn-IN": "ಫೈಲ್ 50 KB ಒಳಗೆ ಇರಲಿ — ದೊಡ್ಡ ಫೋಟೋ ತಕ್ಷಣ ತಿರಸ್ಕೃತವಾಗುತ್ತದೆ.",
+        "hi-IN": "फ़ोटो 50 KB से छोटी रखें वरना अपलोड फेल हो जाएगा।"
+      },
+      "acceptedTypes": [
+        "image/jpeg"
+      ],
+      "maxSizeLabel": "50 KB"
+    }
+  },
+  {
+    "id": "pan-pan-signature",
+    "service_id": "pan",
+    "scheme_id": null,
+    "sort_order": 3,
+    "name_i18n": {
+      "en-IN": "Scanned Signature",
+      "kn-IN": "ಸ್ಕ್ಯಾನ್ ಮಾಡಿದ ಸಹಿ",
+      "hi-IN": "स्कैन किए हुए हस्ताक्षर"
+    },
+    "plain_name_i18n": {
+      "en-IN": "Black ink signature on blank white paper",
+      "kn-IN": "ಬಿಳಿ ಕಾಗದದ ಮೇಲೆ ಕಪ್ಪು ಶಾಯಿಯ ಸಹಿ",
+      "hi-IN": "सादे सफ़ेद काग़ज़ पर काली स्याही से साइन"
+    },
+    "description_i18n": {
+      "en-IN": "Appears on the front of the physical PAN card.",
+      "kn-IN": "ಭೌತಿಕ ಪ್ಯಾನ್ ಕಾರ್ಡ್‌ನ ಮುಂಭಾಗದಲ್ಲಿ ಮುದ್ರಣವಾಗುತ್ತದೆ.",
+      "hi-IN": "प्लास्टिक पैन कार्ड के सामने छपता है।"
+    },
+    "where_to_get_i18n": {
+      "en-IN": "Sign on white paper and crop cleanly",
+      "kn-IN": "ಬಿಳಿ ಕಾಗದದಲ್ಲಿ ಸಹಿ ಮಾಡಿ ಕ್ರಾಪ್ ಮಾಡಿ",
+      "hi-IN": "सफ़ेद काग़ज़ पर साइन कर क्रॉप करें"
+    },
+    "fee_hint_i18n": {
+      "en-IN": "Free",
+      "kn-IN": "ಉಚಿತ",
+      "hi-IN": "निःशुल्क"
+    },
+    "category": "supporting",
+    "required": false,
+    "original_needed": false,
+    "client_spec_json": {
+      "format": "JPEG",
+      "maxSizeKB": 50,
+      "dimensions": "400 × 200 px (200 DPI)",
+      "tip": {
+        "en-IN": "Take photo in daylight so there is no shadow across the paper.",
+        "kn-IN": "ಕಾಗದದ ಮೇಲೆ ನೆರಳು ಬೀಳದಂತೆ ಬೆಳಕಿನಲ್ಲಿ ಫೋಟೋ ತೆಗೆಯಿರಿ.",
+        "hi-IN": "रोशनी में फ़ोटो लें ताकि काग़ज़ पर परछाई न आए।"
+      },
+      "acceptedTypes": [
+        "image/jpeg"
+      ],
+      "maxSizeLabel": "50 KB"
+    }
+  },
+  {
+    "id": "income-cert-aadhaar",
+    "service_id": "income-cert",
+    "scheme_id": null,
+    "sort_order": 1,
+    "name_i18n": {
+      "en-IN": "Identity/Address Proof — Any ONE: Ration Card, Voter ID, or Aadhaar Card",
+      "kn-IN": "ಗುರುತು/ವಿಳಾಸ ದಾಖಲೆ — ಯಾವುದಾದರೂ ಒಂದು: ಪಡಿತರ ಚೀಟಿ, ಮತದಾರರ ಗುರುತಿನ ಚೀಟಿ, ಅಥವಾ ಆಧಾರ್ ಕಾರ್ಡ್",
+      "hi-IN": "पहचान/पता प्रमाण — कोई भी एक: राशन कार्ड, वोटर आईडी, या आधार कार्ड"
+    },
+    "plain_name_i18n": {
+      "en-IN": "Bring ANY ONE of: Ration Card, Voter ID, or Aadhaar Card",
+      "kn-IN": "ಪಡಿತರ ಚೀಟಿ, ಮತದಾರರ ಚೀಟಿ ಅಥವಾ ಆಧಾರ್ ಕಾರ್ಡ್ — ಇವುಗಳಲ್ಲಿ ಯಾವುದಾದರೂ ಒಂದು",
+      "hi-IN": "राशन कार्ड, वोटर आईडी या आधार कार्ड में से कोई भी एक"
+    },
+    "description_i18n": {
+      "en-IN": "Mandatory OR-group per Karnataka Circular ಕಂಇ 44 ಎಜೆಎಸ್ 2018 (10.09.2018): submit ANY ONE of Ration Card, Voter ID, or Aadhaar Card (not all three).",
+      "kn-IN": "ಕರ್ನಾಟಕ ಸುತ್ತೋಲೆ ಕಂಇ 44 ಎಜೆಎಸ್ 2018 (10.09.2018) ಪ್ರಕಾರ ಕಡ್ಡಾಯ ಆಯ್ಕೆ: ಪಡಿತರ ಚೀಟಿ, ಮತದಾರರ ಗುರುತಿನ ಚೀಟಿ ಅಥವಾ ಆಧಾರ್ ಕಾರ್ಡ್ ಇವುಗಳಲ್ಲಿ ಯಾವುದಾದರೂ ಒಂದು ಸಲ್ಲಿಸಿ (ಮೂರನ್ನೂ ಅಲ್ಲ).",
+      "hi-IN": "कर्नाटक परिपत्र ಕಂಇ 44 ಎಜೆಎಸ್ 2018 (10.09.2018) के अनुसार अनिवार्य विकल्प: राशन कार्ड, वोटर आईडी या आधार कार्ड में से कोई भी एक जमा करें (तीनों नहीं)।"
+    },
+    "where_to_get_i18n": {
+      "en-IN": "myaadhaar.uidai.gov.in",
+      "kn-IN": "myaadhaar.uidai.gov.in",
+      "hi-IN": "myaadhaar.uidai.gov.in"
+    },
+    "fee_hint_i18n": {
+      "en-IN": "Free",
+      "kn-IN": "ಉಚಿತ",
+      "hi-IN": "निःशुल्क"
+    },
+    "category": "identity",
+    "required": true,
+    "original_needed": true,
+    "client_spec_json": {
+      "format": "PDF / JPEG",
+      "maxSizeKB": 1024,
+      "dimensions": null,
+      "tip": {
+        "en-IN": "Self-attest the photocopy when applying offline at Nadakacheri.",
+        "kn-IN": "ನಾಡಕಚೇರಿಯಲ್ಲಿ ಅರ್ಜಿ ಸಲ್ಲಿಸುವಾಗ ಜೆರಾಕ್ಸ್ ಮೇಲೆ ಸ್ವಯಂ-ದೃಢೀಕರಣ ಸಹಿ ಮಾಡಿ.",
+        "hi-IN": "नाडकाचेरी में फ़ोटोकॉपी पर स्व-सत्यापित हस्ताक्षर करके दें।"
+      },
+      "acceptedTypes": [
+        "application/pdf",
+        "image/jpeg",
+        "image/png"
+      ],
+      "maxSizeLabel": "1 MB"
+    },
+    "draftNotes": "Namespaced from prototype id 'aadhaar'. Updated 2026-12-27 per Circular ಕಂಇ 44 ಎಜೆಎಸ್ 2018 (10.09.2018, 2021_Online_Doc.pdf p. 5 row #7). Because required_documents schema has no OR-group column, this mandatory row represents the \"ANY ONE of Ration Card / Voter ID / Aadhaar Card\" requirement; income-cert-ration-card is set required=false. kn-IN/hi-IN require human bilingual review."
+  },
+  {
+    "id": "income-cert-ration-card",
+    "service_id": "income-cert",
+    "scheme_id": null,
+    "sort_order": 2,
+    "name_i18n": {
+      "en-IN": "Ration Card (BPL / APL)",
+      "kn-IN": "ರೇಷನ್ ಕಾರ್ಡ್ (BPL / APL)",
+      "hi-IN": "राशन कार्ड (BPL / APL)"
+    },
+    "plain_name_i18n": {
+      "en-IN": "Family Ration Card showing all members",
+      "kn-IN": "ಕುಟುಂಬದ ಎಲ್ಲಾ ಸದಸ್ಯರ ಹೆಸರಿರುವ ರೇಷನ್ ಕಾರ್ಡ್",
+      "hi-IN": "सभी सदस्यों के नाम वाला राशन कार्ड"
+    },
+    "description_i18n": {
+      "en-IN": "Alternative identity/address proof under Circular ಕಂಇ 44 ಎಜೆಎಸ್ 2018 (10.09.2018). Not required separately if Aadhaar Card or Voter ID is already submitted (any ONE of the three is mandatory).",
+      "kn-IN": "ಸುತ್ತೋಲೆ ಕಂಇ 44 ಎಜೆಎಸ್ 2018 (10.09.2018) ಪ್ರಕಾರ ಪರ್ಯಾಯ ದಾಖಲೆ. ಆಧಾರ್ ಅಥವಾ ಮತದಾರರ ಚೀಟಿ ಸಲ್ಲಿಸಿದ್ದರೆ ಪ್ರತ್ಯೇಕವಾಗಿ ಕಡ್ಡಾಯವಲ್ಲ (ಮೂರರಲ್ಲಿ ಯಾವುದಾದರೂ ಒಂದು ಕಡ್ಡಾಯ).",
+      "hi-IN": "परिपत्र ಕಂಇ 44 ಎಜೆಎಸ್ 2018 (10.09.2018) के तहत वैकल्पिक प्रमाण। आधार या वोटर आईडी देने पर अलग से अनिवार्य नहीं (तीनों में से कोई एक अनिवार्य)।"
+    },
+    "where_to_get_i18n": {
+      "en-IN": "ahara.kar.nic.in",
+      "kn-IN": "ahara.kar.nic.in",
+      "hi-IN": "ahara.kar.nic.in"
+    },
+    "fee_hint_i18n": {
+      "en-IN": "Free copy",
+      "kn-IN": "ಉಚಿತ ಪ್ರತಿ",
+      "hi-IN": "निःशुल्क कॉपी"
+    },
+    "category": "address",
+    "required": false,
+    "original_needed": true,
+    "client_spec_json": {
+      "format": "PDF / JPEG",
+      "maxSizeKB": 1024,
+      "dimensions": null,
+      "tip": {
+        "en-IN": "Include both front (head of family) and member list pages.",
+        "kn-IN": "ಮುಖಪುಟ ಮತ್ತು ಸದಸ್ಯರ ಪಟ್ಟಿ ಎರಡೂ ಪುಟಗಳನ್ನು ಸೇರಿಸಿ.",
+        "hi-IN": "आगे का पन्ना और सदस्यों की सूची दोनों शामिल करें।"
+      },
+      "acceptedTypes": [
+        "application/pdf",
+        "image/jpeg",
+        "image/png"
+      ],
+      "maxSizeLabel": "1 MB"
+    },
+    "draftNotes": "Updated 2026-12-27: required changed true -> false to prevent double-requiring alongside income-cert-aadhaar (OR-group per 2018 circular). Live Nadakacheri online form still needs human check. kn-IN/hi-IN require human bilingual review."
+  },
+  {
+    "id": "income-cert-salary-proof",
+    "service_id": "income-cert",
+    "scheme_id": null,
+    "sort_order": 3,
+    "name_i18n": {
+      "en-IN": "Salary Slip / Income Tax Payment Receipt (Optional)",
+      "kn-IN": "ವೇತನ ಸ್ಲಿಪ್ / ಆದಾಯ ತೆರಿಗೆ ಪಾವತಿ ರಸೀದಿ (ಐಚ್ಛಿಕ)",
+      "hi-IN": "वेतन स्लिप / आयकर भुगतान रसीद (वैकल्पिक)"
+    },
+    "plain_name_i18n": {
+      "en-IN": "Optional supporting income proof if salaried or filing income tax",
+      "kn-IN": "ವೇತನದಾರರು ಅಥವಾ ತೆರಿಗೆದಾರರಿಗೆ ಐಚ್ಛಿಕ ಆದಾಯ ದಾಖಲೆ",
+      "hi-IN": "वेतनभोगी या करदाता होने पर वैकल्पिक आय प्रमाण"
+    },
+    "description_i18n": {
+      "en-IN": "Listed as OPTIONAL (ಐಚ್ಛಿಕ) in Karnataka Circular ಕಂಇ 44 ಎಜೆಎಸ್ 2018 (10.09.2018, p. 5 row #7): salary slip or income tax payment receipt.",
+      "kn-IN": "ಕರ್ನಾಟಕ ಸುತ್ತೋಲೆ ಕಂಇ 44 ಎಜೆಎಸ್ 2018 (10.09.2018, ಪುಟ 5, ಕ್ರ.ಸಂ. 7) ರಲ್ಲಿ ಐಚ್ಛಿಕ ದಾಖಲೆಯಾಗಿ ಪಟ್ಟಿ ಮಾಡಲಾಗಿದೆ: ವೇತನ ಸ್ಲಿಪ್ ಅಥವಾ ಆದಾಯ ತೆರಿಗೆ ಪಾವತಿ ರಸೀದಿ.",
+      "hi-IN": "कर्नाटक परिपत्र ಕಂಇ 44 ಎಜೆಎಸ್ 2018 (10.09.2018, पृष्ठ 5, क्र. 7) में वैकल्पिक दस्तावेज़: वेतन स्लिप या आयकर भुगतान रसीद।"
+    },
+    "where_to_get_i18n": {
+      "en-IN": "Employer HR or Stamp Vendor outside Nadakacheri",
+      "kn-IN": "ಉದ್ಯೋಗದಾತರು ಅಥವಾ ನಾಡಕಚೇರಿ ಬಳಿಯ ಸ್ಟ್ಯಾಂಪ್ ವೆಂಡರ್",
+      "hi-IN": "नियोक्ता या नाडकाचेरी के पास नोटरी/स्टाम्प वेंडर"
+    },
+    "fee_hint_i18n": {
+      "en-IN": "₹0 (slip) · ₹20–₹50 (stamp affidavit)",
+      "kn-IN": "₹0 (ರಸೀದಿ) · ₹20–₹50 (ಅಫಿಡವಿಟ್)",
+      "hi-IN": "₹0 (स्लिप) · ₹20–₹50 (शपथ पत्र)"
+    },
+    "category": "income",
+    "required": false,
+    "original_needed": true,
+    "client_spec_json": {
+      "format": "PDF / JPEG",
+      "maxSizeKB": 1024,
+      "dimensions": null,
+      "tip": {
+        "en-IN": "Ensure the financial year matches the current application cycle.",
+        "kn-IN": "ಆರ್ಥಿಕ ವರ್ಷ ಪ್ರಸ್ತುತ ಅರ್ಜಿ ಅವಧಿಗೆ ಹೊಂದಾಣಿಕೆಯಾಗಿದೆಯೇ ನೋಡಿ.",
+        "hi-IN": "वित्तीय वर्ष चालू आवेदन वर्ष से मेल खाना चाहिए।"
+      },
+      "acceptedTypes": [
+        "application/pdf",
+        "image/jpeg"
+      ],
+      "maxSizeLabel": "1 MB"
+    },
+    "draftNotes": "Dropped prototype-only sampleExpiry. Updated 2026-12-27: required changed true -> false per Circular ಕಂಇ 44 ಎಜೆಎಸ್ 2018 (optional supporting docs: salary slip / IT payment receipt). Mandatory form self-declaration added as separate record income-cert-self-declaration. Removed stale FY 2025–26 example from tip. Live form upload flags still need human check. kn-IN/hi-IN require human bilingual review."
+  },
+  {
+    "id": "income-cert-address-proof",
+    "service_id": "income-cert",
+    "scheme_id": null,
+    "sort_order": 4,
+    "name_i18n": {
+      "en-IN": "Address / Utility Proof (BESCOM / Voter ID)",
+      "kn-IN": "ವಿಳಾಸ ದಾಖಲೆ (ವಿದ್ಯುತ್ ಬಿಲ್ / ಮತದಾರರ ಚೀಟಿ)",
+      "hi-IN": "पता प्रमाण (बिजली बिल / वोटर आईडी)"
+    },
+    "plain_name_i18n": {
+      "en-IN": "Recent home electricity bill or Voter ID",
+      "kn-IN": "ಇತ್ತೀಚಿನ ಮನೆ ವಿದ್ಯುತ್ ಬಿಲ್ ಅಥವಾ ಮತದಾರರ ಚೀಟಿ",
+      "hi-IN": "हाल का बिजली बिल या वोटर आईडी"
+    },
+    "description_i18n": {
+      "en-IN": "Supports local hobli/taluk jurisdiction verification by the Village Accountant.",
+      "kn-IN": "ಗ್ರಾಮ ಲೆಕ್ಕಾಧಿಕಾರಿ ಸ್ಥಳೀಯ ವ್ಯಾಪ್ತಿ ದೃಢೀಕರಣಕ್ಕೆ ಬಳಸುತ್ತಾರೆ.",
+      "hi-IN": "स्थानीय तहसील क्षेत्राधिकार की पुष्टि के लिए आवश्यक।"
+    },
+    "where_to_get_i18n": {
+      "en-IN": "BESCOM app or Voter portal",
+      "kn-IN": "BESCOM ಆ್ಯಪ್ ಅಥವಾ ಮತದಾರರ ಪೋರ್ಟಲ್",
+      "hi-IN": "बिजली ऐप या वोटर पोर्टल"
+    },
+    "fee_hint_i18n": {
+      "en-IN": "Free",
+      "kn-IN": "ಉಚಿತ",
+      "hi-IN": "निःशुल्क"
+    },
+    "category": "address",
+    "required": false,
+    "original_needed": false,
+    "client_spec_json": {
+      "format": "PDF / JPEG / PNG",
+      "maxSizeKB": 1024,
+      "dimensions": null,
+      "tip": {
+        "en-IN": "Use the most recent bill within 3 months.",
+        "kn-IN": "3 ತಿಂಗಳ ಒಳಗಿನ ಇತ್ತೀಚಿನ ಬಿಲ್ ಬಳಸಿ.",
+        "hi-IN": "3 महीने से नया बिजली बिल लगाएँ।"
+      },
+      "acceptedTypes": [
+        "application/pdf",
+        "image/jpeg",
+        "image/png"
+      ],
+      "maxSizeLabel": "1 MB"
+    },
+    "draftNotes": "Namespaced from prototype id 'address-proof' to enforce global required_documents.id PK uniqueness."
+  },
+  {
+    "id": "income-cert-passport-photo",
+    "service_id": "income-cert",
+    "scheme_id": null,
+    "sort_order": 5,
+    "name_i18n": {
+      "en-IN": "Recent Passport Photo",
+      "kn-IN": "ಇತ್ತೀಚಿನ ಪಾಸ್‌ಪೋರ್ಟ್ ಫೋಟೋ",
+      "hi-IN": "हाल का पासपोर्ट फ़ोटो"
+    },
+    "plain_name_i18n": {
+      "en-IN": "Small colour photo of applicant",
+      "kn-IN": "ಅರ್ಜಿದಾರರ ಸಣ್ಣ ಬಣ್ಣದ ಫೋಟೋ",
+      "hi-IN": "आवेदक की छोटी रंगीन फ़ोटो"
+    },
+    "description_i18n": {
+      "en-IN": "Optional online when fetched via Aadhaar, recommended for offline counter filing.",
+      "kn-IN": "ಆಫ್‌ಲೈನ್ ಕೌಂಟರ್‌ನಲ್ಲಿ ಸಲ್ಲಿಸುವಾಗ ಇಟ್ಟುಕೊಳ್ಳುವುದು ಉತ್ತಮ.",
+      "hi-IN": "ऑफ़लाइन काउंटर के लिए साथ रखना बेहतर है।"
+    },
+    "where_to_get_i18n": {
+      "en-IN": "Local studio / phone camera crop",
+      "kn-IN": "ಸ್ಥಳೀಯ ಸ್ಟುಡಿಯೋ",
+      "hi-IN": "स्थानीय स्टूडियो"
+    },
+    "fee_hint_i18n": {
+      "en-IN": "₹40–₹60",
+      "kn-IN": "₹40–₹60",
+      "hi-IN": "₹40–₹60"
+    },
+    "category": "photo",
+    "required": false,
+    "original_needed": false,
+    "client_spec_json": {
+      "format": "JPEG / PNG",
+      "maxSizeKB": 200,
+      "dimensions": "200 × 230 px",
+      "tip": {
+        "en-IN": "Keep file compact under 200 KB for Seva Sindhu uploads.",
+        "kn-IN": "ಸೇವಾ ಸಿಂಧು ಅಪ್‌ಲೋಡ್‌ಗೆ 200 KB ಒಳಗಿರಲಿ.",
+        "hi-IN": "सेवा सिंधु के लिए फ़ोटो 200 KB से कम रखें।"
+      },
+      "acceptedTypes": [
+        "image/jpeg",
+        "image/png"
+      ],
+      "maxSizeLabel": "200 KB"
+    },
+    "draftNotes": "Namespaced from prototype id 'passport-photo' to enforce global required_documents.id PK uniqueness."
+  },
+  {
+    "id": "income-cert-self-declaration",
+    "service_id": "income-cert",
+    "scheme_id": null,
+    "sort_order": 6,
+    "name_i18n": {
+      "en-IN": "Self-Declaration of Income (in application form)",
+      "kn-IN": "ಅರ್ಜಿ ನಮೂನೆಯಲ್ಲಿ ಆದಾಯದ ಬಗ್ಗೆ ಸ್ವಯಂ ಘೋಷಣೆ ಪತ್ರ",
+      "hi-IN": "आवेदन प्रपत्र में आय की स्व-घोषणा"
+    },
+    "plain_name_i18n": {
+      "en-IN": "Declared annual family income inside the Nadakacheri application form",
+      "kn-IN": "ನಾಡಕಚೇರಿ ಅರ್ಜಿ ನಮೂನೆಯಲ್ಲಿ ಘೋಷಿಸುವ ವಾರ್ಷಿಕ ಕುಟುಂಬ ಆದಾಯ",
+      "hi-IN": "नाडकाचेरी आवेदन प्रपत्र में घोषित वार्षिक पारिवारिक आय"
+    },
+    "description_i18n": {
+      "en-IN": "Mandatory per Karnataka Circular ಕಂಇ 44 ಎಜೆಎಸ್ 2018 (10.09.2018, p. 5 row #7). Official template: https://nadakacheri.karnataka.gov.in/AJSK/Assets/Documents/affidavit_income.pdf",
+      "kn-IN": "ಕರ್ನಾಟಕ ಸುತ್ತೋಲೆ ಕಂಇ 44 ಎಜೆಎಸ್ 2018 (10.09.2018, ಪುಟ 5, ಕ್ರ.ಸಂ. 7) ಪ್ರಕಾರ ಕಡ್ಡಾಯ. ಅಧಿಕೃತ ನಮೂನೆ: https://nadakacheri.karnataka.gov.in/AJSK/Assets/Documents/affidavit_income.pdf",
+      "hi-IN": "कर्नाटक परिपत्र ಕಂಇ 44 ಎಜೆಎಸ್ 2018 (10.09.2018, पृष्ठ 5, क्र. 7) के अनुसार अनिवार्य। आधिकारिक प्रारूप: https://nadakacheri.karnataka.gov.in/AJSK/Assets/Documents/affidavit_income.pdf"
+    },
+    "where_to_get_i18n": {
+      "en-IN": "Nadakacheri application form / AJSK affidavit_income.pdf",
+      "kn-IN": "ನಾಡಕಚೇರಿ ಅರ್ಜಿ ನಮೂನೆ / AJSK affidavit_income.pdf",
+      "hi-IN": "नाडकाचेरी आवेदन प्रपत्र / AJSK affidavit_income.pdf"
+    },
+    "fee_hint_i18n": {
+      "en-IN": "Verify stamp/form fee if filed offline",
+      "kn-IN": "ಆಫ್‌ಲೈನ್ ಸಲ್ಲಿಕೆಗೆ ಅನ್ವಯವಾಗುವ ಸ್ಟ್ಯಾಂಪ್/ಫಾರ್ಮ್ ಶುಲ್ಕ ಪರಿಶೀಲಿಸಿ",
+      "hi-IN": "ऑफ़लाइन आवेदन पर लागू स्टाम्प/प्रपत्र शुल्क जाँचें"
+    },
+    "category": "income",
+    "required": true,
+    "original_needed": false,
+    "client_spec_json": null,
+    "draftNotes": "Added 2026-12-27 per Circular ಕಂಇ 44 ಎಜೆಎಸ್ 2018 (10.09.2018, 2021_Online_Doc.pdf p. 5 row #7) and https://nadakacheri.karnataka.gov.in/AJSK/Assets/Documents/affidavit_income.pdf. Confirm online vs offline filing requirement on live Nadakacheri form. kn-IN/hi-IN require human bilingual review."
+  },
+  {
+    "id": "ration-card-rc-aadhaar",
+    "service_id": "ration-card",
+    "scheme_id": null,
+    "sort_order": 1,
+    "name_i18n": {
+      "en-IN": "Aadhaar Cards of All Family Members",
+      "kn-IN": "ಎಲ್ಲಾ ಕುಟುಂಬ ಸದಸ್ಯರ ಆಧಾರ್ ಕಾರ್ಡ್‌ಗಳು",
+      "hi-IN": "सभी सदस्यों के आधार कार्ड"
+    },
+    "plain_name_i18n": {
+      "en-IN": "Aadhaar of everyone you want on the card",
+      "kn-IN": "ಕಾರ್ಡ್‌ನಲ್ಲಿ ಸೇರಿಸಬೇಕಾದ ಪ್ರತಿಯೊಬ್ಬರ ಆಧಾರ್",
+      "hi-IN": "कार्ड में जुड़ने वाले हर व्यक्ति का आधार"
+    },
+    "description_i18n": {
+      "en-IN": "Required for biometric/OTP deduplication across Karnataka food records.",
+      "kn-IN": "ಬಯೋಮೆಟ್ರಿಕ್/OTP ಪರಿಶೀಲನೆಗೆ ಎಲ್ಲರ ಆಧಾರ್ ಅಗತ್ಯ.",
+      "hi-IN": "बायोमेट्रिक/OTP सत्यापन के लिए ज़रूरी।"
+    },
+    "where_to_get_i18n": {
+      "en-IN": "myaadhaar.uidai.gov.in",
+      "kn-IN": "myaadhaar.uidai.gov.in",
+      "hi-IN": "myaadhaar.uidai.gov.in"
+    },
+    "fee_hint_i18n": {
+      "en-IN": "Free",
+      "kn-IN": "ಉಚಿತ",
+      "hi-IN": "निःशुल्क"
+    },
+    "category": "identity",
+    "required": true,
+    "original_needed": true,
+    "client_spec_json": {
+      "format": "PDF / JPEG",
+      "maxSizeKB": 1024,
+      "dimensions": null,
+      "tip": {
+        "en-IN": "Combine neatly or scan each member clearly at 150 DPI.",
+        "kn-IN": "ಪ್ರತಿ ಸದಸ್ಯರ ಆಧಾರ್ ಅನ್ನು ಸ್ಪಷ್ಟವಾಗಿ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ.",
+        "hi-IN": "हर सदस्य का आधार साफ़ स्कैन करें।"
+      },
+      "acceptedTypes": [
+        "application/pdf",
+        "image/jpeg",
+        "image/png"
+      ],
+      "maxSizeLabel": "1 MB"
+    }
+  },
+  {
+    "id": "ration-card-rc-income",
+    "service_id": "ration-card",
+    "scheme_id": null,
+    "sort_order": 2,
+    "name_i18n": {
+      "en-IN": "Income Certificate (for BPL / PHH)",
+      "kn-IN": "ಆದಾಯ ಪ್ರಮಾಣಪತ್ರ (BPL / PHH ಗೆ)",
+      "hi-IN": "आय प्रमाण पत्र (BPL / PHH हेतु)"
+    },
+    "plain_name_i18n": {
+      "en-IN": "Valid Nadakacheri RD income proof",
+      "kn-IN": "ನಾಡಕಚೇರಿ RD ಆದಾಯ ಪ್ರಮಾಣಪತ್ರ",
+      "hi-IN": "नाडकाचेरी का वैध RD आय प्रमाण पत्र"
+    },
+    "description_i18n": {
+      "en-IN": "Not mandatory for APL cards, required for BPL priority applications.",
+      "kn-IN": "APL ಕಾರ್ಡ್‌ಗೆ ಕಡ್ಡಾಯವಲ್ಲ, BPL ಅರ್ಜಿಗೆ ಅಗತ್ಯ.",
+      "hi-IN": "APL कार्ड में ज़रूरी नहीं, BPL आवेदन में अनिवार्य।"
+    },
+    "where_to_get_i18n": {
+      "en-IN": "Nadakacheri / Seva Sindhu",
+      "kn-IN": "ನಾಡಕಚೇರಿ / ಸೇವಾ ಸಿಂಧು",
+      "hi-IN": "नाडकाचेरी / सेवा सिंधु"
+    },
+    "fee_hint_i18n": {
+      "en-IN": "₹15–₹25",
+      "kn-IN": "₹15–₹25",
+      "hi-IN": "₹15–₹25"
+    },
+    "category": "income",
+    "required": false,
+    "original_needed": false,
+    "client_spec_json": {
+      "format": "PDF",
+      "maxSizeKB": 1024,
+      "dimensions": null,
+      "tip": {
+        "en-IN": "Keep your RD number typed out in Form Helper notes.",
+        "kn-IN": "RD ಸಂಖ್ಯೆಯನ್ನು ಫಾರ್ಮ್ ಸಹಾಯಕದಲ್ಲಿ ಉಳಿಸಿ.",
+        "hi-IN": "RD नंबर फ़ॉर्म सहायक में नोट रखें।"
+      },
+      "acceptedTypes": [
+        "application/pdf",
+        "image/jpeg"
+      ],
+      "maxSizeLabel": "1 MB"
+    }
+  },
+  {
+    "id": "ration-card-rc-address",
+    "service_id": "ration-card",
+    "scheme_id": null,
+    "sort_order": 3,
+    "name_i18n": {
+      "en-IN": "Residence / Electricity Bill",
+      "kn-IN": "ವಾಸಸ್ಥಳ / ವಿದ್ಯುತ್ ಬಿಲ್",
+      "hi-IN": "निवास / बिजली बिल"
+    },
+    "plain_name_i18n": {
+      "en-IN": "Home electricity bill or rental agreement",
+      "kn-IN": "ಮನೆಯ ವಿದ್ಯುತ್ ಬಿಲ್ ಅಥವಾ ಬಾಡಿಗೆ ಕರಾರು",
+      "hi-IN": "घर का बिजली बिल या किराया अनुबंध"
+    },
+    "description_i18n": {
+      "en-IN": "Maps your household to the nearest Fair Price Shop (ration depot).",
+      "kn-IN": "ನಿಮ್ಮ ಸಮೀಪದ ನ್ಯಾಯಬೆಲೆ ಅಂಗಡಿಗೆ ಕಾರ್ಡ್ ಜೋಡಿಸಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ.",
+      "hi-IN": "आपके नज़दीकी राशन डिपो से कार्ड जोड़ने में काम आता है।"
+    },
+    "where_to_get_i18n": {
+      "en-IN": "BESCOM / Landlord agreement",
+      "kn-IN": "BESCOM / ಬಾಡಿಗೆ ಒಪ್ಪಂದ",
+      "hi-IN": "बिजली बिल / मकान मालिक"
+    },
+    "fee_hint_i18n": {
+      "en-IN": "Free",
+      "kn-IN": "ಉಚಿತ",
+      "hi-IN": "निःशुल्क"
+    },
+    "category": "address",
+    "required": true,
+    "original_needed": true,
+    "client_spec_json": {
+      "format": "PDF / JPEG",
+      "maxSizeKB": 1024,
+      "dimensions": null,
+      "tip": {
+        "en-IN": "Ensure the RR/account number on the bill is legible.",
+        "kn-IN": "ಬಿಲ್‌ನಲ್ಲಿರುವ RR ಸಂಖ್ಯೆ ಸ್ಪಷ್ಟವಾಗಿ ಕಾಣಬೇಕು.",
+        "hi-IN": "बिल पर खाता संख्या साफ़ पढ़ी जानी चाहिए।"
+      },
+      "acceptedTypes": [
+        "application/pdf",
+        "image/jpeg"
+      ],
+      "maxSizeLabel": "1 MB"
+    }
+  },
+  {
+    "id": "ration-card-rc-birth",
+    "service_id": "ration-card",
+    "scheme_id": null,
+    "sort_order": 4,
+    "name_i18n": {
+      "en-IN": "Birth / Marriage Certificate (member add)",
+      "kn-IN": "ಜನನ / ವಿವಾಹ ಪ್ರಮಾಣಪತ್ರ (ಸದಸ್ಯ ಸೇರ್ಪಡೆ)",
+      "hi-IN": "जन्म / विवाह प्रमाण पत्र (सदस्य जोड़ने हेतु)"
+    },
+    "plain_name_i18n": {
+      "en-IN": "Only needed if adding a baby or spouse",
+      "kn-IN": "ಶಿಶು ಅಥವಾ ಪತಿ/ಪತ್ನಿ ಹೆಸರು ಸೇರಿಸಲು ಮಾತ್ರ",
+      "hi-IN": "केवल बच्चे या जीवनसाथी का नाम जोड़ने पर"
+    },
+    "description_i18n": {
+      "en-IN": "Supporting proof for relationship updates on an existing card.",
+      "kn-IN": "ಹಾಲಿ ಕಾರ್ಡ್‌ಗೆ ಹೊಸ ಸದಸ್ಯರನ್ನು ಸೇರಿಸಲು ಅಗತ್ಯ ದಾಖಲೆ.",
+      "hi-IN": "पुराने कार्ड में नया नाम जोड़ने का सबूत।"
+    },
+    "where_to_get_i18n": {
+      "en-IN": "BBMP e-JanMa / Sub-Registrar",
+      "kn-IN": "BBMP ಇ-ಜನ್ಮ / ಉಪನೋಂದಣಾಧಿಕಾರಿ",
+      "hi-IN": "नगर निगम / रजिस्ट्रार कार्यालय"
+    },
+    "fee_hint_i18n": {
+      "en-IN": "₹0–₹50",
+      "kn-IN": "₹0–₹50",
+      "hi-IN": "₹0–₹50"
+    },
+    "category": "supporting",
+    "required": false,
+    "original_needed": true,
+    "client_spec_json": {
+      "format": "PDF / JPEG",
+      "maxSizeKB": 1024,
+      "dimensions": null,
+      "tip": {
+        "en-IN": "For babies below 5 years, Baal Aadhaar helps speed up approval.",
+        "kn-IN": "5 ವರ್ಷದೊಳಗಿನ ಮಕ್ಕಳಿಗೆ ಬಾಲ ಆಧಾರ್ ಇದ್ದರೆ ಸುಲಭ.",
+        "hi-IN": "5 साल से छोटे बच्चे के लिए बाल आधार से काम तेज़ होता है।"
+      },
+      "acceptedTypes": [
+        "application/pdf",
+        "image/jpeg"
+      ],
+      "maxSizeLabel": "1 MB"
+    }
+  },
+  {
+    "id": "passport-pp-address",
+    "service_id": "passport",
+    "scheme_id": null,
+    "sort_order": 1,
+    "name_i18n": {
+      "en-IN": "Address Proof (Aadhaar / Bank Passbook / Bill)",
+      "kn-IN": "ವಿಳಾಸ ದಾಖಲೆ (ಆಧಾರ್ / ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್ / ಬಿಲ್)",
+      "hi-IN": "पता प्रमाण (आधार / बैंक पासबुक / बिल)"
+    },
+    "plain_name_i18n": {
+      "en-IN": "Current address proof (1 year stay recommended)",
+      "kn-IN": "ಪ್ರಸ್ತುತ ವಿಳಾಸದ ದಾಖಲೆ",
+      "hi-IN": "वर्तमान पते का प्रमाण"
+    },
+    "description_i18n": {
+      "en-IN": "Aadhaar, running bank passbook with photo (PSU/scheduled bank), electricity bill, or registered rent agreement.",
+      "kn-IN": "ಆಧಾರ್, ಫೋಟೋ ಸಹಿತ ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್, ವಿದ್ಯುತ್ ಬಿಲ್ ಅಥವಾ ನೋಂದಾಯಿತ ಬಾಡಿಗೆ ಕರಾರು.",
+      "hi-IN": "आधार, फ़ोटो सहित बैंक पासबुक, बिजली बिल या पंजीकृत किराया अनुबंध।"
+    },
+    "where_to_get_i18n": {
+      "en-IN": "Bank / UIDAI / Sub-Registrar",
+      "kn-IN": "ಬ್ಯಾಂಕ್ / UIDAI / ಉಪನೋಂದಣಾಧಿಕಾರಿ",
+      "hi-IN": "बैंक / UIDAI / रजिस्ट्रार"
+    },
+    "fee_hint_i18n": {
+      "en-IN": "Free",
+      "kn-IN": "ಉಚಿತ",
+      "hi-IN": "निःशुल्क"
+    },
+    "category": "address",
+    "required": true,
+    "original_needed": true,
+    "client_spec_json": {
+      "format": "PDF / JPEG",
+      "maxSizeKB": 2048,
+      "dimensions": null,
+      "tip": {
+        "en-IN": "Carry physical originals to PSK — photos are taken live at Counter A.",
+        "kn-IN": "PSK ಗೆ ಮೂಲ ಪ್ರತಿಗಳನ್ನೇ ತನ್ನಿ — ಫೋಟೋವನ್ನು ಅಲ್ಲಿಯೇ ತೆಗೆಯುತ್ತಾರೆ.",
+        "hi-IN": "PSK पर असली काग़ज़ ले जाएँ — फ़ोटो वहाँ काउंटर A पर खिंचती है।"
+      },
+      "acceptedTypes": [
+        "application/pdf",
+        "image/jpeg"
+      ],
+      "maxSizeLabel": "2 MB"
+    }
+  },
+  {
+    "id": "passport-pp-dob",
+    "service_id": "passport",
+    "scheme_id": null,
+    "sort_order": 2,
+    "name_i18n": {
+      "en-IN": "Date of Birth Proof (SSLC / Birth Cert / PAN)",
+      "kn-IN": "ಜನ್ಮ ದಿನಾಂಕ ದಾಖಲೆ (SSLC / ಜನನ ಪತ್ರ / ಪ್ಯಾನ್)",
+      "hi-IN": "जन्म तिथि प्रमाण (10वीं / जन्म पत्र / पैन)"
+    },
+    "plain_name_i18n": {
+      "en-IN": "School 10th certificate, birth certificate, or PAN",
+      "kn-IN": "SSLC ಅಂಕಪಟ್ಟಿ, ಜನನ ಪ್ರಮಾಣಪತ್ರ ಅಥವಾ ಪ್ಯಾನ್",
+      "hi-IN": "10वीं मार्कशीट, जन्म प्रमाण पत्र या पैन"
+    },
+    "description_i18n": {
+      "en-IN": "Name & DOB must match across Aadhaar and DOB proof with zero mismatches.",
+      "kn-IN": "ಹೆಸರು ಮತ್ತು ಜನ್ಮ ದಿನಾಂಕ ಆಧಾರ್‌ಗೆ ನಿಖರವಾಗಿ ಹೊಂದಾಣಿಕೆಯಾಗಬೇಕು.",
+      "hi-IN": "नाम और जन्म तिथि आधार से पूरी तरह मेल खाने चाहिए।"
+    },
+    "where_to_get_i18n": {
+      "en-IN": "School board / BBMP e-JanMa",
+      "kn-IN": "ಶಾಲಾ ಮಂಡಳಿ / BBMP ಇ-ಜನ್ಮ",
+      "hi-IN": "स्कूल बोर्ड / नगर निगम"
+    },
+    "fee_hint_i18n": {
+      "en-IN": "Already issued",
+      "kn-IN": "ಹಾಲಿ ದಾಖಲೆ",
+      "hi-IN": "पहले से उपलब्ध"
+    },
+    "category": "age",
+    "required": true,
+    "original_needed": true,
+    "client_spec_json": {
+      "format": "PDF / JPEG",
+      "maxSizeKB": 2048,
+      "dimensions": null,
+      "tip": {
+        "en-IN": "Laminated certificates are discouraged; carry clear unlaminated originals.",
+        "kn-IN": "ಲ್ಯಾಮಿನೇಷನ್ ಮಾಡದ ಮೂಲ ಪ್ರತಿಗಳನ್ನು ಒಯ್ಯುವುದು ಉತ್ತಮ.",
+        "hi-IN": "बिना लेमिनेशन वाले मूल दस्तावेज़ साथ ले जाएँ।"
+      },
+      "acceptedTypes": [
+        "application/pdf",
+        "image/jpeg"
+      ],
+      "maxSizeLabel": "2 MB"
+    }
+  },
+  {
+    "id": "passport-pp-ecr",
+    "service_id": "passport",
+    "scheme_id": null,
+    "sort_order": 3,
+    "name_i18n": {
+      "en-IN": "Non-ECR Proof (10th / Degree Marks Card)",
+      "kn-IN": "Non-ECR ದಾಖಲೆ (10ನೇ / ಪದವಿ ಅಂಕಪಟ್ಟಿ)",
+      "hi-IN": "Non-ECR प्रमाण (10वीं / डिग्री अंकपत्र)"
+    },
+    "plain_name_i18n": {
+      "en-IN": "10th pass certificate (avoids emigration check stamp)",
+      "kn-IN": "10ನೇ ತರಗತಿ ಉತ್ತೀರ್ಣ ಪ್ರಮಾಣಪತ್ರ",
+      "hi-IN": "10वीं पास प्रमाण पत्र"
+    },
+    "description_i18n": {
+      "en-IN": "Optional but strongly recommended so your passport has Non-ECR status.",
+      "kn-IN": "ಐಚ್ಛಿಕ, ಆದರೆ Non-ECR ಪಡೆಯಲು ತುಂಬಾ ಉಪಯುಕ್ತ.",
+      "hi-IN": "वैकल्पिक लेकिन Non-ECR दर्जे के लिए ज़रूरी।"
+    },
+    "where_to_get_i18n": {
+      "en-IN": "DigiLocker / School",
+      "kn-IN": "ಡಿಜಿಲಾಕರ್ / ಶಾಲೆ",
+      "hi-IN": "डिजिलॉकर / स्कूल"
+    },
+    "fee_hint_i18n": {
+      "en-IN": "Free on DigiLocker",
+      "kn-IN": "ಡಿಜಿಲಾಕರ್ ಉಚಿತ",
+      "hi-IN": "डिजिलॉकर पर निःशुल्क"
+    },
+    "category": "supporting",
+    "required": false,
+    "original_needed": true,
+    "client_spec_json": {
+      "format": "PDF",
+      "maxSizeKB": 2048,
+      "dimensions": null,
+      "tip": {
+        "en-IN": "Also carry DigiLocker copy on your phone as backup.",
+        "kn-IN": "ಬ್ಯಾಕಪ್ ಆಗಿ ಫೋನ್‌ನಲ್ಲಿ ಡಿಜಿಲಾಕರ್ ಪ್ರತಿ ಇರಲಿ.",
+        "hi-IN": "बैकअप के रूप में डिजिलॉकर कॉपी साथ रखें।"
+      },
+      "acceptedTypes": [
+        "application/pdf",
+        "image/jpeg"
+      ],
+      "maxSizeLabel": "2 MB"
+    }
+  },
+  {
+    "id": "passport-pp-old",
+    "service_id": "passport",
+    "scheme_id": null,
+    "sort_order": 4,
+    "name_i18n": {
+      "en-IN": "Old Passport (for Re-issue only)",
+      "kn-IN": "ಹಳೆಯ ಪಾಸ್‌ಪೋರ್ಟ್ (ನವೀಕರಣಕ್ಕೆ ಮಾತ್ರ)",
+      "hi-IN": "पुराना पासपोर्ट (केवल पुनः जारी हेतु)"
+    },
+    "plain_name_i18n": {
+      "en-IN": "Your expired passport + photocopy of front & back pages",
+      "kn-IN": "ಹಳೆಯ ಪಾಸ್‌ಪೋರ್ಟ್ + ಮೊದಲ & ಕೊನೆಯ ಪುಟಗಳ ಜೆರಾಕ್ಸ್",
+      "hi-IN": "पुराना पासपोर्ट व पहले-अंतिम पन्ने की कॉपी"
+    },
+    "description_i18n": {
+      "en-IN": "Required only when renewing an existing passport.",
+      "kn-IN": "ಹಳೆಯ ಪಾಸ್‌ಪೋರ್ಟ್ ನವೀಕರಿಸುವಾಗ ಮಾತ್ರ ಅಗತ್ಯ.",
+      "hi-IN": "केवल पुराने पासपोर्ट के नवीनीकरण पर आवश्यक।"
+    },
+    "where_to_get_i18n": {
+      "en-IN": "Applicant copy",
+      "kn-IN": "ಅರ್ಜಿದಾರರ ಬಳಿಯಿರುವ ಪ್ರತಿ",
+      "hi-IN": "आवेदक के पास"
+    },
+    "fee_hint_i18n": {
+      "en-IN": "N/A",
+      "kn-IN": "ಅನ್ವಯಿಸದು",
+      "hi-IN": "लागू नहीं"
+    },
+    "category": "supporting",
+    "required": false,
+    "original_needed": true,
+    "client_spec_json": {
+      "format": "PDF / JPEG",
+      "maxSizeKB": 2048,
+      "dimensions": null,
+      "tip": {
+        "en-IN": "Include all ECR/observation pages if stamped.",
+        "kn-IN": "ಸ್ಟ್ಯಾಂಪ್ ಇರುವ ಎಲ್ಲಾ ಪುಟಗಳ ಜೆರಾಕ್ಸ್ ತನ್ನಿ.",
+        "hi-IN": "मुहर लगे सभी पन्नों की कॉपी रखें।"
+      },
+      "acceptedTypes": [
+        "application/pdf",
+        "image/jpeg"
+      ],
+      "maxSizeLabel": "2 MB"
+    },
+    "draftNotes": "Dropped prototype-only sampleExpiry field (browser-only DocScan metadata is not persisted)."
+  },
+  {
+    "id": "caste-cert-cc-aadhaar",
+    "service_id": "caste-cert",
+    "scheme_id": null,
+    "sort_order": 1,
+    "name_i18n": {
+      "en-IN": "Applicant & Parent Aadhaar",
+      "kn-IN": "ಅರ್ಜಿದಾರರ ಮತ್ತು ಪೋಷಕರ ಆಧಾರ್",
+      "hi-IN": "आवेदक व अभिभावक का आधार"
+    },
+    "plain_name_i18n": {
+      "en-IN": "Aadhaar copies of student/applicant and parent",
+      "kn-IN": "ವಿದ್ಯಾರ್ಥಿ/ಅರ್ಜಿದಾರರು ಮತ್ತು ಪೋಷಕರ ಆಧಾರ್",
+      "hi-IN": "आवेदक व माता/पिता की आधार कॉपी"
+    },
+    "description_i18n": {
+      "en-IN": "Identity proof and mobile OTP linkage for Nadakacheri.",
+      "kn-IN": "ಗುರುತಿನ ದಾಖಲೆ ಮತ್ತು ನಾಡಕಚೇರಿ OTP ಪರಿಶೀಲನೆಗೆ.",
+      "hi-IN": "पहचान और नाडकाचेरी OTP सत्यापन के लिए।"
+    },
+    "where_to_get_i18n": {
+      "en-IN": "myaadhaar.uidai.gov.in",
+      "kn-IN": "myaadhaar.uidai.gov.in",
+      "hi-IN": "myaadhaar.uidai.gov.in"
+    },
+    "fee_hint_i18n": {
+      "en-IN": "Free",
+      "kn-IN": "ಉಚಿತ",
+      "hi-IN": "निःशुल्क"
+    },
+    "category": "identity",
+    "required": true,
+    "original_needed": true,
+    "client_spec_json": {
+      "format": "PDF / JPEG",
+      "maxSizeKB": 1024,
+      "dimensions": null,
+      "tip": {
+        "en-IN": "Self-attest copies for offline kiosk visits.",
+        "kn-IN": "ಕೌಂಟರ್‌ಗೆ ನೀಡುವಾಗ ಸ್ವಯಂ-ದೃಢೀಕರಣ ಮಾಡಿ.",
+        "hi-IN": "ऑफ़लाइन जमा करते समय स्व-सत्यापित करें।"
+      },
+      "acceptedTypes": [
+        "application/pdf",
+        "image/jpeg"
+      ],
+      "maxSizeLabel": "1 MB"
+    }
+  },
+  {
+    "id": "caste-cert-cc-school",
+    "service_id": "caste-cert",
+    "scheme_id": null,
+    "sort_order": 2,
+    "name_i18n": {
+      "en-IN": "School Transfer Certificate / Study Cert",
+      "kn-IN": "ಶಾಲಾ ವರ್ಗಾವಣೆ ಪ್ರಮಾಣಪತ್ರ (TC)",
+      "hi-IN": "स्कूल स्थानांतरण प्रमाण पत्र (TC)"
+    },
+    "plain_name_i18n": {
+      "en-IN": "TC or school letter showing caste name",
+      "kn-IN": "ಜಾತಿ ಹೆಸರಿರುವ ಶಾಲಾ TC ಅಥವಾ ಪತ್ರ",
+      "hi-IN": "जाति नाम लिखा स्कूल TC या पत्र"
+    },
+    "description_i18n": {
+      "en-IN": "Standard proof reviewed by Revenue Inspector during verification.",
+      "kn-IN": "ಕಂದಾಯ ನಿರೀಕ್ಷಕರು ಪರಿಶೀಲಿಸುವ ಪ್ರಮುಖ ದಾಖಲೆ.",
+      "hi-IN": "राजस्व निरीक्षक द्वारा जाँचा जाने वाला मुख्य सबूत।"
+    },
+    "where_to_get_i18n": {
+      "en-IN": "Last attended school / college",
+      "kn-IN": "ಹಿಂದೆ ಓದಿದ ಶಾಲೆ / ಕಾಲೇಜು",
+      "hi-IN": "पिछला स्कूल / कॉलेज"
+    },
+    "fee_hint_i18n": {
+      "en-IN": "₹0–₹50",
+      "kn-IN": "₹0–₹50",
+      "hi-IN": "₹0–₹50"
+    },
+    "category": "supporting",
+    "required": true,
+    "original_needed": true,
+    "client_spec_json": {
+      "format": "PDF / JPEG",
+      "maxSizeKB": 1024,
+      "dimensions": null,
+      "tip": {
+        "en-IN": "Ensure caste wording on TC matches your parent’s record.",
+        "kn-IN": "TC ಯಲ್ಲಿರುವ ಜಾತಿ ಪದ ಪೋಷಕರ ದಾಖಲೆಗೆ ಹೊಂದಾಣಿಕೆಯಾಗಲಿ.",
+        "hi-IN": "TC में दर्ज जाति माता-पिता के रिकॉर्ड से मेल खानी चाहिए।"
+      },
+      "acceptedTypes": [
+        "application/pdf",
+        "image/jpeg"
+      ],
+      "maxSizeLabel": "1 MB"
+    }
+  },
+  {
+    "id": "caste-cert-cc-parent-cert",
+    "service_id": "caste-cert",
+    "scheme_id": null,
+    "sort_order": 3,
+    "name_i18n": {
+      "en-IN": "Parent’s Caste Certificate (if available)",
+      "kn-IN": "ಪೋಷಕರ ಜಾತಿ ಪ್ರಮಾಣಪತ್ರ (ಇದ್ದರೆ)",
+      "hi-IN": "माता-पिता का जाति प्रमाण पत्र (यदि हो)"
+    },
+    "plain_name_i18n": {
+      "en-IN": "Old caste certificate of father or mother",
+      "kn-IN": "ತಂದೆ ಅಥವಾ ತಾಯಿಯ ಹಳೆಯ ಜಾತಿ ಪ್ರಮಾಣಪತ್ರ",
+      "hi-IN": "पिता या माता का पुराना जाति प्रमाण पत्र"
+    },
+    "description_i18n": {
+      "en-IN": "Dramatically speeds up Tehsildar verification and reduces field enquiry.",
+      "kn-IN": "ಇದು ಇದ್ದರೆ ತಹಶೀಲ್ದಾರ್ ಪರಿಶೀಲನೆ ಬಹಳ ವೇಗವಾಗುತ್ತದೆ.",
+      "hi-IN": "इसके होने से तहसीलदार सत्यापन काफी तेज़ हो जाता है।"
+    },
+    "where_to_get_i18n": {
+      "en-IN": "Family records / Nadakacheri",
+      "kn-IN": "ಕುಟುಂಬದ ದಾಖಲೆ / ನಾಡಕಚೇರಿ",
+      "hi-IN": "परिवार के काग़ज़ / नाडकाचेरी"
+    },
+    "fee_hint_i18n": {
+      "en-IN": "N/A",
+      "kn-IN": "ಅನ್ವಯಿಸದು",
+      "hi-IN": "लागू नहीं"
+    },
+    "category": "supporting",
+    "required": false,
+    "original_needed": true,
+    "client_spec_json": {
+      "format": "PDF / JPEG",
+      "maxSizeKB": 1024,
+      "dimensions": null,
+      "tip": {
+        "en-IN": "Include the RD number cleanly if it is a newer digital certificate.",
+        "kn-IN": "ಹೊಸ ಡಿಜಿಟಲ್ ಪತ್ರವಾದರೆ RD ಸಂಖ್ಯೆ ಸ್ಪಷ್ಟವಾಗಿರಲಿ.",
+        "hi-IN": "डिजिटल पत्र हो तो RD नंबर साफ़ दिखना चाहिए।"
+      },
+      "acceptedTypes": [
+        "application/pdf",
+        "image/jpeg"
+      ],
+      "maxSizeLabel": "1 MB"
+    }
+  },
+  {
+    "id": "caste-cert-cc-ration",
+    "service_id": "caste-cert",
+    "scheme_id": null,
+    "sort_order": 4,
+    "name_i18n": {
+      "en-IN": "Ration Card / Address Proof",
+      "kn-IN": "ರೇಷನ್ ಕಾರ್ಡ್ / ವಿಳಾಸ ದಾಖಲೆ",
+      "hi-IN": "राशन कार्ड / पता प्रमाण"
+    },
+    "plain_name_i18n": {
+      "en-IN": "Family Ration Card or home electricity bill",
+      "kn-IN": "ಕುಟುಂಬ ರೇಷನ್ ಕಾರ್ಡ್ ಅಥವಾ ವಿದ್ಯುತ್ ಬಿಲ್",
+      "hi-IN": "परिवार का राशन कार्ड या बिजली बिल"
+    },
+    "description_i18n": {
+      "en-IN": "Confirms taluk jurisdiction.",
+      "kn-IN": "ತಾಲೂಕು ವ್ಯಾಪ್ತಿ ದೃಢೀಕರಿಸುತ್ತದೆ.",
+      "hi-IN": "तहसील क्षेत्राधिकार की पुष्टि करता है।"
+    },
+    "where_to_get_i18n": {
+      "en-IN": "ahara.kar.nic.in",
+      "kn-IN": "ahara.kar.nic.in",
+      "hi-IN": "ahara.kar.nic.in"
+    },
+    "fee_hint_i18n": {
+      "en-IN": "Free",
+      "kn-IN": "ಉಚಿತ",
+      "hi-IN": "निःशुल्क"
+    },
+    "category": "address",
+    "required": true,
+    "original_needed": false,
+    "client_spec_json": {
+      "format": "PDF / JPEG",
+      "maxSizeKB": 1024,
+      "dimensions": null,
+      "tip": {
+        "en-IN": "Keep file clear and under 1 MB.",
+        "kn-IN": "ಫೈಲ್ ಸ್ಪಷ್ಟವಾಗಿ 1 MB ಒಳಗಿರಲಿ.",
+        "hi-IN": "फ़ाइल साफ़ और 1 MB से छोटी रखें।"
+      },
+      "acceptedTypes": [
+        "application/pdf",
+        "image/jpeg"
+      ],
+      "maxSizeLabel": "1 MB"
+    }
+  },
+  {
+    "id": "driving-license-dl-aadhaar",
+    "service_id": "driving-license",
+    "scheme_id": null,
+    "sort_order": 1,
+    "name_i18n": {
+      "en-IN": "Aadhaar Card (for Faceless LL)",
+      "kn-IN": "ಆಧಾರ್ ಕಾರ್ಡ್ (ಆನ್‌ಲೈನ್ LL ಗೆ)",
+      "hi-IN": "आधार कार्ड (ऑनलाइन LL हेतु)"
+    },
+    "plain_name_i18n": {
+      "en-IN": "Aadhaar linked to mobile (serves as age & address proof)",
+      "kn-IN": "ಮೊಬೈಲ್ ಲಿಂಕ್ ಇರುವ ಆಧಾರ್ ಕಾರ್ಡ್",
+      "hi-IN": "मोबाइल लिंक आधार कार्ड"
+    },
+    "description_i18n": {
+      "en-IN": "Enables Aadhaar-authenticated contactless Learner’s License exam at home.",
+      "kn-IN": "ಮನೆಯಿಂದಲೇ ಆನ್‌ಲೈನ್ LL ಪರೀಕ್ಷೆ ಬರೆಯಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ.",
+      "hi-IN": "घर बैठे LL परीक्षा देने में काम आता है।"
+    },
+    "where_to_get_i18n": {
+      "en-IN": "myaadhaar.uidai.gov.in",
+      "kn-IN": "myaadhaar.uidai.gov.in",
+      "hi-IN": "myaadhaar.uidai.gov.in"
+    },
+    "fee_hint_i18n": {
+      "en-IN": "Free",
+      "kn-IN": "ಉಚಿತ",
+      "hi-IN": "निःशुल्क"
+    },
+    "category": "identity",
+    "required": true,
+    "original_needed": true,
+    "client_spec_json": {
+      "format": "PDF / JPEG",
+      "maxSizeKB": 500,
+      "dimensions": null,
+      "tip": {
+        "en-IN": "Parivahan caps document uploads at 500 KB — compress cleanly first.",
+        "kn-IN": "Parivahan ನಲ್ಲಿ ದಾಖಲೆ ಗಾತ್ರ 500 KB ಒಳಗಿರಬೇಕು.",
+        "hi-IN": "Parivahan पोर्टल की सीमा 500 KB है — पहले छोटा कर लें।"
+      },
+      "acceptedTypes": [
+        "application/pdf",
+        "image/jpeg"
+      ],
+      "maxSizeLabel": "500 KB"
+    }
+  },
+  {
+    "id": "driving-license-dl-age",
+    "service_id": "driving-license",
+    "scheme_id": null,
+    "sort_order": 2,
+    "name_i18n": {
+      "en-IN": "Age Proof (SSLC / Birth Cert / Passport)",
+      "kn-IN": "ವಯಸ್ಸಿನ ದಾಖಲೆ (SSLC / ಜನನ ಪತ್ರ)",
+      "hi-IN": "आयु प्रमाण (10वीं / जन्म पत्र / पासपोर्ट)"
+    },
+    "plain_name_i18n": {
+      "en-IN": "10th marks card, birth certificate, or passport",
+      "kn-IN": "SSLC ಅಂಕಪಟ್ಟಿ, ಜನನ ಪ್ರಮಾಣಪತ್ರ ಅಥವಾ ಪಾಸ್‌ಪೋರ್ಟ್",
+      "hi-IN": "10वीं अंकपत्र, जन्म पत्र या पासपोर्ट"
+    },
+    "description_i18n": {
+      "en-IN": "Backup proof during RTO physical inspection.",
+      "kn-IN": "RTO ಪರಿಶೀಲನೆ ವೇಳೆ ಮೂಲ ದಾಖಲೆ ತೋರಿಸಲು.",
+      "hi-IN": "RTO जाँच के दौरान दिखाने हेतु।"
+    },
+    "where_to_get_i18n": {
+      "en-IN": "DigiLocker / School",
+      "kn-IN": "ಡಿಜಿಲಾಕರ್ / ಶಾಲೆ",
+      "hi-IN": "डिजिलॉकर / स्कूल"
+    },
+    "fee_hint_i18n": {
+      "en-IN": "Free",
+      "kn-IN": "ಉಚಿತ",
+      "hi-IN": "निःशुल्क"
+    },
+    "category": "age",
+    "required": true,
+    "original_needed": true,
+    "client_spec_json": {
+      "format": "PDF / JPEG",
+      "maxSizeKB": 500,
+      "dimensions": null,
+      "tip": {
+        "en-IN": "Keep file strictly ≤ 500 KB.",
+        "kn-IN": "ಫೈಲ್ 500 KB ಒಳಗಿರಲಿ.",
+        "hi-IN": "फ़ाइल 500 KB के भीतर रखें।"
+      },
+      "acceptedTypes": [
+        "application/pdf",
+        "image/jpeg"
+      ],
+      "maxSizeLabel": "500 KB"
+    }
+  },
+  {
+    "id": "driving-license-dl-photo",
+    "service_id": "driving-license",
+    "scheme_id": null,
+    "sort_order": 3,
+    "name_i18n": {
+      "en-IN": "Photo & Signature (JPEG)",
+      "kn-IN": "ಫೋಟೋ ಮತ್ತು ಸಹಿ (JPEG)",
+      "hi-IN": "फ़ोटो व हस्ताक्षर (JPEG)"
+    },
+    "plain_name_i18n": {
+      "en-IN": "Small passport photo & black-ink signature image",
+      "kn-IN": "ಸಣ್ಣ ಪಾಸ್‌ಪೋರ್ಟ್ ಫೋಟೋ ಮತ್ತು ಸಹಿ ಚಿತ್ರ",
+      "hi-IN": "छोटा पासपोर्ट फ़ोटो और साइन इमेज"
+    },
+    "description_i18n": {
+      "en-IN": "Required when Aadhaar photo isn’t auto-fetched on Sarathi.",
+      "kn-IN": "ಸಾರಥಿಯಲ್ಲಿ ಫೋಟೋ ಸ್ವಯಂ ಬರದಿದ್ದಾಗ ಅಪ್‌ಲೋಡ್ ಮಾಡಬೇಕು.",
+      "hi-IN": "सारथी पर फ़ोटो अपने-आप न आने पर अपलोड करनी होती है।"
+    },
+    "where_to_get_i18n": {
+      "en-IN": "Phone camera / Studio",
+      "kn-IN": "ಫೋನ್ ಕ್ಯಾಮೆರಾ / ಸ್ಟುಡಿಯೋ",
+      "hi-IN": "फ़ोन कैमरा / स्टूडियो"
+    },
+    "fee_hint_i18n": {
+      "en-IN": "₹0–₹50",
+      "kn-IN": "₹0–₹50",
+      "hi-IN": "₹0–₹50"
+    },
+    "category": "photo",
+    "required": false,
+    "original_needed": false,
+    "client_spec_json": {
+      "format": "JPEG",
+      "maxSizeKB": 20,
+      "dimensions": "140 × 180 px",
+      "tip": {
+        "en-IN": "Sarathi enforces ultra-small 20 KB JPEG for photos/signatures!",
+        "kn-IN": "ಸಾರಥಿ ಫೋಟೋ/ಸಹಿಗೆ ಕಟ್ಟುನಿಟ್ಟಾಗಿ 20 KB ಮಿತಿ ಇಡುತ್ತದೆ!",
+        "hi-IN": "सारथी फ़ोटो व साइन के लिए 20 KB की सख़्त सीमा रखता है।"
+      },
+      "acceptedTypes": [
+        "image/jpeg"
+      ],
+      "maxSizeLabel": "20 KB"
+    }
+  },
+  {
+    "id": "driving-license-dl-form1a",
+    "service_id": "driving-license",
+    "scheme_id": null,
+    "sort_order": 4,
+    "name_i18n": {
+      "en-IN": "Form 1A Medical Certificate (if 40+ yrs)",
+      "kn-IN": "ಫಾರ್ಮ್ 1A ವೈದ್ಯಕೀಯ ಪತ್ರ (40+ ವಯಸ್ಸು)",
+      "hi-IN": "फ़ॉर्म 1A मेडिकल प्रमाण पत्र (40+ वर्ष)"
+    },
+    "plain_name_i18n": {
+      "en-IN": "Doctor eyesight/fitness certificate (only if aged 40+ or commercial)",
+      "kn-IN": "40+ ವಯಸ್ಕರಿಗೆ ಮಾತ್ರ ವೈದ್ಯರ ದೃಷ್ಟಿ/ಆರೋಗ್ಯ ಪತ್ರ",
+      "hi-IN": "केवल 40 वर्ष से अधिक उम्र होने पर डॉक्टर का फ़िटनेस पत्र"
+    },
+    "description_i18n": {
+      "en-IN": "Printed from Sarathi portal and signed/stamped by a registered MBBS doctor.",
+      "kn-IN": "ಸಾರಥಿಯಿಂದ ಪ್ರಿಂಟ್ ಮಾಡಿ ನೋಂದಾಯಿತ MBBS ವೈದ್ಯರಿಂದ ಸಹಿ ಪಡೆಯಿರಿ.",
+      "hi-IN": "सारथी से प्रिंट कर MBBS डॉक्टर से हस्ताक्षरित करवाएँ।"
+    },
+    "where_to_get_i18n": {
+      "en-IN": "Govt Hospital / Registered MBBS clinic",
+      "kn-IN": "ಸರ್ಕಾರಿ ಆಸ್ಪತ್ರೆ / MBBS ಕ್ಲಿನಿಕ್",
+      "hi-IN": "सरकारी अस्पताल / MBBS क्लिनिक"
+    },
+    "fee_hint_i18n": {
+      "en-IN": "₹100–₹200 clinic fee",
+      "kn-IN": "₹100–₹200",
+      "hi-IN": "₹100–₹200"
+    },
+    "category": "supporting",
+    "required": false,
+    "original_needed": true,
+    "client_spec_json": {
+      "format": "PDF / JPEG",
+      "maxSizeKB": 500,
+      "dimensions": null,
+      "tip": {
+        "en-IN": "Verify the doctor includes their Medical Registration Number.",
+        "kn-IN": "ವೈದ್ಯರ ನೋಂದಣಿ ಸಂಖ್ಯೆ ಸ್ಪಷ್ಟವಾಗಿರಬೇಕು.",
+        "hi-IN": "डॉक्टर का रजिस्ट्रेशन नंबर ज़रूर लिखा होना चाहिए।"
+      },
+      "acceptedTypes": [
+        "application/pdf",
+        "image/jpeg"
+      ],
+      "maxSizeLabel": "500 KB"
+    }
+  },
+  {
+    "id": "voter-id-vid-photo",
+    "service_id": "voter-id",
+    "scheme_id": null,
+    "sort_order": 1,
+    "name_i18n": {
+      "en-IN": "Passport Photo (Colour)",
+      "kn-IN": "ಬಣ್ಣದ ಪಾಸ್‌ಪೋರ್ಟ್ ಫೋಟೋ",
+      "hi-IN": "रंगीन पासपोर्ट फ़ोटो"
+    },
+    "plain_name_i18n": {
+      "en-IN": "Recent front-facing photo against light wall",
+      "kn-IN": "ತಿಳಿ ಹಿನ್ನೆಲೆಯ ಇತ್ತೀಚಿನ ಮುಖದ ಫೋಟೋ",
+      "hi-IN": "हल्की दीवार के सामने सीधी फ़ोटो"
+    },
+    "description_i18n": {
+      "en-IN": "Printed directly on the EPIC card.",
+      "kn-IN": "EPIC ಕಾರ್ಡ್‌ನಲ್ಲಿ ಮುದ್ರಣವಾಗುತ್ತದೆ.",
+      "hi-IN": "EPIC कार्ड पर छपती है।"
+    },
+    "where_to_get_i18n": {
+      "en-IN": "Phone camera / studio",
+      "kn-IN": "ಫೋನ್ ಕ್ಯಾಮೆರಾ / ಸ್ಟುಡಿಯೋ",
+      "hi-IN": "फ़ोन कैमरा / स्टूडियो"
+    },
+    "fee_hint_i18n": {
+      "en-IN": "Free",
+      "kn-IN": "ಉಚಿತ",
+      "hi-IN": "निःशुल्क"
+    },
+    "category": "photo",
+    "required": true,
+    "original_needed": false,
+    "client_spec_json": {
+      "format": "JPEG / PNG",
+      "maxSizeKB": 2048,
+      "dimensions": "200 × 230 px",
+      "tip": {
+        "en-IN": "Keep eyes open, no sunglasses or heavy shadows.",
+        "kn-IN": "ಕನ್ನಡಕ/ನೆರಳು ಇಲ್ಲದೆ ಸ್ಪಷ್ಟ ಫೋಟೋ ಇರಲಿ.",
+        "hi-IN": "चश्मा या गहरी परछाई न हो।"
+      },
+      "acceptedTypes": [
+        "image/jpeg",
+        "image/png"
+      ],
+      "maxSizeLabel": "2 MB"
+    }
+  },
+  {
+    "id": "voter-id-vid-address",
+    "service_id": "voter-id",
+    "scheme_id": null,
+    "sort_order": 2,
+    "name_i18n": {
+      "en-IN": "Proof of Residence",
+      "kn-IN": "ವಾಸಸ್ಥಳದ ದಾಖಲೆ",
+      "hi-IN": "निवास प्रमाण"
+    },
+    "plain_name_i18n": {
+      "en-IN": "Aadhaar, utility bill, bank passbook, or rent agreement",
+      "kn-IN": "ಆಧಾರ್, ವಿದ್ಯುತ್ ಬಿಲ್, ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್ ಅಥವಾ ಬಾಡಿಗೆ ಕರಾರು",
+      "hi-IN": "आधार, बिजली बिल, बैंक पासबुक या किराया अनुबंध"
+    },
+    "description_i18n": {
+      "en-IN": "Verifies assembly constituency address for BLO visit.",
+      "kn-IN": "BLO ಪರಿಶೀಲನೆಗೆ ಮತಕ್ಷೇತ್ರ ವಿಳಾಸ ದೃಢೀಕರಿಸುತ್ತದೆ.",
+      "hi-IN": "BLO जाँच हेतु क्षेत्र पते की पुष्टि करता है।"
+    },
+    "where_to_get_i18n": {
+      "en-IN": "UIDAI / BESCOM / Bank",
+      "kn-IN": "UIDAI / BESCOM / ಬ್ಯಾಂಕ್",
+      "hi-IN": "UIDAI / बिजली / बैंक"
+    },
+    "fee_hint_i18n": {
+      "en-IN": "Free",
+      "kn-IN": "ಉಚಿತ",
+      "hi-IN": "निःशुल्क"
+    },
+    "category": "address",
+    "required": true,
+    "original_needed": false,
+    "client_spec_json": {
+      "format": "PDF / JPEG / PNG",
+      "maxSizeKB": 2048,
+      "dimensions": null,
+      "tip": {
+        "en-IN": "Include clear PIN code on the document.",
+        "kn-IN": "ದಾಖಲೆಯಲ್ಲಿ ಪಿನ್ ಕೋಡ್ ಸ್ಪಷ್ಟವಾಗಿ ಕಾಣಬೇಕು.",
+        "hi-IN": "दस्तावेज़ में पिन कोड साफ़ दिखना चाहिए।"
+      },
+      "acceptedTypes": [
+        "application/pdf",
+        "image/jpeg",
+        "image/png"
+      ],
+      "maxSizeLabel": "2 MB"
+    }
+  },
+  {
+    "id": "voter-id-vid-age",
+    "service_id": "voter-id",
+    "scheme_id": null,
+    "sort_order": 3,
+    "name_i18n": {
+      "en-IN": "Proof of Age (Form 6)",
+      "kn-IN": "ವಯಸ್ಸಿನ ದಾಖಲೆ (ಫಾರ್ಮ್ 6)",
+      "hi-IN": "आयु प्रमाण (फ़ॉर्म 6)"
+    },
+    "plain_name_i18n": {
+      "en-IN": "Birth certificate, SSLC, Aadhaar, or PAN",
+      "kn-IN": "ಜನನ ಪ್ರಮಾಣಪತ್ರ, SSLC, ಆಧಾರ್ ಅಥವಾ ಪ್ಯಾನ್",
+      "hi-IN": "जन्म पत्र, 10वीं अंकपत्र, आधार या पैन"
+    },
+    "description_i18n": {
+      "en-IN": "Confirms age ≥ 18 for first-time electors.",
+      "kn-IN": "ಮೊದಲ ಬಾರಿ ಮತದಾರರಿಗೆ 18+ ವಯಸ್ಸು ದೃಢೀಕರಿಸುತ್ತದೆ.",
+      "hi-IN": "नए मतदाताओं की 18+ उम्र सत्यापित करता है।"
+    },
+    "where_to_get_i18n": {
+      "en-IN": "DigiLocker / School",
+      "kn-IN": "ಡಿಜಿಲಾಕರ್ / ಶಾಲೆ",
+      "hi-IN": "डिजिलॉकर / स्कूल"
+    },
+    "fee_hint_i18n": {
+      "en-IN": "Free",
+      "kn-IN": "ಉಚಿತ",
+      "hi-IN": "निःशुल्क"
+    },
+    "category": "age",
+    "required": true,
+    "original_needed": false,
+    "client_spec_json": {
+      "format": "PDF / JPEG / PNG",
+      "maxSizeKB": 2048,
+      "dimensions": null,
+      "tip": {
+        "en-IN": "If age is 21+, age declaration is accepted smoothly.",
+        "kn-IN": "21+ ವಯಸ್ಸಾಗಿದ್ದರೆ ಸ್ವಯಂ-ಘೋಷಣೆಯೂ ಸ್ವೀಕರಿಸಲ್ಪಡುತ್ತದೆ.",
+        "hi-IN": "21+ उम्र होने पर स्व-घोषणा भी मान्य है।"
+      },
+      "acceptedTypes": [
+        "application/pdf",
+        "image/jpeg",
+        "image/png"
+      ],
+      "maxSizeLabel": "2 MB"
+    }
+  },
+  {
+    "id": "scholarship-aadhaar",
+    "service_id": "scholarship",
+    "scheme_id": null,
+    "sort_order": 1,
+    "name_i18n": {
+      "en-IN": "Student Aadhaar Card (e-KYC)",
+      "kn-IN": "ವಿದ್ಯಾರ್ಥಿ ಆಧಾರ್ ಕಾರ್ಡ್ (e-KYC)",
+      "hi-IN": "छात्र का आधार कार्ड (e-KYC)"
+    },
+    "plain_name_i18n": {
+      "en-IN": "Your Aadhaar with spelling matching college records",
+      "kn-IN": "ಕಾಲೇಜು ದಾಖಲೆಗೆ ಹೊಂದುವ ನಿಮ್ಮ ಆಧಾರ್",
+      "hi-IN": "कॉलेज रिकॉर्ड से मेल खाने वाला आधार"
+    },
+    "description_i18n": {
+      "en-IN": "Used for mandatory Kutumba/Aadhaar e-KYC inside SSP.",
+      "kn-IN": "SSP ಯಲ್ಲಿ ಕುಟುಂಬ/ಆಧಾರ್ e-KYC ಗೆ ಬಳಸಲಾಗುತ್ತದೆ.",
+      "hi-IN": "SSP में अनिवार्य परिवार/आधार e-KYC हेतु।"
+    },
+    "where_to_get_i18n": {
+      "en-IN": "myaadhaar.uidai.gov.in",
+      "kn-IN": "myaadhaar.uidai.gov.in",
+      "hi-IN": "myaadhaar.uidai.gov.in"
+    },
+    "fee_hint_i18n": {
+      "en-IN": "Free",
+      "kn-IN": "ಉಚಿತ",
+      "hi-IN": "निःशुल्क"
+    },
+    "category": "identity",
+    "required": true,
+    "original_needed": false,
+    "client_spec_json": {
+      "format": "PDF / JPEG",
+      "maxSizeKB": 500,
+      "dimensions": null,
+      "tip": {
+        "en-IN": "If your name differs even by one initial from SSLC, SSP e-KYC fails.",
+        "kn-IN": "SSLC ಮತ್ತು ಆಧಾರ್ ಹೆಸರಿನಲ್ಲಿ ಒಂದಕ್ಷರ ವ್ಯತ್ಯಾಸವಿದ್ದರೂ e-KYC ವಿಫಲವಾಗುತ್ತದೆ.",
+        "hi-IN": "10वीं मार्कशीट और आधार नाम में एक अक्षर का अंतर भी e-KYC रोक सकता है।"
+      },
+      "acceptedTypes": [
+        "application/pdf",
+        "image/jpeg"
+      ],
+      "maxSizeLabel": "500 KB"
+    },
+    "draftNotes": "Namespaced from prototype id 'aadhaar' to enforce global required_documents.id PK uniqueness."
+  },
+  {
+    "id": "scholarship-income-cert",
+    "service_id": "scholarship",
+    "scheme_id": null,
+    "sort_order": 2,
+    "name_i18n": {
+      "en-IN": "Income Certificate (RD Number)",
+      "kn-IN": "ಆದಾಯ ಪ್ರಮಾಣಪತ್ರ (RD ಸಂಖ್ಯೆ)",
+      "hi-IN": "आय प्रमाण पत्र (RD नंबर)"
+    },
+    "plain_name_i18n": {
+      "en-IN": "Valid Karnataka Income Certificate with RD number",
+      "kn-IN": "RD ಸಂಖ್ಯೆ ಇರುವ ಮಾನ್ಯ ಆದಾಯ ಪ್ರಮಾಣಪತ್ರ",
+      "hi-IN": "RD नंबर वाला वैध आय प्रमाण पत्र"
+    },
+    "description_i18n": {
+      "en-IN": "Enter the exact 15-character RD number; SSP auto-fetches from Nadakacheri.",
+      "kn-IN": "15 ಅಕ್ಷರಗಳ RD ಸಂಖ್ಯೆ ನಮೂದಿಸಿ; SSP ನಾಡಕಚೇರಿಯಿಂದ ತಾನೇ ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ.",
+      "hi-IN": "सही RD नंबर दर्ज करें; SSP नाडकाचेरी से सीधे सत्यापित करता है।"
+    },
+    "where_to_get_i18n": {
+      "en-IN": "Nadakacheri Karnataka",
+      "kn-IN": "ನಾಡಕಚೇರಿ ಕರ್ನಾಟಕ",
+      "hi-IN": "नाडकाचेरी कर्नाटक"
+    },
+    "fee_hint_i18n": {
+      "en-IN": "₹40 official Nadakacheri service charge",
+      "kn-IN": "₹40 ಅಧಿಕೃತ ನಾಡಕಚೇರಿ ಸೇವಾ ಶುಲ್ಕ",
+      "hi-IN": "₹40 सरकारी नाडकाचेरी सेवा शुल्क"
+    },
+    "category": "income",
+    "required": true,
+    "original_needed": false,
+    "client_spec_json": {
+      "format": "PDF",
+      "maxSizeKB": 500,
+      "dimensions": null,
+      "tip": {
+        "en-IN": "Do NOT wait until the last week — Income Certificates take up to 21 days.",
+        "kn-IN": "ಕೊನೆಯ ವಾರದವರೆಗೆ ಕಾಯಬೇಡಿ — ಆದಾಯ ಪತ್ರ ಬರಲು 21 ದಿನ ಬೇಕಾಗಬಹುದು.",
+        "hi-IN": "आख़िरी सप्ताह तक न रुकें — आय प्रमाण पत्र बनने में 21 दिन लग सकते हैं।"
+      },
+      "acceptedTypes": [
+        "application/pdf",
+        "image/jpeg"
+      ],
+      "maxSizeLabel": "500 KB"
+    },
+    "draftNotes": "Dropped prototype-only sampleExpiry. Updated 2026-12-27: fee_hint_i18n aligned from ₹15–₹25 to ₹40 official Nadakacheri service charge (ServicesTableData row #16). Do not extrapolate to Grama One / Bangalore One / Karnataka One. kn-IN/hi-IN require human bilingual review."
+  },
+  {
+    "id": "scholarship-sslc-marks",
+    "service_id": "scholarship",
+    "scheme_id": null,
+    "sort_order": 3,
+    "name_i18n": {
+      "en-IN": "SSLC / Previous Year Marks Card",
+      "kn-IN": "SSLC / ಹಿಂದಿನ ವರ್ಷದ ಅಂಕಪಟ್ಟಿ",
+      "hi-IN": "10वीं / पिछले वर्ष का अंकपत्र"
+    },
+    "plain_name_i18n": {
+      "en-IN": "10th board registration number & latest semester marks sheet",
+      "kn-IN": "SSLC ನೋಂದಣಿ ಸಂಖ್ಯೆ ಮತ್ತು ಇತ್ತೀಚಿನ ಅಂಕಪಟ್ಟಿ",
+      "hi-IN": "10वीं रोल नंबर व ताज़ा मार्कशीट"
+    },
+    "description_i18n": {
+      "en-IN": "Fetches university registration data automatically via UUCMS/e-Governance.",
+      "kn-IN": "UUCMS ಮೂಲಕ ಕಾಲೇಜು ನೋಂದಣಿ ವಿವರಗಳನ್ನು ತೆಗೆದುಕೊಳ್ಳಲು.",
+      "hi-IN": "UUCMS से कॉलेज रिकॉर्ड स्वचालित जाँचने के लिए।"
+    },
+    "where_to_get_i18n": {
+      "en-IN": "DigiLocker / College portal",
+      "kn-IN": "ಡಿಜಿಲಾಕರ್ / ಕಾಲೇಜು ಪೋರ್ಟಲ್",
+      "hi-IN": "डिजिलॉकर / कॉलेज पोर्टल"
+    },
+    "fee_hint_i18n": {
+      "en-IN": "Free",
+      "kn-IN": "ಉಚಿತ",
+      "hi-IN": "निःशुल्क"
+    },
+    "category": "supporting",
+    "required": true,
+    "original_needed": false,
+    "client_spec_json": {
+      "format": "PDF",
+      "maxSizeKB": 500,
+      "dimensions": null,
+      "tip": {
+        "en-IN": "Compress PDF cleanly under 500 KB before uploading.",
+        "kn-IN": "ಅಪ್‌ಲೋಡ್ ಮುನ್ನ PDF 500 KB ಒಳಗಿರಲಿ.",
+        "hi-IN": "अपलोड से पहले PDF 500 KB से छोटी रखें।"
+      },
+      "acceptedTypes": [
+        "application/pdf",
+        "image/jpeg"
+      ],
+      "maxSizeLabel": "500 KB"
+    }
+  },
+  {
+    "id": "scholarship-bank-passbook",
+    "service_id": "scholarship",
+    "scheme_id": null,
+    "sort_order": 4,
+    "name_i18n": {
+      "en-IN": "Aadhaar-Seeded Bank Passbook",
+      "kn-IN": "ಆಧಾರ್-ಲಿಂಕ್ ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್",
+      "hi-IN": "आधार-लिंक बैंक पासबुक"
+    },
+    "plain_name_i18n": {
+      "en-IN": "Student’s own bank account front page (NPCI active)",
+      "kn-IN": "ವಿದ್ಯಾರ್ಥಿಯ ಸ್ವಂತ ಬ್ಯಾಂಕ್ ಖಾತೆ ಮುಖಪುಟ",
+      "hi-IN": "छात्र के अपने बैंक खाते का पहला पन्ना"
+    },
+    "description_i18n": {
+      "en-IN": "Must be NPCI-mapped for DBT scholarship transfer.",
+      "kn-IN": "DBT ಹಣ ಜಮೆಯಾಗಲು NPCI ಮ್ಯಾಪಿಂಗ್ ಆಗಿರಬೇಕು.",
+      "hi-IN": "DBT छात्रवृत्ति के लिए NPCI मैपिंग ज़रूरी है।"
+    },
+    "where_to_get_i18n": {
+      "en-IN": "Bank branch / NPCI status check",
+      "kn-IN": "ಬ್ಯಾಂಕ್ ಶಾಖೆ",
+      "hi-IN": "बैंक शाखा"
+    },
+    "fee_hint_i18n": {
+      "en-IN": "Free",
+      "kn-IN": "ಉಚಿತ",
+      "hi-IN": "निःशुल्क"
+    },
+    "category": "supporting",
+    "required": true,
+    "original_needed": false,
+    "client_spec_json": {
+      "format": "PDF / JPEG",
+      "maxSizeKB": 500,
+      "dimensions": null,
+      "tip": {
+        "en-IN": "IFSC code and account number must be crisp and uncropped.",
+        "kn-IN": "IFSC ಕೋಡ್ ಮತ್ತು ಖಾತೆ ಸಂಖ್ಯೆ ಸ್ಪಷ್ಟವಾಗಿ ಕಾಣಬೇಕು.",
+        "hi-IN": "IFSC कोड और खाता संख्या पूरी दिखनी चाहिए।"
+      },
+      "acceptedTypes": [
+        "application/pdf",
+        "image/jpeg"
+      ],
+      "maxSizeLabel": "500 KB"
+    }
+  },
+  {
+    "id": "scholarship-college-bonafide",
+    "service_id": "scholarship",
+    "scheme_id": null,
+    "sort_order": 5,
+    "name_i18n": {
+      "en-IN": "College Fee Receipt / Study Certificate",
+      "kn-IN": "ಕಾಲೇಜು ಶುಲ್ಕ ರಸೀದಿ / ವ್ಯಾಸಂಗ ಪತ್ರ",
+      "hi-IN": "कॉलेज फ़ीस रसीद / अध्ययन प्रमाण"
+    },
+    "plain_name_i18n": {
+      "en-IN": "Current year paid fee receipt stamped by college",
+      "kn-IN": "ಕಾಲೇಜು ಸ್ಟ್ಯಾಂಪ್ ಇರುವ ಪ್ರಸಕ್ತ ವರ್ಷದ ಶುಲ್ಕ ರಸೀದಿ",
+      "hi-IN": "कॉलेज मुहर वाली चालू वर्ष की फ़ीस रसीद"
+    },
+    "description_i18n": {
+      "en-IN": "Verified by your College Nodal Officer before final sanction.",
+      "kn-IN": "ಅಂತಿಮ ಮಂಜೂರಾತಿಗೆ ಕಾಲೇಜು ನೋಡಲ್ ಅಧಿಕಾರಿ ದೃಢೀಕರಿಸುತ್ತಾರೆ.",
+      "hi-IN": "अंतिम मंज़ूरी से पहले कॉलेज नोडल अधिकारी इसकी जाँच करते हैं।"
+    },
+    "where_to_get_i18n": {
+      "en-IN": "College Accounts Office",
+      "kn-IN": "ಕಾಲೇಜು ಲೆಕ್ಕಪತ್ರ ವಿಭಾಗ",
+      "hi-IN": "कॉलेज लेखा कार्यालय"
+    },
+    "fee_hint_i18n": {
+      "en-IN": "Already issued",
+      "kn-IN": "ಈಗಾಗಲೇ ಇದೆ",
+      "hi-IN": "पहले से उपलब्ध"
+    },
+    "category": "supporting",
+    "required": true,
+    "original_needed": true,
+    "client_spec_json": {
+      "format": "PDF",
+      "maxSizeKB": 500,
+      "dimensions": null,
+      "tip": {
+        "en-IN": "Double-check your college has verified your admission inside UUCMS.",
+        "kn-IN": "UUCMS ನಲ್ಲಿ ನಿಮ್ಮ ಪ್ರವೇಶಾತಿ ದೃಢೀಕರಣ ಆಗಿದೆಯೇ ನೋಡಿ.",
+        "hi-IN": "कॉलेज ने UUCMS पर आपका एडमिशन सत्यापित किया हो।"
+      },
+      "acceptedTypes": [
+        "application/pdf",
+        "image/jpeg"
+      ],
+      "maxSizeLabel": "500 KB"
+    }
+  },
+  {
+    "id": "gruha-lakshmi-ration-card-bpl-apl-antyodaya",
+    "service_id": null,
+    "scheme_id": "gruha-lakshmi",
+    "sort_order": 1,
+    "name_i18n": {
+      "en-IN": "Ration Card (BPL / APL / Antyodaya)",
+      "kn-IN": "ರೇಷನ್ ಕಾರ್ಡ್ (BPL / APL / ಅಂತ್ಯೋದಯ)",
+      "hi-IN": "राशन कार्ड (BPL / APL / अंत्योदय)"
+    },
+    "plain_name_i18n": null,
+    "description_i18n": null,
+    "where_to_get_i18n": null,
+    "fee_hint_i18n": null,
+    "category": null,
+    "required": true,
+    "original_needed": false,
+    "client_spec_json": null,
+    "draftNotes": "Scheme requiredDocNames draft input; human reviewer must confirm category, requiredness, original_needed, and official wording."
+  },
+  {
+    "id": "gruha-lakshmi-aadhaar-card-linked-to-bank-and-mobile",
+    "service_id": null,
+    "scheme_id": "gruha-lakshmi",
+    "sort_order": 2,
+    "name_i18n": {
+      "en-IN": "Aadhaar Card (linked to bank & mobile)",
+      "kn-IN": "ಆಧಾರ್ ಕಾರ್ಡ್ (ಬ್ಯಾಂಕ್ & ಮೊಬೈಲ್ ಲಿಂಕ್)",
+      "hi-IN": "आधार कार्ड (बैंक व मोबाइल से लिंक)"
+    },
+    "plain_name_i18n": null,
+    "description_i18n": null,
+    "where_to_get_i18n": null,
+    "fee_hint_i18n": null,
+    "category": null,
+    "required": true,
+    "original_needed": false,
+    "client_spec_json": null,
+    "draftNotes": "Scheme requiredDocNames draft input; human reviewer must confirm category, requiredness, original_needed, and official wording."
+  },
+  {
+    "id": "gruha-lakshmi-husband-s-aadhaar-if-married",
+    "service_id": null,
+    "scheme_id": "gruha-lakshmi",
+    "sort_order": 3,
+    "name_i18n": {
+      "en-IN": "Husband’s Aadhaar (if married)",
+      "kn-IN": "ಪತಿಯ ಆಧಾರ್ (ವಿವಾಹಿತರಾಗಿದ್ದರೆ)",
+      "hi-IN": "पति का आधार (विवाहित होने पर)"
+    },
+    "plain_name_i18n": null,
+    "description_i18n": null,
+    "where_to_get_i18n": null,
+    "fee_hint_i18n": null,
+    "category": null,
+    "required": true,
+    "original_needed": false,
+    "client_spec_json": null,
+    "draftNotes": "Scheme requiredDocNames draft input; human reviewer must confirm category, requiredness, original_needed, and official wording."
+  },
+  {
+    "id": "gruha-jyothi-aadhaar-card-e-kyc",
+    "service_id": null,
+    "scheme_id": "gruha-jyothi",
+    "sort_order": 1,
+    "name_i18n": {
+      "en-IN": "Aadhaar Card (e-KYC)",
+      "kn-IN": "ಆಧಾರ್ ಕಾರ್ಡ್ (ಇ-ಕೆವೈಸಿ)",
+      "hi-IN": "आधार कार्ड (e-KYC)"
+    },
+    "plain_name_i18n": null,
+    "description_i18n": null,
+    "where_to_get_i18n": null,
+    "fee_hint_i18n": null,
+    "category": null,
+    "required": true,
+    "original_needed": false,
+    "client_spec_json": null,
+    "draftNotes": "Scheme requiredDocNames draft input; human reviewer must confirm category, requiredness, original_needed, and official wording."
+  },
+  {
+    "id": "gruha-jyothi-bescom-escom-consumer-account-id",
+    "service_id": null,
+    "scheme_id": "gruha-jyothi",
+    "sort_order": 2,
+    "name_i18n": {
+      "en-IN": "BESCOM / ESCOM Consumer Account ID",
+      "kn-IN": "ವಿದ್ಯುತ್ ಗ್ರಾಹಕರ ಖಾತೆ ಸಂಖ್ಯೆ",
+      "hi-IN": "बिजली उपभोक्ता खाता संख्या"
+    },
+    "plain_name_i18n": null,
+    "description_i18n": null,
+    "where_to_get_i18n": null,
+    "fee_hint_i18n": null,
+    "category": null,
+    "required": true,
+    "original_needed": false,
+    "client_spec_json": null,
+    "draftNotes": "Scheme requiredDocNames draft input; human reviewer must confirm category, requiredness, original_needed, and official wording."
+  },
+  {
+    "id": "gruha-jyothi-rental-agreement-if-tenant",
+    "service_id": null,
+    "scheme_id": "gruha-jyothi",
+    "sort_order": 3,
+    "name_i18n": {
+      "en-IN": "Rental agreement (if tenant)",
+      "kn-IN": "ಬಾಡಿಗೆ ಕರಾರು (ಬಾಡಿಗೆದಾರರಿಗೆ)",
+      "hi-IN": "किराया अनुबंध (किराएदारों के लिए)"
+    },
+    "plain_name_i18n": null,
+    "description_i18n": null,
+    "where_to_get_i18n": null,
+    "fee_hint_i18n": null,
+    "category": null,
+    "required": true,
+    "original_needed": false,
+    "client_spec_json": null,
+    "draftNotes": "Scheme requiredDocNames draft input; human reviewer must confirm category, requiredness, original_needed, and official wording."
+  },
+  {
+    "id": "shakti-free-bus-aadhaar-voter-id-dl-with-karnataka-address",
+    "service_id": null,
+    "scheme_id": "shakti-free-bus",
+    "sort_order": 1,
+    "name_i18n": {
+      "en-IN": "Aadhaar / Voter ID / DL with Karnataka address",
+      "kn-IN": "ಕರ್ನಾಟಕ ವಿಳಾಸವಿರುವ ಆಧಾರ್ / ಮತದಾರರ ಚೀಟಿ / DL",
+      "hi-IN": "कर्नाटक पते वाला आधार / वोटर आईडी / DL"
+    },
+    "plain_name_i18n": null,
+    "description_i18n": null,
+    "where_to_get_i18n": null,
+    "fee_hint_i18n": null,
+    "category": null,
+    "required": true,
+    "original_needed": false,
+    "client_spec_json": null,
+    "draftNotes": "Scheme requiredDocNames draft input; human reviewer must confirm category, requiredness, original_needed, and official wording."
+  },
+  {
+    "id": "yuva-nidhi-aadhaar-card-bank-seeded",
+    "service_id": null,
+    "scheme_id": "yuva-nidhi",
+    "sort_order": 1,
+    "name_i18n": {
+      "en-IN": "Aadhaar Card (bank seeded)",
+      "kn-IN": "ಆಧಾರ್ ಕಾರ್ಡ್ (ಬ್ಯಾಂಕ್ ಲಿಂಕ್)",
+      "hi-IN": "आधार कार्ड (बैंक से लिंक)"
+    },
+    "plain_name_i18n": null,
+    "description_i18n": null,
+    "where_to_get_i18n": null,
+    "fee_hint_i18n": null,
+    "category": null,
+    "required": true,
+    "original_needed": false,
+    "client_spec_json": null,
+    "draftNotes": "Scheme requiredDocNames draft input; human reviewer must confirm category, requiredness, original_needed, and official wording."
+  },
+  {
+    "id": "yuva-nidhi-degree-diploma-marks-card",
+    "service_id": null,
+    "scheme_id": "yuva-nidhi",
+    "sort_order": 2,
+    "name_i18n": {
+      "en-IN": "Degree / Diploma Marks Card",
+      "kn-IN": "ಪದವಿ / ಡಿಪ್ಲೊಮಾ ಅಂಕಪಟ್ಟಿ",
+      "hi-IN": "डिग्री / डिप्लोमा अंकपत्र"
+    },
+    "plain_name_i18n": null,
+    "description_i18n": null,
+    "where_to_get_i18n": null,
+    "fee_hint_i18n": null,
+    "category": null,
+    "required": true,
+    "original_needed": false,
+    "client_spec_json": null,
+    "draftNotes": "Scheme requiredDocNames draft input; human reviewer must confirm category, requiredness, original_needed, and official wording."
+  },
+  {
+    "id": "yuva-nidhi-karnataka-domicile-proof-6-yrs-study",
+    "service_id": null,
+    "scheme_id": "yuva-nidhi",
+    "sort_order": 3,
+    "name_i18n": {
+      "en-IN": "Karnataka Domicile Proof (6+ yrs study)",
+      "kn-IN": "ಕರ್ನಾಟಕ ವಾಸಸ್ಥಳ / ವ್ಯಾಸಂಗ ದೃಢೀಕರಣ",
+      "hi-IN": "कर्नाटक निवास / अध्ययन प्रमाण"
+    },
+    "plain_name_i18n": null,
+    "description_i18n": null,
+    "where_to_get_i18n": null,
+    "fee_hint_i18n": null,
+    "category": null,
+    "required": true,
+    "original_needed": false,
+    "client_spec_json": null,
+    "draftNotes": "Scheme requiredDocNames draft input; human reviewer must confirm category, requiredness, original_needed, and official wording."
+  },
+  {
+    "id": "ssp-postmatric-aadhaar-card-e-kyc",
+    "service_id": null,
+    "scheme_id": "ssp-postmatric",
+    "sort_order": 1,
+    "name_i18n": {
+      "en-IN": "Aadhaar Card (e-KYC)",
+      "kn-IN": "ಆಧಾರ್ ಕಾರ್ಡ್ (ಇ-ಕೆವೈಸಿ)",
+      "hi-IN": "आधार कार्ड (e-KYC)"
+    },
+    "plain_name_i18n": null,
+    "description_i18n": null,
+    "where_to_get_i18n": null,
+    "fee_hint_i18n": null,
+    "category": null,
+    "required": true,
+    "original_needed": false,
+    "client_spec_json": null,
+    "draftNotes": "Scheme requiredDocNames draft input; human reviewer must confirm category, requiredness, original_needed, and official wording."
+  },
+  {
+    "id": "ssp-postmatric-income-certificate-with-rd-number",
+    "service_id": null,
+    "scheme_id": "ssp-postmatric",
+    "sort_order": 2,
+    "name_i18n": {
+      "en-IN": "Income Certificate (with RD Number)",
+      "kn-IN": "ಆದಾಯ ಪ್ರಮಾಣಪತ್ರ (RD ಸಂಖ್ಯೆ)",
+      "hi-IN": "आय प्रमाण पत्र (RD नंबर सहित)"
+    },
+    "plain_name_i18n": null,
+    "description_i18n": null,
+    "where_to_get_i18n": null,
+    "fee_hint_i18n": null,
+    "category": null,
+    "required": true,
+    "original_needed": false,
+    "client_spec_json": null,
+    "draftNotes": "Scheme requiredDocNames draft input; human reviewer must confirm category, requiredness, original_needed, and official wording."
+  },
+  {
+    "id": "ssp-postmatric-caste-certificate-if-applicable",
+    "service_id": null,
+    "scheme_id": "ssp-postmatric",
+    "sort_order": 3,
+    "name_i18n": {
+      "en-IN": "Caste Certificate (if applicable)",
+      "kn-IN": "ಜಾತಿ ಪ್ರಮಾಣಪತ್ರ (ಅನ್ವಯಿಸಿದರೆ)",
+      "hi-IN": "जाति प्रमाण पत्र (यदि लागू हो)"
+    },
+    "plain_name_i18n": null,
+    "description_i18n": null,
+    "where_to_get_i18n": null,
+    "fee_hint_i18n": null,
+    "category": null,
+    "required": true,
+    "original_needed": false,
+    "client_spec_json": null,
+    "draftNotes": "Scheme requiredDocNames draft input; human reviewer must confirm category, requiredness, original_needed, and official wording."
+  },
+  {
+    "id": "ssp-postmatric-college-study-fee-receipt",
+    "service_id": null,
+    "scheme_id": "ssp-postmatric",
+    "sort_order": 4,
+    "name_i18n": {
+      "en-IN": "College Study / Fee Receipt",
+      "kn-IN": "ಕಾಲೇಜು ವ್ಯಾಸಂಗ / ಶುಲ್ಕ ರಸೀದಿ",
+      "hi-IN": "कॉलेज अध्ययन / फ़ीस रसीद"
+    },
+    "plain_name_i18n": null,
+    "description_i18n": null,
+    "where_to_get_i18n": null,
+    "fee_hint_i18n": null,
+    "category": null,
+    "required": true,
+    "original_needed": false,
+    "client_spec_json": null,
+    "draftNotes": "Scheme requiredDocNames draft input; human reviewer must confirm category, requiredness, original_needed, and official wording."
+  },
+  {
+    "id": "pm-kisan-aadhaar-card-e-kyc-completed",
+    "service_id": null,
+    "scheme_id": "pm-kisan",
+    "sort_order": 1,
+    "name_i18n": {
+      "en-IN": "Aadhaar Card (e-KYC completed)",
+      "kn-IN": "ಆಧಾರ್ ಕಾರ್ಡ್ (e-KYC ಪೂರ್ಣ)",
+      "hi-IN": "आधार कार्ड (e-KYC पूर्ण)"
+    },
+    "plain_name_i18n": null,
+    "description_i18n": null,
+    "where_to_get_i18n": null,
+    "fee_hint_i18n": null,
+    "category": null,
+    "required": true,
+    "original_needed": false,
+    "client_spec_json": null,
+    "draftNotes": "Scheme requiredDocNames draft input; human reviewer must confirm category, requiredness, original_needed, and official wording."
+  },
+  {
+    "id": "pm-kisan-land-record-rtc-pahani",
+    "service_id": null,
+    "scheme_id": "pm-kisan",
+    "sort_order": 2,
+    "name_i18n": {
+      "en-IN": "Land Record (RTC / Pahani)",
+      "kn-IN": "ಭೂ ದಾಖಲೆ (RTC / ಪಹಣಿ)",
+      "hi-IN": "भूमि रिकॉर्ड (RTC / खसरा)"
+    },
+    "plain_name_i18n": null,
+    "description_i18n": null,
+    "where_to_get_i18n": null,
+    "fee_hint_i18n": null,
+    "category": null,
+    "required": true,
+    "original_needed": false,
+    "client_spec_json": null,
+    "draftNotes": "Scheme requiredDocNames draft input; human reviewer must confirm category, requiredness, original_needed, and official wording."
+  },
+  {
+    "id": "pm-kisan-bank-passbook-aadhaar-seeded",
+    "service_id": null,
+    "scheme_id": "pm-kisan",
+    "sort_order": 3,
+    "name_i18n": {
+      "en-IN": "Bank Passbook (Aadhaar seeded)",
+      "kn-IN": "ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್ (ಆಧಾರ್ ಲಿಂಕ್)",
+      "hi-IN": "बैंक पासबुक (आधार लिंक)"
+    },
+    "plain_name_i18n": null,
+    "description_i18n": null,
+    "where_to_get_i18n": null,
+    "fee_hint_i18n": null,
+    "category": null,
+    "required": true,
+    "original_needed": false,
+    "client_spec_json": null,
+    "draftNotes": "Scheme requiredDocNames draft input; human reviewer must confirm category, requiredness, original_needed, and official wording."
+  },
+  {
+    "id": "e-shram-aadhaar-card-with-active-mobile-otp",
+    "service_id": null,
+    "scheme_id": "e-shram",
+    "sort_order": 1,
+    "name_i18n": {
+      "en-IN": "Aadhaar Card (with active mobile OTP)",
+      "kn-IN": "ಆಧಾರ್ ಕಾರ್ಡ್ (ಮೊಬೈಲ್ OTP ಸಹಿತ)",
+      "hi-IN": "आधार कार्ड (सक्रिय मोबाइल सहित)"
+    },
+    "plain_name_i18n": null,
+    "description_i18n": null,
+    "where_to_get_i18n": null,
+    "fee_hint_i18n": null,
+    "category": null,
+    "required": true,
+    "original_needed": false,
+    "client_spec_json": null,
+    "draftNotes": "Scheme requiredDocNames draft input; human reviewer must confirm category, requiredness, original_needed, and official wording."
+  },
+  {
+    "id": "e-shram-bank-account-number-and-ifsc",
+    "service_id": null,
+    "scheme_id": "e-shram",
+    "sort_order": 2,
+    "name_i18n": {
+      "en-IN": "Bank Account Number & IFSC",
+      "kn-IN": "ಬ್ಯಾಂಕ್ ಖಾತೆ ಸಂಖ್ಯೆ ಮತ್ತು IFSC",
+      "hi-IN": "बैंक खाता संख्या व IFSC"
+    },
+    "plain_name_i18n": null,
+    "description_i18n": null,
+    "where_to_get_i18n": null,
+    "fee_hint_i18n": null,
+    "category": null,
+    "required": true,
+    "original_needed": false,
+    "client_spec_json": null,
+    "draftNotes": "Scheme requiredDocNames draft input; human reviewer must confirm category, requiredness, original_needed, and official wording."
+  },
+  {
+    "id": "sandhya-suraksha-age-proof-aadhaar-voter-id-birth",
+    "service_id": null,
+    "scheme_id": "sandhya-suraksha",
+    "sort_order": 1,
+    "name_i18n": {
+      "en-IN": "Age Proof (Aadhaar / Voter ID / Birth)",
+      "kn-IN": "ವಯಸ್ಸಿನ ದಾಖಲೆ (ಆಧಾರ್ / ಮತದಾರರ ಚೀಟಿ)",
+      "hi-IN": "आयु प्रमाण (आधार / वोटर आईडी)"
+    },
+    "plain_name_i18n": null,
+    "description_i18n": null,
+    "where_to_get_i18n": null,
+    "fee_hint_i18n": null,
+    "category": null,
+    "required": true,
+    "original_needed": false,
+    "client_spec_json": null,
+    "draftNotes": "Scheme requiredDocNames draft input; human reviewer must confirm category, requiredness, original_needed, and official wording."
+  },
+  {
+    "id": "sandhya-suraksha-income-certificate-below-threshold",
+    "service_id": null,
+    "scheme_id": "sandhya-suraksha",
+    "sort_order": 2,
+    "name_i18n": {
+      "en-IN": "Income Certificate (below threshold)",
+      "kn-IN": "ಆದಾಯ ಪ್ರಮಾಣಪತ್ರ (ಮಿತಿ ಒಳಗೆ)",
+      "hi-IN": "आय प्रमाण पत्र (सीमा के भीतर)"
+    },
+    "plain_name_i18n": null,
+    "description_i18n": null,
+    "where_to_get_i18n": null,
+    "fee_hint_i18n": null,
+    "category": null,
+    "required": true,
+    "original_needed": false,
+    "client_spec_json": null,
+    "draftNotes": "Scheme requiredDocNames draft input; human reviewer must confirm category, requiredness, original_needed, and official wording."
+  },
+  {
+    "id": "sandhya-suraksha-bank-post-office-passbook",
+    "service_id": null,
+    "scheme_id": "sandhya-suraksha",
+    "sort_order": 3,
+    "name_i18n": {
+      "en-IN": "Bank / Post Office Passbook",
+      "kn-IN": "ಬ್ಯಾಂಕ್ / ಅಂಚೆ ಕಚೇರಿ ಪಾಸ್‌ಬುಕ್",
+      "hi-IN": "बैंक / डाकघर पासबुक"
+    },
+    "plain_name_i18n": null,
+    "description_i18n": null,
+    "where_to_get_i18n": null,
+    "fee_hint_i18n": null,
+    "category": null,
+    "required": true,
+    "original_needed": false,
+    "client_spec_json": null,
+    "draftNotes": "Scheme requiredDocNames draft input; human reviewer must confirm category, requiredness, original_needed, and official wording."
+  },
+  {
+    "id": "arogya-karnataka-ration-card-bpl-apl",
+    "service_id": null,
+    "scheme_id": "arogya-karnataka",
+    "sort_order": 1,
+    "name_i18n": {
+      "en-IN": "Ration Card (BPL / APL)",
+      "kn-IN": "ರೇಷನ್ ಕಾರ್ಡ್ (BPL / APL)",
+      "hi-IN": "राशन कार्ड (BPL / APL)"
+    },
+    "plain_name_i18n": null,
+    "description_i18n": null,
+    "where_to_get_i18n": null,
+    "fee_hint_i18n": null,
+    "category": null,
+    "required": true,
+    "original_needed": false,
+    "client_spec_json": null,
+    "draftNotes": "Scheme requiredDocNames draft input; human reviewer must confirm category, requiredness, original_needed, and official wording."
+  },
+  {
+    "id": "arogya-karnataka-aadhaar-card-for-e-kyc",
+    "service_id": null,
+    "scheme_id": "arogya-karnataka",
+    "sort_order": 2,
+    "name_i18n": {
+      "en-IN": "Aadhaar Card (for e-KYC)",
+      "kn-IN": "ಆಧಾರ್ ಕಾರ್ಡ್ (ಇ-ಕೆವೈಸಿ)",
+      "hi-IN": "आधार कार्ड (e-KYC हेतु)"
+    },
+    "plain_name_i18n": null,
+    "description_i18n": null,
+    "where_to_get_i18n": null,
+    "fee_hint_i18n": null,
+    "category": null,
+    "required": true,
+    "original_needed": false,
+    "client_spec_json": null,
+    "draftNotes": "Scheme requiredDocNames draft input; human reviewer must confirm category, requiredness, original_needed, and official wording."
+  },
+  {
+    "id": "pm-svanidhi-aadhaar-card-mobile-linked",
+    "service_id": null,
+    "scheme_id": "pm-svanidhi",
+    "sort_order": 1,
+    "name_i18n": {
+      "en-IN": "Aadhaar Card (mobile linked)",
+      "kn-IN": "ಆಧಾರ್ ಕಾರ್ಡ್ (ಮೊಬೈಲ್ ಲಿಂಕ್)",
+      "hi-IN": "आधार कार्ड (मोबाइल लिंक)"
+    },
+    "plain_name_i18n": null,
+    "description_i18n": null,
+    "where_to_get_i18n": null,
+    "fee_hint_i18n": null,
+    "category": null,
+    "required": true,
+    "original_needed": false,
+    "client_spec_json": null,
+    "draftNotes": "Scheme requiredDocNames draft input; human reviewer must confirm category, requiredness, original_needed, and official wording."
+  },
+  {
+    "id": "pm-svanidhi-pan-voter-id",
+    "service_id": null,
+    "scheme_id": "pm-svanidhi",
+    "sort_order": 2,
+    "name_i18n": {
+      "en-IN": "PAN / Voter ID",
+      "kn-IN": "ಪ್ಯಾನ್ / ಮತದಾರರ ಚೀಟಿ",
+      "hi-IN": "पैन / वोटर आईडी"
+    },
+    "plain_name_i18n": null,
+    "description_i18n": null,
+    "where_to_get_i18n": null,
+    "fee_hint_i18n": null,
+    "category": null,
+    "required": true,
+    "original_needed": false,
+    "client_spec_json": null,
+    "draftNotes": "Scheme requiredDocNames draft input; human reviewer must confirm category, requiredness, original_needed, and official wording."
+  },
+  {
+    "id": "pm-svanidhi-vending-certificate-or-bbmp-letter",
+    "service_id": null,
+    "scheme_id": "pm-svanidhi",
+    "sort_order": 3,
+    "name_i18n": {
+      "en-IN": "Vending Certificate or BBMP Letter",
+      "kn-IN": "ವ್ಯಾಪಾರ ಪ್ರಮಾಣಪತ್ರ / BBMP ಪತ್ರ",
+      "hi-IN": "वेंडिंग प्रमाण पत्र / नगर निगम पत्र"
+    },
+    "plain_name_i18n": null,
+    "description_i18n": null,
+    "where_to_get_i18n": null,
+    "fee_hint_i18n": null,
+    "category": null,
+    "required": true,
+    "original_needed": false,
+    "client_spec_json": null,
+    "draftNotes": "Scheme requiredDocNames draft input; human reviewer must confirm category, requiredness, original_needed, and official wording."
+  }
+]

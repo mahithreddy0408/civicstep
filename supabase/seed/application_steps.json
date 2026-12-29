@@ -1,0 +1,1038 @@
+[
+  {
+    "id": "aadhaar-1",
+    "service_id": "aadhaar",
+    "sort_order": 1,
+    "title_i18n": {
+      "en-IN": "Check what you need to update",
+      "kn-IN": "ಯಾವ ವಿವರ ಬದಲಿಸಬೇಕು ಎಂದು ಪರಿಶೀಲಿಸಿ",
+      "hi-IN": "जाँचें कि क्या अपडेट करना है"
+    },
+    "detail_i18n": {
+      "en-IN": "Address and 10-year document updates work online on myAadhaar. Mobile number, photo, and fingerprint updates require an in-person centre visit.",
+      "kn-IN": "ವಿಳಾಸ ಮತ್ತು 10 ವರ್ಷದ ದಾಖಲೆ ಅಪ್‌ಡೇಟ್ ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ಸಾಧ್ಯ. ಮೊಬೈಲ್, ಫೋಟೋ ಮತ್ತು ಬಯೋಮೆಟ್ರಿಕ್‌ಗೆ ಕೇಂದ್ರಕ್ಕೆ ಭೇಟಿ ನೀಡಬೇಕು.",
+      "hi-IN": "पता और दस्तावेज़ अपडेट myAadhaar पर ऑनलाइन होते हैं। मोबाइल नंबर, फ़ोटो व फिंगरप्रिंट के लिए केंद्र जाना ज़रूरी है।"
+    },
+    "plain_detail_i18n": {
+      "en-IN": "Just fixing your address? Stay home. Fixing phone or photo? Book a centre visit.",
+      "kn-IN": "ವಿಳಾಸ ಮಾತ್ರ ಬದಲಿಸಬೇಕೇ? ಮನೆಯಿಂದಲೇ ಮಾಡಿ. ಫೋನ್/ಫೋಟೋಗೆ ಕೇಂದ್ರಕ್ಕೆ ಹೋಗಿ.",
+      "hi-IN": "सिर्फ़ पता बदलना है? घर से करें। फ़ोन या फ़ोटो बदलना है? केंद्र जाएँ।"
+    },
+    "mode": "both",
+    "estimated_time_i18n": {
+      "en-IN": "2 min",
+      "kn-IN": "2 ನಿಮಿಷ",
+      "hi-IN": "2 मिनट"
+    },
+    "portal_url": "https://myaadhaar.uidai.gov.in/",
+    "tip_i18n": null
+  },
+  {
+    "id": "aadhaar-2",
+    "service_id": "aadhaar",
+    "sort_order": 2,
+    "title_i18n": {
+      "en-IN": "Verify originals match spelling exactly",
+      "kn-IN": "ಮೂಲ ದಾಖಲೆಯ ಹೆಸರು ನಿಖರವಾಗಿದೆಯೇ ನೋಡಿ",
+      "hi-IN": "मूल दस्तावेज़ की वर्तनी मिलाएँ"
+    },
+    "detail_i18n": {
+      "en-IN": "Compare your name letter-by-letter across Aadhaar and your supporting bill/ID. If using a family bill, prepare the HoF consent form.",
+      "kn-IN": "ಆಧಾರ್ ಮತ್ತು ನಿಮ್ಮ ದಾಖಲೆಯಲ್ಲಿರುವ ಹೆಸರನ್ನು ಅಕ್ಷರದಿಂದ ಅಕ್ಷರಕ್ಕೆ ಹೋಲಿಸಿ. ಕುಟುಂಬ ಬಿಲ್ ಆದರೆ HoF ಸಮ್ಮತಿ ಪತ್ರ ತನ್ನಿ.",
+      "hi-IN": "आधार और अपने बिल/आईडी में नाम अक्षर-दर-अक्षर मिलाएँ। परिवार के बिल पर HoF सहमति प्रपत्र तैयार रखें।"
+    },
+    "plain_detail_i18n": {
+      "en-IN": "Check that your name is spelled the exact same way on both papers so you aren’t turned back.",
+      "kn-IN": "ವಾಪಸ್ ಬರದಂತೆ ಎರಡೂ ದಾಖಲೆಯಲ್ಲಿ ಹೆಸರು ಒಂದೇ ರೀತಿ ಇದೆ ಎಂದು ನೋಡಿಕೊಳ್ಳಿ.",
+      "hi-IN": "दोनों काग़ज़ों पर नाम बिल्कुल एक जैसा हो ताकि आपको वापस न लौटना पड़े।"
+    },
+    "mode": "both",
+    "estimated_time_i18n": {
+      "en-IN": "5 min",
+      "kn-IN": "5 ನಿಮಿಷ",
+      "hi-IN": "5 मिनट"
+    },
+    "portal_url": null,
+    "tip_i18n": null
+  },
+  {
+    "id": "aadhaar-3",
+    "service_id": "aadhaar",
+    "sort_order": 3,
+    "title_i18n": {
+      "en-IN": "Book appointment or login online",
+      "kn-IN": "ಸ್ಲಾಟ್ ಬುಕ್ ಮಾಡಿ ಅಥವಾ ಆನ್‌ಲೈನ್ ಲಾಗಿನ್ ಮಾಡಿ",
+      "hi-IN": "अपॉइंटमेंट बुक करें या ऑनलाइन लॉगिन करें"
+    },
+    "detail_i18n": {
+      "en-IN": "For office visits, book a slot at bookappointment.uidai.gov.in to skip queues at Aadhaar Seva Kendra.",
+      "kn-IN": "ಸರತಿ ಸಾಲು ತಪ್ಪಿಸಲು bookappointment.uidai.gov.in ನಲ್ಲಿ ಆಧಾರ್ ಸೇವಾ ಕೇಂದ್ರದ ಸ್ಲಾಟ್ ಬುಕ್ ಮಾಡಿ.",
+      "hi-IN": "लाइन से बचने के लिए bookappointment.uidai.gov.in पर आधार सेवा केंद्र का स्लॉट बुक करें।"
+    },
+    "plain_detail_i18n": {
+      "en-IN": "Book a morning slot so you finish in 15–20 minutes.",
+      "kn-IN": "ಬೆಳಿಗ್ಗೆಯ ಸ್ಲಾಟ್ ಬುಕ್ ಮಾಡಿದರೆ 15–20 ನಿಮಿಷದಲ್ಲಿ ಕೆಲಸ ಮುಗಿಯುತ್ತದೆ.",
+      "hi-IN": "सुबह का स्लॉट लें ताकि 15–20 मिनट में काम पूरा हो।"
+    },
+    "mode": "online",
+    "estimated_time_i18n": {
+      "en-IN": "5 min",
+      "kn-IN": "5 ನಿಮಿಷ",
+      "hi-IN": "5 मिनट"
+    },
+    "portal_url": "https://bookappointment.uidai.gov.in/",
+    "tip_i18n": null
+  },
+  {
+    "id": "aadhaar-4",
+    "service_id": "aadhaar",
+    "sort_order": 4,
+    "title_i18n": {
+      "en-IN": "Pay official fee & collect URN slip",
+      "kn-IN": "ಅಧಿಕೃತ ಶುಲ್ಕ ಪಾವತಿಸಿ URN ರಸೀದಿ ಪಡೆಯಿರಿ",
+      "hi-IN": "सरकारी शुल्क दें व URN पर्ची लें"
+    },
+    "detail_i18n": {
+      "en-IN": "Pay official fee: ₹75 demographic update · ₹125 biometric update · Free new enrolment & MBU (5–7 & 15–17 standard; 7–15 waived till 30 Sep 2027) · 10-yr doc update free online via myAadhaar till 14 Jun 2027 (₹75 at centre). Verify every line on screen BEFORE signing off.",
+      "kn-IN": "ಅಧಿಕೃತ ಶುಲ್ಕ: ₹75 ವಿವರ ಅಪ್‌ಡೇಟ್ · ₹125 ಬಯೋಮೆಟ್ರಿಕ್ · ಹೊಸ ನೋಂದಣಿ ಮತ್ತು MBU (5–7 & 15–17 ಸಾಮಾನ್ಯವಾಗಿ ಉಚಿತ; 7–15ಕ್ಕೆ 30 ಸೆಪ್ಟೆಂಬರ್ 2027 ರವರೆಗೆ ವಿನಾಯಿತಿ) · 10 ವರ್ಷದ ದಾಖಲೆ ಅಪ್‌ಡೇಟ್ myAadhaar ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ 14 ಜೂನ್ 2027 ರವರೆಗೆ ₹0 (ಕೇಂದ್ರದಲ್ಲಿ ₹75). ಸಹಿ ಮಾಡುವ ಮುನ್ನ ಪರದೆಯ ಪ್ರತಿಯೊಂದು ಅಕ್ಷರವನ್ನು ಪರಿಶೀಲಿಸಿ.",
+      "hi-IN": "सरकारी शुल्क: ₹75 डेमोग्राफ़िक अपडेट · ₹125 बायोमेट्रिक · नया नामांकन व MBU (5–7 व 15–17 सामान्यतः निःशुल्क; 7–15 के लिए 30 सितंबर 2027 तक छूट) · 10-वर्षीय दस्तावेज़ अपडेट myAadhaar ऑनलाइन पर 14 जून 2027 तक ₹0 (केंद्र पर ₹75)। फ़ाइनल करने से पहले स्क्रीन पर हर विवरण जाँचें।"
+    },
+    "plain_detail_i18n": {
+      "en-IN": "Read the screen slowly before leaving the chair. Always take the URN slip home.",
+      "kn-IN": "ಕುರ್ಚಿ ಬಿಡುವ ಮುನ್ನ ಪರದೆಯನ್ನು ನಿಧಾನವಾಗಿ ಓದಿ. URN ರಸೀದಿ ತಪ್ಪದೆ ತನ್ನಿ.",
+      "hi-IN": "काउंटर छोड़ने से पहले स्क्रीन ध्यान से पढ़ें और URN पर्ची ज़रूर लें।"
+    },
+    "mode": "office",
+    "estimated_time_i18n": {
+      "en-IN": "15–20 min",
+      "kn-IN": "15–20 ನಿಮಿಷ",
+      "hi-IN": "15–20 मिनट"
+    },
+    "portal_url": null,
+    "tip_i18n": {
+      "en-IN": "Never pay extra \"express\" fees at any Aadhaar centre.",
+      "kn-IN": "ಯಾವುದೇ ಆಧಾರ್ ಕೇಂದ್ರದಲ್ಲಿ ಹೆಚ್ಚುವರಿ \"ಎಕ್ಸ್‌ಪ್ರೆಸ್\" ಹಣ ನೀಡಬೇಡಿ.",
+      "hi-IN": "किसी भी आधार केंद्र पर अतिरिक्त \"जल्दी कराने\" का पैसा न दें।"
+    }
+  },
+  {
+    "id": "pan-1",
+    "service_id": "pan",
+    "sort_order": 1,
+    "title_i18n": {
+      "en-IN": "Choose Instant e-PAN vs Physical Card",
+      "kn-IN": "ಇ-ಪ್ಯಾನ್ ಅಥವಾ ಪ್ಲಾಸ್ಟಿಕ್ ಕಾರ್ಡ್ ಆಯ್ಕೆಮಾಡಿ",
+      "hi-IN": "ई-पैन या प्लास्टिक कार्ड चुनें"
+    },
+    "detail_i18n": {
+      "en-IN": "Instant e-PAN is legally valid everywhere and free. Apply via Protean/UTI only if you need a printed card or signature update.",
+      "kn-IN": "ಇ-ಪ್ಯಾನ್ ಎಲ್ಲೆಡೆ ಮಾನ್ಯ ಮತ್ತು ಉಚಿತ. ಮುದ್ರಿತ ಕಾರ್ಡ್ ಬೇಕಾದರೆ Protean/UTI ಆರಿಸಿ.",
+      "hi-IN": "ई-पैन हर जगह मान्य व मुफ़्त है। प्लास्टिक कार्ड या साइन अपडेट हेतु Protean/UTI चुनें।"
+    },
+    "plain_detail_i18n": {
+      "en-IN": "Start with free Instant e-PAN — you can always order a ₹50 plastic card later.",
+      "kn-IN": "ಮೊದಲು ಉಚಿತ ಇ-ಪ್ಯಾನ್ ಪಡೆಯಿರಿ — ಬೇಕಿದ್ದರೆ ನಂತರ ₹50 ಪ್ಲಾಸ್ಟಿಕ್ ಕಾರ್ಡ್ ತರಿಸಬಹುದು.",
+      "hi-IN": "पहले मुफ़्त ई-पैन लें — बाद में ₹50 में प्लास्टिक कार्ड मँगा सकते हैं।"
+    },
+    "mode": "online",
+    "estimated_time_i18n": {
+      "en-IN": "2 min",
+      "kn-IN": "2 ನಿಮಿಷ",
+      "hi-IN": "2 मिनट"
+    },
+    "portal_url": "https://www.incometax.gov.in/iec/foportal/",
+    "tip_i18n": null
+  },
+  {
+    "id": "pan-2",
+    "service_id": "pan",
+    "sort_order": 2,
+    "title_i18n": {
+      "en-IN": "Verify Aadhaar OTP & email",
+      "kn-IN": "ಆಧಾರ್ OTP ಮತ್ತು ಇಮೇಲ್ ದೃಢೀಕರಿಸಿ",
+      "hi-IN": "आधार OTP व ईमेल सत्यापित करें"
+    },
+    "detail_i18n": {
+      "en-IN": "Enter your 12-digit Aadhaar number on the portal, accept consent, and verify the OTP sent to your registered phone.",
+      "kn-IN": "12 ಅಂಕಿಯ ಆಧಾರ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ, OTP ಮೂಲಕ ದೃಢೀಕರಿಸಿ.",
+      "hi-IN": "12 अंकों का आधार नंबर दर्ज करें और मोबाइल OTP से सत्यापित करें।"
+    },
+    "plain_detail_i18n": {
+      "en-IN": "Keep your linked phone in hand to read the 6-digit code.",
+      "kn-IN": "6 ಅಂಕಿಯ OTP ಪಡೆಯಲು ಲಿಂಕ್ ಆದ ಫೋನ್ ಕೈಯಲ್ಲಿಡಿ.",
+      "hi-IN": "OTP के लिए आधार से जुड़ा फ़ोन पास रखें।"
+    },
+    "mode": "online",
+    "estimated_time_i18n": {
+      "en-IN": "4 min",
+      "kn-IN": "4 ನಿಮಿಷ",
+      "hi-IN": "4 मिनट"
+    },
+    "portal_url": null,
+    "tip_i18n": null
+  },
+  {
+    "id": "pan-3",
+    "service_id": "pan",
+    "sort_order": 3,
+    "title_i18n": {
+      "en-IN": "Download PDF or save ack number",
+      "kn-IN": "PDF ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ ಅಥವಾ ರಸೀದಿ ಉಳಿಸಿ",
+      "hi-IN": "PDF डाउनलोड करें या पावती सहेजें"
+    },
+    "detail_i18n": {
+      "en-IN": "Check status after 10–30 minutes using your acknowledgement number. e-PAN PDF password is your full DDMMYYYY birth date.",
+      "kn-IN": "10–30 ನಿಮಿಷದ ನಂತರ ಸ್ಥಿತಿ ನೋಡಿ. PDF ಪಾಸ್‌ವರ್ಡ್ ನಿಮ್ಮ DDMMYYYY ಜನ್ಮ ದಿನಾಂಕ.",
+      "hi-IN": "10–30 मिनट बाद स्थिति देखें। PDF पासवर्ड आपकी DDMMYYYY जन्म तिथि होगी।"
+    },
+    "plain_detail_i18n": {
+      "en-IN": "Save the PDF safely and note the 10-character PAN number.",
+      "kn-IN": "PDF ಅನ್ನು ಜೋಪಾನವಾಗಿ ಉಳಿಸಿ ಮತ್ತು 10 ಅಕ್ಷರದ ಪ್ಯಾನ್ ಸಂಖ್ಯೆ ಬರೆದಿಡಿ.",
+      "hi-IN": "PDF सुरक्षित रखें और 10 अक्षरों का पैन नंबर नोट करें।"
+    },
+    "mode": "online",
+    "estimated_time_i18n": {
+      "en-IN": "5 min",
+      "kn-IN": "5 ನಿಮಿಷ",
+      "hi-IN": "5 मिनट"
+    },
+    "portal_url": null,
+    "tip_i18n": null
+  },
+  {
+    "id": "pan-4",
+    "service_id": "pan",
+    "sort_order": 4,
+    "title_i18n": {
+      "en-IN": "Link PAN with Aadhaar (if applied separately)",
+      "kn-IN": "ಪ್ಯಾನ್ ಮತ್ತು ಆಧಾರ್ ಲಿಂಕ್ ಖಚಿತಪಡಿಸಿ",
+      "hi-IN": "पैन-आधार लिंकिंग जाँचें"
+    },
+    "detail_i18n": {
+      "en-IN": "Instant e-PAN is automatically Aadhaar-linked. Older PAN cards must check Link Status on the e-Filing portal.",
+      "kn-IN": "ಇ-ಪ್ಯಾನ್ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಲಿಂಕ್ ಆಗಿರುತ್ತದೆ. ಹಳೆಯ ಪ್ಯಾನ್ ಹೊಂದಿರುವವರು ಲಿಂಕ್ ಸ್ಥಿತಿ ಪರಿಶೀಲಿಸಿ.",
+      "hi-IN": "ई-पैन अपने-आप लिंक होता है। पुराने पैन धारक पोर्टल पर लिंकिंग स्थिति जाँचें।"
+    },
+    "plain_detail_i18n": {
+      "en-IN": "Double-check your PAN status shows \"Linked\".",
+      "kn-IN": "ನಿಮ್ಮ ಪ್ಯಾನ್ ಸ್ಥಿತಿ \"ಲಿಂಕ್ ಆಗಿದೆ\" ಎಂದು ಖಚಿತಪಡಿಸಿ.",
+      "hi-IN": "जाँच लें कि स्थिति \"लिंक्ड\" दिख रही है।"
+    },
+    "mode": "online",
+    "estimated_time_i18n": {
+      "en-IN": "2 min",
+      "kn-IN": "2 ನಿಮಿಷ",
+      "hi-IN": "2 मिनट"
+    },
+    "portal_url": null,
+    "tip_i18n": null
+  },
+  {
+    "id": "inc-1",
+    "service_id": "income-cert",
+    "sort_order": 1,
+    "title_i18n": {
+      "en-IN": "Confirm annual income figure & purpose",
+      "kn-IN": "ವಾರ್ಷಿಕ ಆದಾಯ ಮೊತ್ತ ಮತ್ತು ಉದ್ದೇಶ ಖಚಿತಪಡಿಸಿ",
+      "hi-IN": "वार्षिक आय राशि व उद्देश्य तय करें"
+    },
+    "detail_i18n": {
+      "en-IN": "Add all earning members’ yearly income. Pick the correct sub-purpose (Scholarship, Fee Concession, General) on Nadakacheri.",
+      "kn-IN": "ಎಲ್ಲಾ ದುಡಿಯುವ ಸದಸ್ಯರ ವಾರ್ಷಿಕ ಆದಾಯ ಸೇರಿಸಿ. ವಿದ್ಯಾರ್ಥಿವೇತನ ಅಥವಾ ಸಾಮಾನ್ಯ ಉದ್ದೇಶ ಸರಿಯಾಗಿ ಆರಿಸಿ.",
+      "hi-IN": "सभी कमाने वाले सदस्यों की वार्षिक आय जोड़ें और सही उद्देश्य (छात्रवृत्ति/सामान्य) चुनें।"
+    },
+    "plain_detail_i18n": {
+      "en-IN": "Write down total yearly family income so the same number appears on your affidavit and form.",
+      "kn-IN": "ಅಫಿಡವಿಟ್ ಮತ್ತು ಫಾರ್ಮ್‌ನಲ್ಲಿ ಒಂದೇ ಆದಾಯ ಸಂಖ್ಯೆ ಇರುವಂತೆ ನೋಡಿಕೊಳ್ಳಿ.",
+      "hi-IN": "शपथ पत्र और फ़ॉर्म में एक ही कुल आय संख्या लिखें।"
+    },
+    "mode": "both",
+    "estimated_time_i18n": {
+      "en-IN": "5 min",
+      "kn-IN": "5 ನಿಮಿಷ",
+      "hi-IN": "5 मिनट"
+    },
+    "portal_url": null,
+    "tip_i18n": null
+  },
+  {
+    "id": "inc-2",
+    "service_id": "income-cert",
+    "sort_order": 2,
+    "title_i18n": {
+      "en-IN": "Apply via Nadakacheri or Janasnehi Kendra",
+      "kn-IN": "ನಾಡಕಚೇರಿ ಅಥವಾ ಜನಸ್ನೇಹಿ ಕೇಂದ್ರದಲ್ಲಿ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ",
+      "hi-IN": "नाडकाचेरी या जनस्नेही केंद्र पर आवेदन करें"
+    },
+    "detail_i18n": {
+      "en-IN": "Sign in on nadakacheri.karnataka.gov.in using mobile OTP, select \"Income Certificate\", upload documents, and pay the ₹40 official Nadakacheri service charge (channel charges elsewhere not confirmed here).",
+      "kn-IN": "nadakacheri.karnataka.gov.in ನಲ್ಲಿ OTP ಮೂಲಕ ಲಾಗಿನ್ ಮಾಡಿ, \"ಆದಾಯ ಪ್ರಮಾಣಪತ್ರ\" ಆಯ್ಕೆಮಾಡಿ ದಾಖಲೆ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ ಮತ್ತು ₹40 ಅಧಿಕೃತ ನಾಡಕಚೇರಿ ಸೇವಾ ಶುಲ್ಕ ಪಾವತಿಸಿ (ಇತರ ಚಾನಲ್‌ಗಳ ಶುಲ್ಕ ಇಲ್ಲಿ ಖಚಿತಪಡಿಸಲಾಗಿಲ್ಲ).",
+      "hi-IN": "nadakacheri.karnataka.gov.in पर OTP से लॉगिन कर \"आय प्रमाण पत्र\" चुनें, दस्तावेज़ अपलोड करें व ₹40 सरकारी नाडकाचेरी सेवा शुल्क दें (अन्य चैनलों के शुल्क की यहाँ पुष्टि नहीं हुई है)।"
+    },
+    "plain_detail_i18n": {
+      "en-IN": "Online is fastest, or hand the neat folder to your nearest Atalji Janasnehi counter.",
+      "kn-IN": "ಆನ್‌ಲೈನ್ ಸುಲಭ; ಅಥವಾ ಫೋಲ್ಡರ್ ಅನ್ನು ಸಮೀಪದ ಅಟಲ್‌ಜೀ ಕೇಂದ್ರದಲ್ಲಿ ನೀಡಿ.",
+      "hi-IN": "ऑनलाइन सबसे तेज़ है; या नज़दीकी अटलजी केंद्र पर फ़ोल्डर जमा करें।"
+    },
+    "mode": "both",
+    "estimated_time_i18n": {
+      "en-IN": "15 min",
+      "kn-IN": "15 ನಿಮಿಷ",
+      "hi-IN": "15 मिनट"
+    },
+    "portal_url": "https://nadakacheri.karnataka.gov.in/",
+    "tip_i18n": null
+  },
+  {
+    "id": "inc-3",
+    "service_id": "income-cert",
+    "sort_order": 3,
+    "title_i18n": {
+      "en-IN": "Save your RD / Ack number immediately",
+      "kn-IN": "RD / ಸ್ವೀಕೃತಿ ಸಂಖ್ಯೆ ತಕ್ಷಣ ಉಳಿಸಿ",
+      "hi-IN": "RD / पावती संख्या तुरंत सहेजें"
+    },
+    "detail_i18n": {
+      "en-IN": "Collect the printed Acknowledgement Slip showing your 15-digit RD request ID — essential for SMS tracking and escalation.",
+      "kn-IN": "15 ಅಂಕಿಯ RD ಅರ್ಜಿ ಸಂಖ್ಯೆಯಿರುವ ಮುದ್ರಿತ ರಸೀದಿ ತಪ್ಪದೆ ಪಡೆಯಿರಿ.",
+      "hi-IN": "15 अंकों वाली पावती पर्ची ज़रूर लें — ट्रैकिंग और शिकायत में यही काम आती है।"
+    },
+    "plain_detail_i18n": {
+      "en-IN": "Take a photo of the receipt on your phone so it never gets lost.",
+      "kn-IN": "ರಸೀದಿ ಕಳೆದುಹೋಗದಂತೆ ಫೋನ್‌ನಲ್ಲಿ ಒಂದು ಫೋಟೋ ತೆಗೆದಿಟ್ಟುಕೊಳ್ಳಿ.",
+      "hi-IN": "पर्ची खो न जाए इसलिए फ़ोन में फ़ोटो खींच लें।"
+    },
+    "mode": "both",
+    "estimated_time_i18n": {
+      "en-IN": "2 min",
+      "kn-IN": "2 ನಿಮಿಷ",
+      "hi-IN": "2 मिनट"
+    },
+    "portal_url": null,
+    "tip_i18n": null
+  },
+  {
+    "id": "inc-4",
+    "service_id": "income-cert",
+    "sort_order": 4,
+    "title_i18n": {
+      "en-IN": "Village Accountant / RI check & download",
+      "kn-IN": "ಗ್ರಾಮ ಲೆಕ್ಕಾಧಿಕಾರಿ ಪರಿಶೀಲನೆ ಮತ್ತು ಡೌನ್‌ಲೋಡ್",
+      "hi-IN": "राजस्व जाँच व प्रमाण पत्र डाउनलोड"
+    },
+    "detail_i18n": {
+      "en-IN": "Within ~15–21 days under Sakala timelines, the digitally signed PDF is ready for download by RD number.",
+      "kn-IN": "ಸಕಾಲ ಅವಧಿಯಂತೆ ಸುಮಾರು 15–21 ದಿನಗಳಲ್ಲಿ ಡಿಜಿಟಲ್ ಸಹಿ ಇರುವ PDF ಡೌನ್‌ಲೋಡ್‌ಗೆ ಸಿದ್ಧವಾಗುತ್ತದೆ.",
+      "hi-IN": "सकला समय-सीमा के तहत ~15–21 दिन में डिजिटल हस्ताक्षर वाला PDF डाउनलोड हो जाता है।"
+    },
+    "plain_detail_i18n": {
+      "en-IN": "Answer calls from the local revenue inspector politely if they verify your address.",
+      "kn-IN": "ಸ್ಥಳೀಯ ಕಂದಾಯ ನಿರೀಕ್ಷಕರು ವಿಳಾಸ ದೃಢೀಕರಿಸಲು ಕರೆ ಮಾಡಿದರೆ ಉತ್ತರಿಸಿ.",
+      "hi-IN": "स्थानीय राजस्व निरीक्षक का फ़ोन आए तो पता पुष्टि में मदद करें।"
+    },
+    "mode": "online",
+    "estimated_time_i18n": {
+      "en-IN": "15–21 days",
+      "kn-IN": "15–21 ದಿನ",
+      "hi-IN": "15–21 दिन"
+    },
+    "portal_url": null,
+    "tip_i18n": {
+      "en-IN": "Use the RD number directly inside SSP Scholarship — no paper submission needed.",
+      "kn-IN": "SSP ವಿದ್ಯಾರ್ಥಿವೇತನದಲ್ಲಿ RD ಸಂಖ್ಯೆಯನ್ನೇ ನೇರವಾಗಿ ನಮೂದಿಸಿ.",
+      "hi-IN": "SSP छात्रवृत्ति में सीधे RD नंबर डालें — काग़ज़ी प्रति नहीं चाहिए।"
+    }
+  },
+  {
+    "id": "rc-1",
+    "service_id": "ration-card",
+    "sort_order": 1,
+    "title_i18n": {
+      "en-IN": "Check portal intake window",
+      "kn-IN": "ಪೋರ್ಟಲ್ ಅರ್ಜಿ ಅವಧಿ ಪರಿಶೀಲಿಸಿ",
+      "hi-IN": "पोर्टल आवेदन समय जाँचें"
+    },
+    "detail_i18n": {
+      "en-IN": "Visit ahara.kar.nic.in to confirm whether new BPL applications or only corrections/APL are open this month.",
+      "kn-IN": "ಹೊಸ BPL ಅರ್ಜಿಗಳು ಅಥವಾ ತಿದ್ದುಪಡಿ ತೆರೆದಿದೆಯೇ ಎಂದು ahara.kar.nic.in ನಲ್ಲಿ ಪರಿಶೀಲಿಸಿ.",
+      "hi-IN": "ahara.kar.nic.in पर देखें कि नए BPL कार्ड खुले हैं या केवल सुधार/APL।"
+    },
+    "plain_detail_i18n": {
+      "en-IN": "Check the notice banner online before standing in line.",
+      "kn-IN": "ಸರತಿ ಸಾಲಿನಲ್ಲಿ ನಿಲ್ಲುವ ಮುನ್ನ ಆನ್‌ಲೈನ್ ಸೂಚನೆ ನೋಡಿ.",
+      "hi-IN": "लाइन में लगने से पहले वेबसाइट पर सूचना देख लें।"
+    },
+    "mode": "online",
+    "estimated_time_i18n": {
+      "en-IN": "3 min",
+      "kn-IN": "3 ನಿಮಿಷ",
+      "hi-IN": "3 मिनट"
+    },
+    "portal_url": "https://ahara.kar.nic.in/",
+    "tip_i18n": null
+  },
+  {
+    "id": "rc-2",
+    "service_id": "ration-card",
+    "sort_order": 2,
+    "title_i18n": {
+      "en-IN": "Complete Aadhaar e-KYC for every member",
+      "kn-IN": "ಎಲ್ಲಾ ಸದಸ್ಯರ ಆಧಾರ್ e-KYC ಮಾಡಿ",
+      "hi-IN": "सभी सदस्यों का आधार e-KYC करें"
+    },
+    "detail_i18n": {
+      "en-IN": "Verify head-of-family woman clearly first — Gruha Lakshmi DBT relies on this record.",
+      "kn-IN": "ಮೊದಲು ಕುಟುಂಬ ಯಜಮಾನಿ ಮಹಿಳೆಯ ವಿವರಗಳನ್ನು ಸರಿಯಾಗಿ ದೃಢೀಕರಿಸಿ.",
+      "hi-IN": "सबसे पहले महिला मुखिया का विवरण सही जाँचें — गृह लक्ष्मी इसी से जुड़ता है।"
+    },
+    "plain_detail_i18n": {
+      "en-IN": "Make sure the woman head of family is marked properly.",
+      "kn-IN": "ಕುಟುಂಬದ ಯಜಮಾನಿ ಮಹಿಳೆಯ ಹೆಸರು ಸರಿಯಾಗಿದೆ ಎಂದು ನೋಡಿ.",
+      "hi-IN": "महिला मुखिया का नाम साफ़ दर्ज हो यह सुनिश्चित करें।"
+    },
+    "mode": "both",
+    "estimated_time_i18n": {
+      "en-IN": "10 min",
+      "kn-IN": "10 ನಿಮಿಷ",
+      "hi-IN": "10 मिनट"
+    },
+    "portal_url": null,
+    "tip_i18n": null
+  },
+  {
+    "id": "rc-3",
+    "service_id": "ration-card",
+    "sort_order": 3,
+    "title_i18n": {
+      "en-IN": "Submit at Bengaluru One / Grama One",
+      "kn-IN": "ಬೆಂಗಳೂರು ಒನ್ / ಗ್ರಾಮ ಒನ್‌ನಲ್ಲಿ ಸಲ್ಲಿಸಿ",
+      "hi-IN": "बेंगलुरु वन / ग्राम वन पर जमा करें"
+    },
+    "detail_i18n": {
+      "en-IN": "Pay official fee (~₹70–₹100 smart card/service charge where applicable) and collect the acknowledgement slip.",
+      "kn-IN": "ಅಧಿಕೃತ ಶುಲ್ಕ ಪಾವತಿಸಿ ಸ್ವೀಕೃತಿ ರಸೀದಿ ಪಡೆಯಿರಿ.",
+      "hi-IN": "सरकारी शुल्क देकर पावती पर्ची अवश्य लें।"
+    },
+    "plain_detail_i18n": {
+      "en-IN": "Ask for the receipt number to check Food Inspector verification.",
+      "kn-IN": "ಆಹಾರ ನಿರೀಕ್ಷಕರ ಪರಿಶೀಲನೆ ನೋಡಲು ರಸೀದಿ ಸಂಖ್ಯೆ ತೆಗೆದುಕೊಳ್ಳಿ.",
+      "hi-IN": "जाँच स्थिति देखने के लिए रसीद नंबर ज़रूर लें।"
+    },
+    "mode": "office",
+    "estimated_time_i18n": {
+      "en-IN": "20 min",
+      "kn-IN": "20 ನಿಮಿಷ",
+      "hi-IN": "20 मिनट"
+    },
+    "portal_url": null,
+    "tip_i18n": null
+  },
+  {
+    "id": "rc-4",
+    "service_id": "ration-card",
+    "sort_order": 4,
+    "title_i18n": {
+      "en-IN": "Verification & digital card download",
+      "kn-IN": "ಪರಿಶೀಲನೆ ಮತ್ತು ಕಾರ್ಡ್ ಡೌನ್‌ಲೋಡ್",
+      "hi-IN": "सत्यापन व डिजिटल कार्ड डाउनलोड"
+    },
+    "detail_i18n": {
+      "en-IN": "After Food Inspector approval, download your e-Ration card PDF directly from Ahara Karnataka.",
+      "kn-IN": "ಆಹಾರ ನಿರೀಕ್ಷಕರ ಅನುಮೋದನೆಯ ನಂತರ ಇ-ರೇಷನ್ ಕಾರ್ಡ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ.",
+      "hi-IN": "मंज़ूरी मिलने के बाद आहार पोर्टल से ई-राशन कार्ड डाउनलोड करें।"
+    },
+    "plain_detail_i18n": {
+      "en-IN": "Save the digital card PDF on your phone for rations and hospital cover.",
+      "kn-IN": "ರೇಷನ್ ಮತ್ತು ಆಸ್ಪತ್ರೆಗಾಗಿ ಡಿಜಿಟಲ್ ಕಾರ್ಡ್ ಅನ್ನು ಫೋನ್‌ನಲ್ಲಿಡಿ.",
+      "hi-IN": "राशन व अस्पताल के लिए डिजिटल कार्ड फ़ोन में रखें।"
+    },
+    "mode": "online",
+    "estimated_time_i18n": {
+      "en-IN": "15–45 days",
+      "kn-IN": "15–45 ದಿನ",
+      "hi-IN": "15–45 दिन"
+    },
+    "portal_url": null,
+    "tip_i18n": null
+  },
+  {
+    "id": "pp-1",
+    "service_id": "passport",
+    "sort_order": 1,
+    "title_i18n": {
+      "en-IN": "Register on official Passport Seva portal",
+      "kn-IN": "ಅಧಿಕೃತ ಪಾಸ್‌ಪೋರ್ಟ್ ಸೇವಾ ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ನೋಂದಣಿ",
+      "hi-IN": "आधिकारिक पासपोर्ट सेवा पोर्टल पर पंजीकरण"
+    },
+    "detail_i18n": {
+      "en-IN": "Beware fake lookalike sites. Always verify the URL ends in passportindia.gov.in before entering details.",
+      "kn-IN": "ನಕಲಿ ವೆಬ್‌ಸೈಟ್‌ಗಳ ಬಗ್ಗೆ ಎಚ್ಚರ. passportindia.gov.in ಎಂಬುದನ್ನು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.",
+      "hi-IN": "नकली साइटों से बचें। हमेशा passportindia.gov.in यूआरएल जाँचें।"
+    },
+    "plain_detail_i18n": {
+      "en-IN": "Check the \".gov.in\" in the address bar before paying anything.",
+      "kn-IN": "ಹಣ ಕಟ್ಟುವ ಮುನ್ನ \".gov.in\" ಇರುವುದನ್ನು ಖಚಿತಪಡಿಸಿ.",
+      "hi-IN": "भुगतान से पहले \".gov.in\" ज़रूर देख लें।"
+    },
+    "mode": "online",
+    "estimated_time_i18n": {
+      "en-IN": "15 min",
+      "kn-IN": "15 ನಿಮಿಷ",
+      "hi-IN": "15 मिनट"
+    },
+    "portal_url": "https://www.passportindia.gov.in/",
+    "tip_i18n": null
+  },
+  {
+    "id": "pp-2",
+    "service_id": "passport",
+    "sort_order": 2,
+    "title_i18n": {
+      "en-IN": "Pay fee & book PSK appointment",
+      "kn-IN": "ಶುಲ್ಕ ಪಾವತಿಸಿ PSK ಸ್ಲಾಟ್ ಬುಕ್ ಮಾಡಿ",
+      "hi-IN": "शुल्क दें व PSK स्लॉट बुक करें"
+    },
+    "detail_i18n": {
+      "en-IN": "Pay ₹1,500 (36 pages Normal) or ₹3,500 (Tatkaal) and print the ARN Appointment Receipt.",
+      "kn-IN": "₹1,500 (ಸಾಮಾನ್ಯ) ಅಥವಾ ₹3,500 (ತತ್ಕಾಲ್) ಪಾವತಿಸಿ ARN ರಸೀದಿ ಮುದ್ರಿಸಿ.",
+      "hi-IN": "₹1,500 (सामान्य) या ₹3,500 (तत्काल) भरकर ARN रसीद प्रिंट करें।"
+    },
+    "plain_detail_i18n": {
+      "en-IN": "Reach PSK 15 minutes before your printed slot time.",
+      "kn-IN": "ಮುದ್ರಿತ ಸಮಯಕ್ಕಿಂತ 15 ನಿಮಿಷ ಮುಂಚೆ PSK ತಲುಪಿ.",
+      "hi-IN": "तय समय से 15 मिनट पहले PSK पहुँच जाएँ।"
+    },
+    "mode": "online",
+    "estimated_time_i18n": {
+      "en-IN": "10 min",
+      "kn-IN": "10 ನಿಮಿಷ",
+      "hi-IN": "10 मिनट"
+    },
+    "portal_url": null,
+    "tip_i18n": null
+  },
+  {
+    "id": "pp-3",
+    "service_id": "passport",
+    "sort_order": 3,
+    "title_i18n": {
+      "en-IN": "Complete Counters A → B → C at PSK",
+      "kn-IN": "PSK ಯಲ್ಲಿ ಕೌಂಟರ್ A → B → C ಪೂರ್ಣಗೊಳಿಸಿ",
+      "hi-IN": "PSK पर काउंटर A → B → C पूरा करें"
+    },
+    "detail_i18n": {
+      "en-IN": "Counter A handles photo/biometrics; Counter B verifies originals; Counter C grants final dispatch approval.",
+      "kn-IN": "ಕೌಂಟರ್ A: ಫೋಟೋ/ಬಯೋಮೆಟ್ರಿಕ್; B: ಮೂಲ ದಾಖಲೆ ಪರಿಶೀಲನೆ; C: ಅಂತಿಮ ಅನುಮೋದನೆ.",
+      "hi-IN": "काउंटर A: फ़ोटो/बायोमेट्रिक; B: दस्तावेज़ जाँच; C: अंतिम मंज़ूरी।"
+    },
+    "plain_detail_i18n": {
+      "en-IN": "Skip paid SMS add-ons unless you want them — basic alerts are free online.",
+      "kn-IN": "ಉಚಿತ ಸ್ಥಿತಿ ಆನ್‌ಲೈನ್‌ನಲ್ಲೇ ಸಿಗುತ್ತದೆ; ಅನಗತ್ಯ ಹೆಚ್ಚುವರಿ ಸೇವೆ ಬೇಡ.",
+      "hi-IN": "आवेदन स्थिति ऑनलाइन मुफ़्त दिखती है — अतिरिक्त चार्ज ज़रूरी नहीं।"
+    },
+    "mode": "office",
+    "estimated_time_i18n": {
+      "en-IN": "60–90 min",
+      "kn-IN": "60–90 ನಿಮಿಷ",
+      "hi-IN": "60–90 मिनट"
+    },
+    "portal_url": null,
+    "tip_i18n": null
+  },
+  {
+    "id": "pp-4",
+    "service_id": "passport",
+    "sort_order": 4,
+    "title_i18n": {
+      "en-IN": "Police verification & Speed Post delivery",
+      "kn-IN": "ಪೊಲೀಸ್ ಪರಿಶೀಲನೆ ಮತ್ತು ಸ್ಪೀಡ್ ಪೋಸ್ಟ್",
+      "hi-IN": "पुलिस सत्यापन व स्पीड पोस्ट डिलीवरी"
+    },
+    "detail_i18n": {
+      "en-IN": "Keep originals handy when local police call for address check; passport arrives by India Speed Post.",
+      "kn-IN": "ಪೊಲೀಸ್ ವಿಳಾಸ ಪರಿಶೀಲನೆಗೆ ಮೂಲ ದಾಖಲೆ ಸಿದ್ಧವಿಡಿ; ಪಾಸ್‌ಪೋರ್ಟ್ ಸ್ಪೀಡ್ ಪೋಸ್ಟ್‌ನಲ್ಲಿ ಬರುತ್ತದೆ.",
+      "hi-IN": "पुलिस जाँच के लिए मूल दस्तावेज़ पास रखें; पासपोर्ट स्पीड पोस्ट से घर आता है।"
+    },
+    "plain_detail_i18n": {
+      "en-IN": "Be at home on the day police schedule verification.",
+      "kn-IN": "ಪೊಲೀಸ್ ಪರಿಶೀಲನೆ ದಿನ ಮನೆಯಲ್ಲಿಯೇ ಇರಿ.",
+      "hi-IN": "पुलिस सत्यापन वाले दिन घर पर मौजूद रहें।"
+    },
+    "mode": "office",
+    "estimated_time_i18n": {
+      "en-IN": "7–21 days",
+      "kn-IN": "7–21 ದಿನ",
+      "hi-IN": "7–21 दिन"
+    },
+    "portal_url": null,
+    "tip_i18n": null
+  },
+  {
+    "id": "cc-1",
+    "service_id": "caste-cert",
+    "sort_order": 1,
+    "title_i18n": {
+      "en-IN": "Verify exact sub-category & form type",
+      "kn-IN": "ನಿಖರ ಉಪ-ಜಾತಿ ಮತ್ತು ಫಾರ್ಮ್ ಪ್ರಕಾರ ಪರಿಶೀಲಿಸಿ",
+      "hi-IN": "सही उप-श्रेणी व फ़ॉर्म प्रकार जाँचें"
+    },
+    "detail_i18n": {
+      "en-IN": "State list and Central OBC (NCL) lists can update periodically. Always double-check your notification wording on Nadakacheri.",
+      "kn-IN": "ರಾಜ್ಯ ಮತ್ತು ಕೇಂದ್ರ ಪಟ್ಟಿಗಳು ಕಾಲಕಾಲಕ್ಕೆ ನವೀಕರಣಗೊಳ್ಳಬಹುದು — ನಾಡಕಚೇರಿಯಲ್ಲಿ ಪರಿಶೀಲಿಸಿ.",
+      "hi-IN": "राज्य व केंद्रीय सूची समय-समय पर अपडेट होती हैं — पोर्टल पर नाम अवश्य मिलाएँ।"
+    },
+    "plain_detail_i18n": {
+      "en-IN": "Check whether your college wants State or Central format before applying.",
+      "kn-IN": "ಕಾಲೇಜಿಗೆ ರಾಜ್ಯ ಫಾರ್ಮ್ಯಾಟ್ ಬೇಕೋ ಕೇಂದ್ರ ಫಾರ್ಮ್ಯಾಟ್ ಬೇಕೋ ಕೇಳಿ ತಿಳಿಯಿರಿ.",
+      "hi-IN": "पहले कॉलेज से पूछें कि राज्य फ़ॉर्मेट चाहिए या केंद्रीय।"
+    },
+    "mode": "both",
+    "estimated_time_i18n": {
+      "en-IN": "5 min",
+      "kn-IN": "5 ನಿಮಿಷ",
+      "hi-IN": "5 मिनट"
+    },
+    "portal_url": null,
+    "tip_i18n": null
+  },
+  {
+    "id": "cc-2",
+    "service_id": "caste-cert",
+    "sort_order": 2,
+    "title_i18n": {
+      "en-IN": "File on Nadakacheri or Janasnehi Kendra",
+      "kn-IN": "ನಾಡಕಚೇರಿ ಅಥವಾ ಜನಸ್ನೇಹಿ ಕೇಂದ್ರದಲ್ಲಿ ಅರ್ಜಿ",
+      "hi-IN": "नाडकाचेरी या जनस्नेही केंद्र पर आवेदन"
+    },
+    "detail_i18n": {
+      "en-IN": "Submit Form D/E/F with parent proof and TC. Official fee is ₹15–₹25.",
+      "kn-IN": "ಪೋಷಕರ ದಾಖಲೆ ಮತ್ತು TC ಯೊಂದಿಗೆ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ. ಅಧಿಕೃತ ಶುಲ್ಕ ₹15–₹25.",
+      "hi-IN": "अभिभावक प्रमाण और TC के साथ फ़ॉर्म जमा करें। सरकारी शुल्क ₹15–₹25 है।"
+    },
+    "plain_detail_i18n": {
+      "en-IN": "Keep the acknowledgement slip with RD number safely.",
+      "kn-IN": "RD ಸಂಖ್ಯೆಯಿರುವ ಸ್ವೀಕೃತಿ ರಸೀದಿ ಜೋಪಾನವಾಗಿಡಿ.",
+      "hi-IN": "RD नंबर वाली पावती पर्ची संभालें।"
+    },
+    "mode": "both",
+    "estimated_time_i18n": {
+      "en-IN": "15 min",
+      "kn-IN": "15 ನಿಮಿಷ",
+      "hi-IN": "15 मिनट"
+    },
+    "portal_url": "https://nadakacheri.karnataka.gov.in/",
+    "tip_i18n": null
+  },
+  {
+    "id": "cc-3",
+    "service_id": "caste-cert",
+    "sort_order": 3,
+    "title_i18n": {
+      "en-IN": "Track Revenue Inspector field check",
+      "kn-IN": "ಕಂದಾಯ ನಿರೀಕ್ಷಕರ ಪರಿಶೀಲನೆ ಟ್ರ್ಯಾಕ್ ಮಾಡಿ",
+      "hi-IN": "राजस्व निरीक्षक जाँच ट्रैक करें"
+    },
+    "detail_i18n": {
+      "en-IN": "Use your request number on Nadakacheri status page; respond promptly if the RI requests an original TC glance.",
+      "kn-IN": "ನಾಡಕಚೇರಿ ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ಸ್ಥಿತಿ ನೋಡಿ. ಕೇಳಿದರೆ ಮೂಲ TC ತೋರಿಸಿ.",
+      "hi-IN": "पोर्टल पर स्थिति देखें। माँगे जाने पर मूल TC दिखाएँ।"
+    },
+    "plain_detail_i18n": {
+      "en-IN": "Approval normally completes in 2–3 weeks.",
+      "kn-IN": "ಸಾಮಾನ್ಯವಾಗಿ 2–3 ವಾರಗಳಲ್ಲಿ ಮಂಜೂರಾಗುತ್ತದೆ.",
+      "hi-IN": "आमतौर पर 2–3 हफ़्ते में मंज़ूर होता है।"
+    },
+    "mode": "online",
+    "estimated_time_i18n": {
+      "en-IN": "15–21 days",
+      "kn-IN": "15–21 ದಿನ",
+      "hi-IN": "15–21 दिन"
+    },
+    "portal_url": null,
+    "tip_i18n": null
+  },
+  {
+    "id": "cc-4",
+    "service_id": "caste-cert",
+    "sort_order": 4,
+    "title_i18n": {
+      "en-IN": "Download digitally signed RD certificate",
+      "kn-IN": "ಡಿಜಿಟಲ್ ಸಹಿ ಇರುವ RD ಪತ್ರ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
+      "hi-IN": "डिजिटल हस्ताक्षर वाला RD प्रमाण पत्र डाउनलोड करें"
+    },
+    "detail_i18n": {
+      "en-IN": "Print once for backups; SC/ST certificates stay valid lifelong while OBC/income-linked ones need periodic renewal.",
+      "kn-IN": "SC/ST ಪ್ರಮಾಣಪತ್ರ ಜೀವಮಾನ ಮಾನ್ಯ; OBC/ಆದಾಯ ಆಧಾರಿತ ಪತ್ರಗಳನ್ನು ನವೀಕರಿಸಬೇಕು.",
+      "hi-IN": "SC/ST प्रमाण पत्र आजीवन मान्य होते हैं; OBC/आय आधारित पत्रादि नवीनीकरण माँगते हैं।"
+    },
+    "plain_detail_i18n": {
+      "en-IN": "Save the PDF safely for college and job portals.",
+      "kn-IN": "ಕಾಲೇಜು ಮತ್ತು ಉದ್ಯೋಗಕ್ಕಾಗಿ PDF ಉಳಿಸಿಡಿ.",
+      "hi-IN": "कॉलेज व नौकरी के लिए PDF सहेजें।"
+    },
+    "mode": "online",
+    "estimated_time_i18n": {
+      "en-IN": "2 min",
+      "kn-IN": "2 ನಿಮಿಷ",
+      "hi-IN": "2 मिनट"
+    },
+    "portal_url": null,
+    "tip_i18n": null
+  },
+  {
+    "id": "dl-1",
+    "service_id": "driving-license",
+    "sort_order": 1,
+    "title_i18n": {
+      "en-IN": "Select Karnataka on Parivahan Sarathi",
+      "kn-IN": "Parivahan Sarathi ಯಲ್ಲಿ ಕರ್ನಾಟಕ ಆಯ್ಕೆಮಾಡಿ",
+      "hi-IN": "Parivahan Sarathi पर कर्नाटक चुनें"
+    },
+    "detail_i18n": {
+      "en-IN": "Choose \"Apply for Learner Licence\" → \"Submit via Aadhaar Authentication\" to avoid visiting RTO for LL.",
+      "kn-IN": "LL ಗಾಗಿ RTO ಗೆ ಹೋಗುವುದನ್ನು ತಪ್ಪಿಸಲು \"Submit via Aadhaar Authentication\" ಆರಿಸಿ.",
+      "hi-IN": "LL के लिए RTO न जाना पड़े इसलिए \"आधार ऑथेंटिकेशन\" विकल्प चुनें।"
+    },
+    "plain_detail_i18n": {
+      "en-IN": "Always double-check your RTO code (KA-01 Koramangala, KA-05 Jayanagar, etc.).",
+      "kn-IN": "ನಿಮ್ಮ RTO ಕೋಡ್ ಸರಿಯಾಗಿ ಆರಿಸಿ (KA-01, KA-05 ಇತ್ಯಾದಿ).",
+      "hi-IN": "अपने घर के पते वाला सही RTO कोड चुनें।"
+    },
+    "mode": "online",
+    "estimated_time_i18n": {
+      "en-IN": "10 min",
+      "kn-IN": "10 ನಿಮಿಷ",
+      "hi-IN": "10 मिनट"
+    },
+    "portal_url": "https://sarathi.parivahan.gov.in/",
+    "tip_i18n": null
+  },
+  {
+    "id": "dl-2",
+    "service_id": "driving-license",
+    "sort_order": 2,
+    "title_i18n": {
+      "en-IN": "Watch safety video & pass LL quiz",
+      "kn-IN": "ಸುರಕ್ಷತಾ ವಿಡಿಯೋ ನೋಡಿ LL ಪರೀಕ್ಷೆ ಬರೆಯಿರಿ",
+      "hi-IN": "सुरक्षा वीडियो देख LL टेस्ट पास करें"
+    },
+    "detail_i18n": {
+      "en-IN": "Score at least 9/15 on the road-sign quiz via webcam proctoring; download LL PDF instantly.",
+      "kn-IN": "ವೆಬ್‌ಕ್ಯಾಮ್ ಮೂಲಕ 15 ರಲ್ಲಿ ಕನಿಷ್ಠ 9 ಅಂಕ ಗಳಿಸಿ ತಕ್ಷಣ LL PDF ಪಡೆಯಿರಿ.",
+      "hi-IN": "वेबकैम टेस्ट में 15 में से कम से कम 9 अंक लाकर तुरंत LL PDF डाउनलोड करें।"
+    },
+    "plain_detail_i18n": {
+      "en-IN": "Sit in a quiet, bright room — nobody else should enter the camera frame.",
+      "kn-IN": "ಬೆಳಕಿರುವ ಶಾಂತ ಕೋಣೆಯಲ್ಲಿ ಒಬ್ಬರೇ ಕುಳಿತು ಪರೀಕ್ಷೆ ಬರೆಯಿರಿ.",
+      "hi-IN": "रोशनी वाले शांत कमरे में अकेले बैठकर टेस्ट दें।"
+    },
+    "mode": "online",
+    "estimated_time_i18n": {
+      "en-IN": "20 min",
+      "kn-IN": "20 ನಿಮಿಷ",
+      "hi-IN": "20 मिनट"
+    },
+    "portal_url": null,
+    "tip_i18n": null
+  },
+  {
+    "id": "dl-3",
+    "service_id": "driving-license",
+    "sort_order": 3,
+    "title_i18n": {
+      "en-IN": "Wait 30 days & book RTO test slot",
+      "kn-IN": "30 ದಿನ ಕಾದು RTO ಪರೀಕ್ಷೆ ಸ್ಲಾಟ್ ಬುಕ್ ಮಾಡಿ",
+      "hi-IN": "30 दिन बाद RTO टेस्ट स्लॉट बुक करें"
+    },
+    "detail_i18n": {
+      "en-IN": "Apply for Permanent DL on Sarathi, pay ₹700–₹1,000 official test + smart-card fee, and bring your own vehicle (or insured trainer car).",
+      "kn-IN": "ಶಾಶ್ವತ DL ಗೆ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ ಅಧಿಕೃತ ಶುಲ್ಕ ಕಟ್ಟಿ, ವಾಹನದ RC/ವಿಮೆ ಸಹಿತ RTO ಗೆ ಬನ್ನಿ.",
+      "hi-IN": "स्थायी DL हेतु सरकारी शुल्क भरें व वाहन के RC/बीमा सहित RTO पहुँचें।"
+    },
+    "plain_detail_i18n": {
+      "en-IN": "Bring RC, Pollution (PUC), Insurance papers & printed slot slip.",
+      "kn-IN": "RC, PUC, ವಿಮೆ ಮತ್ತು ಮುದ್ರಿತ ಸ್ಲಾಟ್ ರಸೀದಿ ತಪ್ಪದೆ ತನ್ನಿ.",
+      "hi-IN": "RC, PUC, बीमा व प्रिंटेड स्लॉट पर्ची साथ लाएँ।"
+    },
+    "mode": "office",
+    "estimated_time_i18n": {
+      "en-IN": "60 min at RTO",
+      "kn-IN": "RTO ನಲ್ಲಿ 60 ನಿಮಿಷ",
+      "hi-IN": "RTO पर 60 मिनट"
+    },
+    "portal_url": null,
+    "tip_i18n": null
+  },
+  {
+    "id": "dl-4",
+    "service_id": "driving-license",
+    "sort_order": 4,
+    "title_i18n": {
+      "en-IN": "Smart Card DL delivered by Speed Post",
+      "kn-IN": "ಸ್ಪೀಡ್ ಪೋಸ್ಟ್‌ನಲ್ಲಿ ಸ್ಮಾರ್ಟ್ ಕಾರ್ಡ್ DL",
+      "hi-IN": "स्पीड पोस्ट से स्मार्ट कार्ड DL"
+    },
+    "detail_i18n": {
+      "en-IN": "Also pull your DL instantly into DigiLocker / mParivahan — legally valid for traffic stops!",
+      "kn-IN": "ತಕ್ಷಣ DigiLocker / mParivahan ನಲ್ಲಿ DL ಸೇರಿಸಿ — ಸಂಚಾರ ತಪಾಸಣೆಗೆ ಸಂಪೂರ್ಣ ಮಾನ್ಯ.",
+      "hi-IN": "DigiLocker / mParivahan पर तुरंत DL जोड़ लें — ट्रैफ़िक जाँच में पूर्णतः मान्य है।"
+    },
+    "plain_detail_i18n": {
+      "en-IN": "Your digital DL works even before the plastic card arrives.",
+      "kn-IN": "ಪ್ಲಾಸ್ಟಿಕ್ ಕಾರ್ಡ್ ಬರುವ ಮುನ್ನವೇ ಡಿಜಿಟಲ್ DL ಬಳಸಬಹುದು.",
+      "hi-IN": "प्लास्टिक कार्ड आने से पहले डिजिटल DL चल जाता है।"
+    },
+    "mode": "online",
+    "estimated_time_i18n": {
+      "en-IN": "7–20 days",
+      "kn-IN": "7–20 ದಿನ",
+      "hi-IN": "7–20 दिन"
+    },
+    "portal_url": null,
+    "tip_i18n": null
+  },
+  {
+    "id": "vid-1",
+    "service_id": "voter-id",
+    "sort_order": 1,
+    "title_i18n": {
+      "en-IN": "Sign up on voters.eci.gov.in",
+      "kn-IN": "voters.eci.gov.in ನಲ್ಲಿ ನೋಂದಾಯಿಸಿ",
+      "hi-IN": "voters.eci.gov.in पर साइन-अप करें"
+    },
+    "detail_i18n": {
+      "en-IN": "Create a quick OTP account with your mobile number (or use the official Voter Helpline App).",
+      "kn-IN": "ಮೊಬೈಲ್ OTP ಮೂಲಕ ಖಾತೆ ತೆರೆಯಿರಿ ಅಥವಾ Voter Helpline ಆ್ಯಪ್ ಬಳಸಿ.",
+      "hi-IN": "मोबाइल OTP से खाता बनाएँ या आधिकारिक Voter Helpline ऐप इस्तेमाल करें।"
+    },
+    "plain_detail_i18n": {
+      "en-IN": "Completely free — never use paid third-party websites.",
+      "kn-IN": "ಸಂಪೂರ್ಣ ಉಚಿತ — ಹಣ ಕೇಳುವ ವೆಬ್‌ಸೈಟ್‌ಗಳನ್ನು ಬಳಸಬೇಡಿ.",
+      "hi-IN": "पूरी तरह मुफ़्त — पैसे माँगने वाली किसी साइट से बचें।"
+    },
+    "mode": "online",
+    "estimated_time_i18n": {
+      "en-IN": "3 min",
+      "kn-IN": "3 ನಿಮಿಷ",
+      "hi-IN": "3 मिनट"
+    },
+    "portal_url": "https://voters.eci.gov.in/",
+    "tip_i18n": null
+  },
+  {
+    "id": "vid-2",
+    "service_id": "voter-id",
+    "sort_order": 2,
+    "title_i18n": {
+      "en-IN": "Submit Form 6 or Form 8",
+      "kn-IN": "ಫಾರ್ಮ್ 6 ಅಥವಾ ಫಾರ್ಮ್ 8 ಸಲ್ಲಿಸಿ",
+      "hi-IN": "फ़ॉर्म 6 या फ़ॉर्म 8 जमा करें"
+    },
+    "detail_i18n": {
+      "en-IN": "Upload photo, age, and address proofs, preview every Kannada/English spelling line, and submit.",
+      "kn-IN": "ಫೋಟೋ, ವಯಸ್ಸು ಮತ್ತು ವಿಳಾಸ ದಾಖಲೆ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ ಕನ್ನಡ/ಇಂಗ್ಲಿಷ್ ಅಕ್ಷರ ಪರಿಶೀಲಿಸಿ ಸಲ್ಲಿಸಿ.",
+      "hi-IN": "फ़ोटो, आयु व पता प्रमाण अपलोड कर वर्तनी जाँचें और जमा करें।"
+    },
+    "plain_detail_i18n": {
+      "en-IN": "Double-check your regional-language name spelling so your card prints cleanly.",
+      "kn-IN": "ಕನ್ನಡದಲ್ಲಿ ಹೆಸರು ಸರಿಯಾಗಿ ಕಾಣುತ್ತಿದೆಯೇ ಎಂದು ನೋಡಿಕೊಳ್ಳಿ.",
+      "hi-IN": "अपनी भाषा में नाम की वर्तनी ज़रूर जाँच लें।"
+    },
+    "mode": "online",
+    "estimated_time_i18n": {
+      "en-IN": "8 min",
+      "kn-IN": "8 ನಿಮಿಷ",
+      "hi-IN": "8 मिनट"
+    },
+    "portal_url": null,
+    "tip_i18n": null
+  },
+  {
+    "id": "vid-3",
+    "service_id": "voter-id",
+    "sort_order": 3,
+    "title_i18n": {
+      "en-IN": "Save reference ID & BLO visit",
+      "kn-IN": "ಉಲ್ಲೇಖ ಸಂಖ್ಯೆ ಉಳಿಸಿ BLO ಪರಿಶೀಲನೆ",
+      "hi-IN": "संदर्भ नंबर सहेजें व BLO जाँच"
+    },
+    "detail_i18n": {
+      "en-IN": "Keep the Form reference number; your Booth Level Officer (BLO) may verify address via phone/door check.",
+      "kn-IN": "ಉಲ್ಲೇಖ ಸಂಖ್ಯೆ ಉಳಿಸಿ; BLO ಅಧಿಕಾರಿ ವಿಳಾಸ ದೃಢೀಕರಿಸಲು ಕರೆ ಮಾಡಬಹುದು.",
+      "hi-IN": "संदर्भ नंबर सहेजें; BLO फ़ोन या घर आकर पता जाँच सकते हैं।"
+    },
+    "plain_detail_i18n": {
+      "en-IN": "Track status easily in the Voter Helpline app.",
+      "kn-IN": "Voter Helpline ಆ್ಯಪ್‌ನಲ್ಲಿ ಸ್ಥಿತಿ ನೋಡಿ.",
+      "hi-IN": "Voter Helpline ऐप में आसानी से स्थिति देखें।"
+    },
+    "mode": "both",
+    "estimated_time_i18n": {
+      "en-IN": "10–30 days",
+      "kn-IN": "10–30 ದಿನ",
+      "hi-IN": "10–30 दिन"
+    },
+    "portal_url": null,
+    "tip_i18n": null
+  },
+  {
+    "id": "vid-4",
+    "service_id": "voter-id",
+    "sort_order": 4,
+    "title_i18n": {
+      "en-IN": "Download e-EPIC PDF",
+      "kn-IN": "ಇ-EPIC PDF ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
+      "hi-IN": "ई-EPIC PDF डाउनलोड करें"
+    },
+    "detail_i18n": {
+      "en-IN": "Once approved, download your official e-EPIC immediately; physical PVC card arrives via post.",
+      "kn-IN": "ಮಂಜೂರಾದ ತಕ್ಷಣ ಇ-EPIC ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ; PVC ಕಾರ್ಡ್ ಅಂಚೆಯಲ್ಲಿ ಬರುತ್ತದೆ.",
+      "hi-IN": "मंज़ूरी मिलते ही ई-EPIC डाउनलोड करें; PVC कार्ड डाक से आएगा।"
+    },
+    "plain_detail_i18n": {
+      "en-IN": "Keep e-EPIC PDF handy as valid ID proof across India.",
+      "kn-IN": "ಇ-EPIC ಅನ್ನು ಭಾರತದಾದ್ಯಂತ ಮಾನ್ಯ ಗುರುತಿನ ಚೀಟಿಯಾಗಿ ಬಳಸಿ.",
+      "hi-IN": "ई-EPIC पूरे भारत में वैध पहचान पत्र के रूप में मान्य है।"
+    },
+    "mode": "online",
+    "estimated_time_i18n": {
+      "en-IN": "2 min",
+      "kn-IN": "2 ನಿಮಿಷ",
+      "hi-IN": "2 मिनट"
+    },
+    "portal_url": null,
+    "tip_i18n": null
+  },
+  {
+    "id": "ssp-1",
+    "service_id": "scholarship",
+    "sort_order": 1,
+    "title_i18n": {
+      "en-IN": "Confirm RD number & bank NPCI link",
+      "kn-IN": "RD ಸಂಖ್ಯೆ ಮತ್ತು ಬ್ಯಾಂಕ್ NPCI ಲಿಂಕ್ ಖಚಿತಪಡಿಸಿ",
+      "hi-IN": "RD नंबर व बैंक NPCI लिंक जाँचें"
+    },
+    "detail_i18n": {
+      "en-IN": "Do this 3 weeks before the SSP portal closes — waiting for Nadakacheri RD approval is the #1 reason students miss deadlines.",
+      "kn-IN": "ಕೊನೆಯ ದಿನಾಂಕಕ್ಕೆ 3 ವಾರ ಮುಂಚೆಯೇ RD ಸಂಖ್ಯೆ ಸಿದ್ಧಗೊಳಿಸಿ.",
+      "hi-IN": "अंतिम तारीख़ से 3 सप्ताह पहले RD नंबर तैयार रखें — यही सबसे बड़ी देरी की वजह है।"
+    },
+    "plain_detail_i18n": {
+      "en-IN": "Check your Income Certificate date and ask your bank if NPCI DBT is \"Active\".",
+      "kn-IN": "ಆದಾಯ ಪತ್ರದ ದಿನಾಂಕ ಮತ್ತು ಬ್ಯಾಂಕ್ NPCI \"ಸಕ್ರಿಯ\" ಇದೆಯೇ ಕೇಳಿ.",
+      "hi-IN": "आय प्रमाण पत्र की वैधता और बैंक में NPCI \"सक्रिय\" स्थिति जाँच लें।"
+    },
+    "mode": "both",
+    "estimated_time_i18n": {
+      "en-IN": "10 min",
+      "kn-IN": "10 ನಿಮಿಷ",
+      "hi-IN": "10 मिनट"
+    },
+    "portal_url": null,
+    "tip_i18n": null
+  },
+  {
+    "id": "ssp-nsp-otr",
+    "service_id": "scholarship",
+    "sort_order": 2,
+    "title_i18n": {
+      "en-IN": "Register NSP-OTR (if applying to BCWD, ST, or Social Welfare)",
+      "kn-IN": "NSP-OTR ನೋಂದಣಿ ಮಾಡಿ (BCWD, ST ಅಥವಾ ಸಮಾಜ ಕಲ್ಯಾಣ ಇಲಾಖೆಗಳಿಗೆ)",
+      "hi-IN": "NSP-OTR पंजीकरण करें (BCWD, ST या समाज कल्याण विभाग हेतु)"
+    },
+    "detail_i18n": {
+      "en-IN": "For FY 2026-27, NSP One-Time Registration (OTR) is mandatory for Backward Classes Welfare, Scheduled Tribe Welfare, and Social Welfare department schemes (not required for every SSP department). Register at scholarships.gov.in/otrapplication.",
+      "kn-IN": "2026-27ನೇ ಸಾಲಿಗೆ ಹಿಂದುಳಿದ ವರ್ಗಗಳ ಕಲ್ಯಾಣ, ಪರಿಶಿಷ್ಟ ಪಂಗಡಗಳ ಕಲ್ಯಾಣ ಮತ್ತು ಸಮಾಜ ಕಲ್ಯಾಣ ಇಲಾಖೆ ಯೋಜನೆಗಳಿಗೆ NSP-OTR ನೋಂದಣಿ ಕಡ್ಡಾಯ (ಎಲ್ಲಾ SSP ಇಲಾಖೆಗಳಿಗೆ ಅಲ್ಲ). scholarships.gov.in/otrapplication ನಲ್ಲಿ ನೋಂದಾಯಿಸಿ.",
+      "hi-IN": "वित्त वर्ष 2026-27 के लिए पिछड़ा वर्ग कल्याण, अनुसूचित जनजाति कल्याण और समाज कल्याण विभाग की योजनाओं हेतु NSP-OTR अनिवार्य है (सभी SSP विभागों के लिए नहीं)। scholarships.gov.in/otrapplication पर पंजीकरण करें।"
+    },
+    "plain_detail_i18n": {
+      "en-IN": "Needed only for BCWD, ST Welfare, and Social Welfare schemes in FY 2026-27.",
+      "kn-IN": "2026-27ರಲ್ಲಿ BCWD, ST ಮತ್ತು ಸಮಾಜ ಕಲ್ಯಾಣ ಯೋಜನೆಗಳಿಗೆ ಮಾತ್ರ ಅಗತ್ಯ.",
+      "hi-IN": "2026-27 में केवल BCWD, ST व समाज कल्याण योजनाओं के लिए आवश्यक।"
+    },
+    "mode": "online",
+    "estimated_time_i18n": null,
+    "portal_url": "https://scholarships.gov.in/otrapplication/#/registration-page",
+    "tip_i18n": null
+  },
+  {
+    "id": "ssp-2",
+    "service_id": "scholarship",
+    "sort_order": 3,
+    "title_i18n": {
+      "en-IN": "Create SSP ID & complete Aadhaar e-KYC",
+      "kn-IN": "SSP ID ರಚಿಸಿ ಆಧಾರ್ e-KYC ಮಾಡಿ",
+      "hi-IN": "SSP ID बनाएँ व आधार e-KYC करें"
+    },
+    "detail_i18n": {
+      "en-IN": "Open the canonical portal ssp.karnataka.gov.in or go directly to the FY 2026-27 Post-Matric login (ssp.postmatric.karnataka.gov.in/post_sa_2627/login), complete Aadhaar + Kutumba verification, and fetch university/college data.",
+      "kn-IN": "ಅಧಿಕೃತ ಪೋರ್ಟಲ್ ssp.karnataka.gov.in ಅಥವಾ ನೇರ FY 2026-27 Post-Matric ಲಾಗಿನ್ (ssp.postmatric.karnataka.gov.in/post_sa_2627/login) ತೆರೆಯಿರಿ, ಆಧಾರ್ + ಕುಟುಂಬ ಪರಿಶೀಲನೆ ಪೂರ್ಣಗೊಳಿಸಿ ಮತ್ತು ವಿಶ್ವವಿದ್ಯಾಲಯ/ಕಾಲೇಜು ವಿವರಗಳನ್ನು ಪಡೆಯಿರಿ.",
+      "hi-IN": "आधिकारिक पोर्टल ssp.karnataka.gov.in या सीधे FY 2026-27 पोस्ट-मैट्रिक लॉगिन (ssp.postmatric.karnataka.gov.in/post_sa_2627/login) खोलें, आधार व कुटुंब सत्यापन पूरा करें और विश्वविद्यालय/कॉलेज डेटा प्राप्त करें।"
+    },
+    "plain_detail_i18n": {
+      "en-IN": "Keep your SSLC hall ticket number handy.",
+      "kn-IN": "SSLC ನೋಂದಣಿ ಸಂಖ್ಯೆ ಕೈಯಲ್ಲಿಡಿ.",
+      "hi-IN": "10वीं का रजिस्ट्रेशन नंबर पास रखें।"
+    },
+    "mode": "online",
+    "estimated_time_i18n": {
+      "en-IN": "15 min",
+      "kn-IN": "15 ನಿಮಿಷ",
+      "hi-IN": "15 मिनट"
+    },
+    "portal_url": "https://ssp.postmatric.karnataka.gov.in/post_sa_2627/login",
+    "tip_i18n": null
+  },
+  {
+    "id": "ssp-3",
+    "service_id": "scholarship",
+    "sort_order": 4,
+    "title_i18n": {
+      "en-IN": "Submit PDFs & download acknowledgement",
+      "kn-IN": "PDF ಅಪ್‌ಲೋಡ್ ಮಾಡಿ ರಸೀದಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
+      "hi-IN": "PDF अपलोड कर पावती डाउनलोड करें"
+    },
+    "detail_i18n": {
+      "en-IN": "Upload ≤500 KB compressed scans, submit application, and print the SSP Acknowledgement for your College Nodal Officer.",
+      "kn-IN": "500 KB ಒಳಗಿನ PDF ಅಪ್‌ಲೋಡ್ ಮಾಡಿ, ರಸೀದಿ ಪ್ರಿಂಟ್ ಮಾಡಿ ಕಾಲೇಜು ನೋಡಲ್ ಅಧಿಕಾರಿಗೆ ನೀಡಿ.",
+      "hi-IN": "500 KB से छोटी PDF अपलोड करें व पावती प्रिंट कर कॉलेज नोडल अधिकारी को दें।"
+    },
+    "plain_detail_i18n": {
+      "en-IN": "Don’t stop after clicking Submit — hand the printout to your college desk!",
+      "kn-IN": "ಸಲ್ಲಿಸಿದ ನಂತರ ಮುಗಿಯಲಿಲ್ಲ — ಪ್ರಿಂಟ್‌ಔಟ್ ಅನ್ನು ಕಾಲೇಜಿಗೆ ತಪ್ಪದೆ ಕೊಡಿ!",
+      "hi-IN": "सबमिट के बाद प्रिंटआउट कॉलेज कार्यालय में जमा करना न भूलें!"
+    },
+    "mode": "both",
+    "estimated_time_i18n": {
+      "en-IN": "10 min",
+      "kn-IN": "10 ನಿಮಿಷ",
+      "hi-IN": "10 मिनट"
+    },
+    "portal_url": null,
+    "tip_i18n": null
+  },
+  {
+    "id": "ssp-4",
+    "service_id": "scholarship",
+    "sort_order": 5,
+    "title_i18n": {
+      "en-IN": "Track e-Attestation & DBT payout",
+      "kn-IN": "e-Attestation ಮತ್ತು DBT ಜಮೆ ಟ್ರ್ಯಾಕ್ ಮಾಡಿ",
+      "hi-IN": "e-Attestation व DBT भुगतान ट्रैक करें"
+    },
+    "detail_i18n": {
+      "en-IN": "Monitor \"Push to DBT\" status in your SSP dashboard after college and taluk officer approval.",
+      "kn-IN": "ಕಾಲೇಜು ಮತ್ತು ತಾಲೂಕು ಅಧಿಕಾರಿ ಮಂಜೂರಾತಿಯ ನಂತರ \"Push to DBT\" ಸ್ಥಿತಿ ಗಮನಿಸಿ.",
+      "hi-IN": "कॉलेज व विभाग मंज़ूरी के बाद डैशबोर्ड पर \"Push to DBT\" स्थिति देखें।"
+    },
+    "plain_detail_i18n": {
+      "en-IN": "Check deadlines every season — portals often extend dates officially.",
+      "kn-IN": "ಪ್ರತಿ ವರ್ಷ ಕೊನೆಯ ದಿನಾಂಕಗಳನ್ನು ಅಧಿಕೃತ ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ಪರಿಶೀಲಿಸಿ.",
+      "hi-IN": "हर सत्र में अंतिम तिथि आधिकारिक पोर्टल पर ज़रूर जाँचें।"
+    },
+    "mode": "online",
+    "estimated_time_i18n": null,
+    "portal_url": null,
+    "tip_i18n": null
+  }
+]
