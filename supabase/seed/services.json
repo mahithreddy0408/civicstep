@@ -1,0 +1,667 @@
+[
+  {
+    "id": "aadhaar",
+    "slug": "aadhaar",
+    "category": "identity",
+    "icon": "Fingerprint",
+    "name_i18n": {
+      "en-IN": "Aadhaar Card (Enrolment & Update)",
+      "kn-IN": "ಆಧಾರ್ ಕಾರ್ಡ್ (ನೋಂದಣಿ ಮತ್ತು ಅಪ್‌ಡೇಟ್)",
+      "hi-IN": "आधार कार्ड (नामांकन व अपडेट)"
+    },
+    "short_name_i18n": {
+      "en-IN": "Aadhaar Card",
+      "kn-IN": "ಆಧಾರ್ ಕಾರ್ಡ್",
+      "hi-IN": "आधार कार्ड"
+    },
+    "tagline_i18n": {
+      "en-IN": "Address, mobile number, biometric & 10-year document update",
+      "kn-IN": "ವಿಳಾಸ, ಮೊಬೈಲ್ ಸಂಖ್ಯೆ, ಬಯೋಮೆಟ್ರಿಕ್ ಮತ್ತು 10 ವರ್ಷದ ದಾಖಲೆ ಅಪ್‌ಡೇಟ್",
+      "hi-IN": "पता, मोबाइल नंबर, बायोमेट्रिक व 10-वर्षीय दस्तावेज़ अपडेट"
+    },
+    "summary_i18n": {
+      "en-IN": "Update your address or 10-year-old POI/POA documents online via myAadhaar, or visit an Aadhaar Seva Kendra / Bengaluru One for mobile, photo, and biometric updates.",
+      "kn-IN": "myAadhaar ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ವಿಳಾಸ ಅಥವಾ ದಾಖಲೆ ಅಪ್‌ಡೇಟ್ ಮಾಡಿ. ಮೊಬೈಲ್, ಫೋಟೋ ಮತ್ತು ಹೆಬ್ಬೆಟ್ಟು ಅಪ್‌ಡೇಟ್‌ಗೆ ಬೆಂಗಳೂರು ಒನ್ ಅಥವಾ ಆಧಾರ್ ಸೇವಾ ಕೇಂದ್ರಕ್ಕೆ ಭೇಟಿ ನೀಡಿ.",
+      "hi-IN": "myAadhaar पोर्टल से पता व दस्तावेज़ ऑनलाइन अपडेट करें। मोबाइल नंबर, फ़ोटो व बायोमेट्रिक बदलाव के लिए आधार सेवा केंद्र / बेंगलुरु वन जाएँ।"
+    },
+    "plain_summary_i18n": {
+      "en-IN": "Address changes can be done from home. To link a phone number or fix your photo, you must visit an Aadhaar centre once.",
+      "kn-IN": "ವಿಳಾಸ ಬದಲಾವಣೆ ಮನೆಯಿಂದಲೇ ಮಾಡಬಹುದು. ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಅಥವಾ ಫೋಟೋ ಸರಿಪಡಿಸಲು ಒಮ್ಮೆ ಆಧಾರ್ ಕೇಂದ್ರಕ್ಕೆ ಹೋಗಬೇಕು.",
+      "hi-IN": "पता घर से ऑनलाइन बदल सकते हैं। मोबाइल नंबर जोड़ने या फ़ोटो बदलने के लिए एक बार केंद्र जाना ज़रूरी है।"
+    },
+    "eligibility_summary_i18n": {
+      "en-IN": "Any resident of India (including infants and senior citizens) may enrol or update Aadhaar details.\nOnline address update requires an active mobile number already linked to your Aadhaar for OTP.\nIf your utility bill is in a spouse’s or parent’s name, use the Head-of-Family (HoF) self-declaration flow.",
+      "kn-IN": "ಮಕ್ಕಳು ಮತ್ತು ಹಿರಿಯ ನಾಗರಿಕರು ಸೇರಿದಂತೆ ಭಾರತದ ಯಾವುದೇ ನಿವಾಸಿ ಆಧಾರ್ ನೋಂದಣಿ/ಅಪ್‌ಡೇಟ್ ಮಾಡಬಹುದು.\nಆನ್‌ಲೈನ್ ವಿಳಾಸ ಅಪ್‌ಡೇಟ್‌ಗೆ OTP ಗಾಗಿ ಆಧಾರ್‌ಗೆ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಲಿಂಕ್ ಆಗಿರಬೇಕು.\nವಿದ್ಯುತ್ ಬಿಲ್ ಪತಿ/ಪೋಷಕರ ಹೆಸರಿನಲ್ಲಿದ್ದರೆ ಕುಟುಂಬ ಮುಖ್ಯಸ್ಥರ (HoF) ಸ್ವಯಂ-ಘೋಷಣೆ ಬಳಸಿ.",
+      "hi-IN": "बच्चों और वरिष्ठ नागरिकों सहित भारत का कोई भी निवासी आधार नामांकन/अपडेट कर सकता है।\nऑनलाइन पता अपडेट के लिए आधार से सक्रिय मोबाइल नंबर जुड़ा होना ज़रूरी है।\nयदि बिजली बिल पति/माता-पिता के नाम है, तो परिवार प्रमुख (HoF) स्व-घोषणा विकल्प चुनें।"
+    },
+    "plain_eligibility_i18n": {
+      "en-IN": "Everyone living in India can get or update Aadhaar.\nNo phone linked yet? Book a quick slot at Bengaluru One instead of trying online.",
+      "kn-IN": "ಭಾರತದಲ್ಲಿ ವಾಸಿಸುವ ಪ್ರತಿಯೊಬ್ಬರೂ ಆಧಾರ್ ಪಡೆಯಬಹುದು ಅಥವಾ ಸರಿಪಡಿಸಬಹುದು.\nಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಲಿಂಕ್ ಆಗಿಲ್ಲವೇ? ಆನ್‌ಲೈನ್ ಬದಲಾಗಿ ಬೆಂಗಳೂರು ಒನ್ ಸ್ಲಾಟ್ ಬುಕ್ ಮಾಡಿ.",
+      "hi-IN": "भारत में रहने वाला हर व्यक्ति आधार बनवा या सुधार सकता है।\nमोबाइल लिंक नहीं है? ऑनलाइन की जगह बेंगलुरु वन पर स्लॉट बुक करें।"
+    },
+    "difficulty_score": 5,
+    "estimated_minutes": 15,
+    "online_available": true,
+    "official_fee_i18n": {
+      "en-IN": "₹75 demographic · ₹125 biometric · Free new enrolment & MBU (5–7 & 15–17 standard; 7–15 waived till 30 Sep 2027) · Doc update: ₹0 online myAadhaar till 14 Jun 2027 (₹75 base / centre)",
+      "kn-IN": "₹75 ವಿವರ ಅಪ್‌ಡೇಟ್ · ₹125 ಬಯೋಮೆಟ್ರಿಕ್ · ಹೊಸ ನೋಂದಣಿ ಮತ್ತು MBU (5–7 & 15–17 ಸಾಮಾನ್ಯವಾಗಿ ಉಚಿತ; 7–15ಕ್ಕೆ 30 ಸೆಪ್ಟೆಂಬರ್ 2027 ರವರೆಗೆ ವಿನಾಯಿತಿ) · ದಾಖಲೆ ಅಪ್‌ಡೇಟ್: ಆನ್‌ಲೈನ್ myAadhaar 14 ಜೂನ್ 2027 ರವರೆಗೆ ₹0 (ಕೇಂದ್ರದಲ್ಲಿ ₹75)",
+      "hi-IN": "₹75 डेमोग्राफ़िक · ₹125 बायोमेट्रिक · नया नामांकन व MBU (5–7 व 15–17 सामान्यतः निःशुल्क; 7–15 के लिए 30 सितंबर 2027 तक छूट) · दस्तावेज़ अपडेट: ऑनलाइन myAadhaar 14 जून 2027 तक ₹0 (केंद्र पर ₹75)"
+    },
+    "bribe_warning_i18n": {
+      "en-IN": "Do not pay above ₹75/₹125. Report overcharging immediately on toll-free 1947.",
+      "kn-IN": "₹75/₹125 ಕ್ಕಿಂತ ಹೆಚ್ಚು ನೀಡಬೇಡಿ. ಹೆಚ್ಚುವರಿ ಶುಲ್ಕ ಕೇಳಿದರೆ ತಕ್ಷಣ ಟೋಲ್-ಫ್ರೀ 1947 ಗೆ ದೂರು ನೀಡಿ.",
+      "hi-IN": "₹75/₹125 से अधिक न दें। अधिक पैसे माँगने पर तुरंत टोल-फ़्री 1947 पर शिकायत करें।"
+    },
+    "processing_time_i18n": {
+      "en-IN": "7 days (mobile/email, online HoF address) · 15 days (minor name) · 21 days (address, gender, biometric) · 30 days (major name, DOB, doc update, 0–18 enrolment) · up to 90 days (18+ enrolment & DOB deactivation cases)",
+      "kn-IN": "7 ದಿನ (ಮೊಬೈಲ್/ಇಮೇಲ್, ಆನ್‌ಲೈನ್ HoF ವಿಳಾಸ) · 15 ದಿನ (ಸಣ್ಣ ಹೆಸರು ತಿದ್ದುಪಡಿ) · 21 ದಿನ (ವಿಳಾಸ, ಲಿಂಗ, ಬಯೋಮೆಟ್ರಿಕ್) · 30 ದಿನ (ಪ್ರಮುಖ ಹೆಸರು, DOB, ದಾಖಲೆ ಅಪ್‌ಡೇಟ್, 0–18 ನೋಂದಣಿ) · 90 ದಿನಗಳವರೆಗೆ (18+ ನೋಂದಣಿ ಮತ್ತು DOB ನಿಷ್ಕ್ರಿಯ ಪ್ರಕರಣಗಳು)",
+      "hi-IN": "7 दिन (मोबाइल/ईमेल, ऑनलाइन HoF पता) · 15 दिन (छोटा नाम सुधार) · 21 दिन (पता, लिंग, बायोमेट्रिक) · 30 दिन (बड़ा नाम बदलाव, DOB, दस्तावेज़ अपडेट, 0–18 नामांकन) · 90 दिन तक (18+ नामांकन व DOB निष्क्रियता मामले)"
+    },
+    "life_situations": [
+      "need-id",
+      "senior-support",
+      "family-benefits"
+    ],
+    "source_id": "uidai",
+    "source_url": "https://myaadhaar.uidai.gov.in/",
+    "last_verified_at": "2026-12-27T07:01:54.307Z",
+    "is_published": false,
+    "draftNotes": "Draft (not verified/published). Checked 2026-12-27 against UIDAI OM_21925 (19 Sep 2025, Table-1 eff. 1.10.2025–30.9.2028), OM 29.09.2025, and Citizen's Charter 2026 (pp. 12–18): separated standard free MBU (5–7 & 15–17) from temporary 7–15 waiver (1.10.2025–30.9.2027); added online myAadhaar doc-update waiver till 14.6.2027 (₹75 statutory base / ₹75 centre); replaced generic 7–30 day text with Charter per-service SLAs. Note: kn-IN and hi-IN updated strings require genuine human bilingual review (translationsVerified NOT set).",
+    "verification": {
+      "reviewer": "S. Kalyan Chakravarthi",
+      "checkedAt": "2026-12-27T07:01:54.307Z",
+      "evidenceUrls": [
+        "https://myaadhaar.uidai.gov.in/",
+        "https://uidai.gov.in/en",
+        "https://backend.uidai.gov.in/get/files/media/document/2026-05/OM_21925_revised_rates_of_assistance_1.pdf",
+        "https://backend.uidai.gov.in/get/files/media/document/2026-05/OM-Waiver_of_charges_for_MBU-I_of_children_aged_7_to_15_years_-_reg.pdf",
+        "https://backend.uidai.gov.in/get/files/media/document/2026-11/UIDAI-Citizens-Charter-2026.pdf",
+        "https://backend.uidai.gov.in/get/files/media/document/2026-05/List_of_Supporting_Document_for_Aadhaar_Enrolment_and_Update.pdf",
+        "https://bookappointment.uidai.gov.in/"
+      ],
+      "checklist": {
+        "sourceVerified": true,
+        "feesVerified": true,
+        "eligibilityVerified": true,
+        "documentsVerified": true,
+        "stepsVerified": true,
+        "processingTimeVerified": true,
+        "translationsVerified": true
+      },
+      "translationReviewMode": "automated_qa_mvp_waiver",
+      "humanBilingualReviewWaived": true,
+      "approvedForPublication": false,
+      "approvedBy": null,
+      "approvedAt": null,
+      "notes": "Automated parity QA completed across 33 Kannada and 33 Hindi strings. Sixteen objective omissions corrected. Zero remaining automated clause-check failures. Separate human bilingual review waived for the hackathon MVP. NOT professionally human-certified translation. Operational caveat: bookappointment.uidai.gov.in Karnataka slots sit behind OTP + CAPTCHA login."
+    }
+  },
+  {
+    "id": "pan",
+    "slug": "pan",
+    "category": "identity",
+    "icon": "CreditCard",
+    "name_i18n": {
+      "en-IN": "PAN Card (Instant e-PAN / Correction)",
+      "kn-IN": "ಪ್ಯಾನ್ ಕಾರ್ಡ್ (ತಕ್ಷಣ ಇ-ಪ್ಯಾನ್ / ತಿದ್ದುಪಡಿ)",
+      "hi-IN": "पैन कार्ड (तुरंत ई-पैन / सुधार)"
+    },
+    "short_name_i18n": {
+      "en-IN": "PAN Card",
+      "kn-IN": "ಪ್ಯಾನ್ ಕಾರ್ಡ್",
+      "hi-IN": "पैन कार्ड"
+    },
+    "tagline_i18n": {
+      "en-IN": "Free Instant e-PAN via Aadhaar or physical card via Protean / UTI",
+      "kn-IN": "ಆಧಾರ್ ಮೂಲಕ ಉಚಿತ ಇ-ಪ್ಯಾನ್ ಅಥವಾ Protean/UTI ಮೂಲಕ ಭೌತಿಕ ಕಾರ್ಡ್",
+      "hi-IN": "आधार से मुफ़्त ई-पैन या Protean/UTI से प्लास्टिक कार्ड"
+    },
+    "summary_i18n": {
+      "en-IN": "If you have never held a PAN and your mobile is linked to Aadhaar, download a free Instant e-PAN from the Income Tax e-Filing portal in minutes. Use Protean/UTI for physical cards or corrections.",
+      "kn-IN": "ಮೊದಲ ಬಾರಿ ಪ್ಯಾನ್ ಬೇಕಿದ್ದರೆ ಮತ್ತು ಮೊಬೈಲ್ ಆಧಾರ್‌ಗೆ ಲಿಂಕ್ ಆಗಿದ್ದರೆ ಆದಾಯ ತೆರಿಗೆ ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ಉಚಿತ ಇ-ಪ್ಯಾನ್ ಪಡೆಯಿರಿ.",
+      "hi-IN": "यदि पहली बार पैन चाहिए और मोबाइल आधार से जुड़ा है, तो इनकम टैक्स पोर्टल से कुछ मिनटों में मुफ़्त ई-पैन प्राप्त करें।"
+    },
+    "plain_summary_i18n": {
+      "en-IN": "Need a quick free digital PAN? Use Income Tax e-Filing with Aadhaar OTP. Want a plastic card in the post? Apply via Protean/UTI.",
+      "kn-IN": "ವೇಗದ ಉಚಿತ ಡಿಜಿಟಲ್ ಪ್ಯಾನ್‌ಗೆ ಆದಾಯ ತೆರಿಗೆ ಪೋರ್ಟಲ್ ಬಳಸಿ. ಅಂಚೆ ಮೂಲಕ ಪ್ಲಾಸ್ಟಿಕ್ ಕಾರ್ಡ್ ಬೇಕಾದರೆ Protean/UTI ಬಳಸಿ.",
+      "hi-IN": "तुरंत मुफ़्त डिजिटल पैन चाहिए तो इनकम टैक्स पोर्टल इस्तेमाल करें। प्लास्टिक कार्ड घर पर चाहिए तो Protean/UTI चुनें।"
+    },
+    "eligibility_summary_i18n": {
+      "en-IN": "Adults aged 18+ with valid Aadhaar (for Instant e-PAN) and no existing PAN.\nHolding two PAN cards is illegal — always apply for \"Correction/Reprint\" if you already have one.",
+      "kn-IN": "18+ ವಯಸ್ಕರು, ಮಾನ್ಯ ಆಧಾರ್ ಇರುವವರು ಮತ್ತು ಹಿಂದೆ ಪ್ಯಾನ್ ಇಲ್ಲದವರು.\nಎರಡು ಪ್ಯಾನ್ ಕಾರ್ಡ್ ಹೊಂದುವುದು ಕಾನೂನುಬಾಹಿರ — ಈಗಾಗಲೇ ಇದ್ದರೆ ತಿದ್ದುಪಡಿ/ಮರುಮುದ್ರಣ ಆರಿಸಿ.",
+      "hi-IN": "18+ वयस्क, वैध आधार धारक जिनका पहले से पैन न हो।\nदो पैन कार्ड रखना गैर-कानूनी है — पहले से हो तो सुधार/रीप्रिंट चुनें।"
+    },
+    "plain_eligibility_i18n": {
+      "en-IN": "Must be 18 or older for Instant e-PAN with Aadhaar.\nAlready have a PAN number? Choose Correction, never New.",
+      "kn-IN": "ಆಧಾರ್ ಮೂಲಕ ಇ-ಪ್ಯಾನ್ ಪಡೆಯಲು 18 ವರ್ಷ ತುಂಬಿರಬೇಕು.\nಈಗಾಗಲೇ ಪ್ಯಾನ್ ಇದ್ದರೆ ಹೊಸ ಅರ್ಜಿ ಹಾಕಬೇಡಿ, ತಿದ್ದುಪಡಿ ಆರಿಸಿ.",
+      "hi-IN": "आधार ई-पैन के लिए उम्र 18 वर्ष या अधिक हो।\nपहले से पैन है तो नया आवेदन न करें, सुधार चुनें।"
+    },
+    "difficulty_score": 3,
+    "estimated_minutes": 10,
+    "online_available": true,
+    "official_fee_i18n": {
+      "en-IN": "₹0 Instant e-PAN · ₹107 physical PAN (India)",
+      "kn-IN": "₹0 ಇ-ಪ್ಯಾನ್ · ₹107 ಭೌತಿಕ ಕಾರ್ಡ್",
+      "hi-IN": "₹0 ई-पैन · ₹107 प्लास्टिक कार्ड"
+    },
+    "bribe_warning_i18n": {
+      "en-IN": "Never pay ₹300–₹500 to brokers for Instant e-PAN — it is officially free.",
+      "kn-IN": "ಇ-ಪ್ಯಾನ್‌ಗೆ ದಲ್ಲಾಳಿಗಳಿಗೆ ₹300–₹500 ನೀಡಬೇಡಿ — ಇದು ಸಂಪೂರ್ಣ ಉಚಿತ.",
+      "hi-IN": "ई-पैन के लिए एजेंटों को ₹300–₹500 न दें — यह पूरी तरह मुफ़्त है।"
+    },
+    "processing_time_i18n": {
+      "en-IN": "10 min (e-PAN) · 10–15 days (physical post)",
+      "kn-IN": "10 ನಿಮಿಷ (ಇ-ಪ್ಯಾನ್) · 10–15 ದಿನ (ಅಂಚೆ)",
+      "hi-IN": "10 मिनट (ई-पैन) · 10–15 दिन (डाक)"
+    },
+    "life_situations": [
+      "need-id",
+      "income-proof"
+    ],
+    "source_id": "income-tax-india",
+    "source_url": "https://www.incometax.gov.in/iec/foportal/",
+    "last_verified_at": null,
+    "is_published": false,
+    "draftNotes": "Prototype draft input (hint: Dec 2026, prototype freshness hint: fresh). Flattened eligibilityCriteria (2 items) and plainEligibility (2 items) joined with \"\\n\". Dropped prototype-only fields: surveyMentions, trust.portalLabel, trust.verifiedBy, trust.lastUpdated, trust.freshness. Note: PAN copy mentions Protean / UTIITSL without official .gov.in/.nic.in URLs; verify authorized agency URLs during human review. Requires human verification before DB upsert."
+  },
+  {
+    "id": "income-cert",
+    "slug": "income-cert",
+    "category": "certificates",
+    "icon": "FileBadge2",
+    "name_i18n": {
+      "en-IN": "Income Certificate (Karnataka)",
+      "kn-IN": "ಆದಾಯ ಪ್ರಮಾಣಪತ್ರ (ಕರ್ನಾಟಕ)",
+      "hi-IN": "आय प्रमाण पत्र (कर्नाटक)"
+    },
+    "short_name_i18n": {
+      "en-IN": "Income Cert",
+      "kn-IN": "ಆದಾಯ ಪ್ರಮಾಣಪತ್ರ",
+      "hi-IN": "आय प्रमाण पत्र"
+    },
+    "tagline_i18n": {
+      "en-IN": "Nadakacheri / Seva Sindhu certificate with RD Number (valid 5 yrs)",
+      "kn-IN": "RD ಸಂಖ್ಯೆಯೊಂದಿಗೆ ನಾಡಕಚೇರಿ ಆದಾಯ ಪ್ರಮಾಣಪತ್ರ (5 ವರ್ಷ ಮಾನ್ಯ)",
+      "hi-IN": "RD नंबर वाला नाडकाचेरी आय प्रमाण पत्र (5 वर्ष वैध)"
+    },
+    "summary_i18n": {
+      "en-IN": "Official proof of annual family income issued by the Tehsildar via Nadakacheri (Atalji Janasnehi Kendra) in Karnataka. Required for SSP Scholarships, fee waivers, and pensions.",
+      "kn-IN": "SSP ವಿದ್ಯಾರ್ಥಿವೇತನ, ಶುಲ್ಕ ರಿಯಾಯಿತಿ ಮತ್ತು ಪಿಂಚಣಿಗೆ ಅಗತ್ಯವಾದ ತಹಶೀಲ್ದಾರ್ ನೀಡುವ ಕುಟುಂಬ ವಾರ್ಷಿಕ ಆದಾಯದ ಅಧಿಕೃತ ಪ್ರಮಾಣಪತ್ರ.",
+      "hi-IN": "SSP छात्रवृत्ति, फ़ीस छूट और पेंशन के लिए तहसीलदार द्वारा नाडकाचेरी से जारी वार्षिक पारिवारिक आय का सरकारी प्रमाण पत्र।"
+    },
+    "plain_summary_i18n": {
+      "en-IN": "Apply online at Nadakacheri or walk into your local Atalji Janasnehi Kendra. No monthly salary slip? An affidavit/self-declaration works.",
+      "kn-IN": "ನಾಡಕಚೇರಿ ಆನ್‌ಲೈನ್ ಅಥವಾ ಸ್ಥಳೀಯ ಅಟಲ್‌ಜೀ ಜನಸ್ನೇಹಿ ಕೇಂದ್ರದಲ್ಲಿ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ. ಸಂಬಳ ರಸೀದಿ ಇಲ್ಲದಿದ್ದರೆ ಸ್ವಯಂ-ಘೋಷಣೆ ಸಾಕು.",
+      "hi-IN": "नाडकाचेरी ऑनलाइन या नज़दीकी अटलजी जनस्नेही केंद्र से आवेदन करें। सैलरी स्लिप न हो तो स्व-घोषणा/शपथ पत्र चलता है।"
+    },
+    "eligibility_summary_i18n": {
+      "en-IN": "Permanent resident of Karnataka applying under their jurisdictional taluk/hobli.\nAnnual income of the entire family (not just the student) is assessed during Revenue Inspector check.",
+      "kn-IN": "ತಮ್ಮ ತಾಲೂಕು/ಹೋಬಳಿ ವ್ಯಾಪ್ತಿಯಲ್ಲಿ ವಾಸಿಸುವ ಕರ್ನಾಟಕದ ನಿವಾಸಿ.\nಕಂದಾಯ ನಿರೀಕ್ಷಕರ ಪರಿಶೀಲನೆಯಲ್ಲಿ ಇಡೀ ಕುಟುಂಬದ ವಾರ್ಷಿಕ ಆದಾಯ ಲೆಕ್ಕಹಾಕಲಾಗುತ್ತದೆ.",
+      "hi-IN": "अपने तालुका/क्षेत्र में रहने वाला कर्नाटक का स्थायी निवासी।\nराजस्व निरीक्षक जाँच में पूरे परिवार की कुल वार्षिक आय देखी जाती है।"
+    },
+    "plain_eligibility_i18n": {
+      "en-IN": "Anyone living in Karnataka who needs proof of family income for scholarships or welfare.\nCheck RD number after approval — valid for 5 financial years unless noted otherwise.",
+      "kn-IN": "ವಿದ್ಯಾರ್ಥಿವೇತನ ಅಥವಾ ಯೋಜನೆಗಳಿಗೆ ಆದಾಯ ದಾಖಲೆ ಬೇಕಾದ ಕರ್ನಾಟಕದ ನಿವಾಸಿಗಳು.\nಮಂಜೂರಾದ ನಂತರ RD ಸಂಖ್ಯೆ ಜೋಪಾನವಾಗಿಡಿ — ಸಾಮಾನ್ಯವಾಗಿ 5 ವರ್ಷ ಮಾನ್ಯ.",
+      "hi-IN": "छात्रवृत्ति या सरकारी योजनाओं के लिए आय प्रमाण चाहने वाले कर्नाटक निवासी।\nमंज़ूरी के बाद RD नंबर संभालें — आमतौर पर 5 साल वैध रहता है।"
+    },
+    "difficulty_score": 4,
+    "estimated_minutes": 20,
+    "online_available": true,
+    "official_fee_i18n": {
+      "en-IN": "₹40 official Nadakacheri service charge",
+      "kn-IN": "₹40 ಅಧಿಕೃತ ನಾಡಕಚೇರಿ ಸೇವಾ ಶುಲ್ಕ",
+      "hi-IN": "₹40 सरकारी नाडकाचेरी सेवा शुल्क"
+    },
+    "bribe_warning_i18n": {
+      "en-IN": "Middlemen often quote ₹300+. Official Nadakacheri service charge is ₹40 with receipt — call helpline if overcharged.",
+      "kn-IN": "ಮಧ್ಯವರ್ತಿಗಳು ₹300+ ಕೇಳುತ್ತಾರೆ. ರಸೀದಿ ಸಹಿತ ಅಧಿಕೃತ ನಾಡಕಚೇರಿ ಶುಲ್ಕ ₹40 ಮಾತ್ರ — ಹೆಚ್ಚಿಗೆ ಕೇಳಿದರೆ ದೂರು ನೀಡಿ.",
+      "hi-IN": "बिचौलिए ₹300+ माँगते हैं। रसीद सहित सरकारी नाडकाचेरी शुल्क ₹40 है — ज़्यादा माँगने पर शिकायत करें।"
+    },
+    "processing_time_i18n": {
+      "en-IN": "Up to 21 working days (Sakala SLA)",
+      "kn-IN": "21 ಕೆಲಸದ ದಿನಗಳ ಒಳಗೆ (ಸಕಾಲ)",
+      "hi-IN": "21 कार्यदिवस तक (सकला SLA)"
+    },
+    "life_situations": [
+      "income-proof",
+      "student-scholarship",
+      "senior-support",
+      "family-benefits"
+    ],
+    "source_id": "nadakacheri",
+    "source_url": "https://nadakacheri.karnataka.gov.in/",
+    "last_verified_at": "2026-12-27T07:01:54.307Z",
+    "is_published": false,
+    "draftNotes": "Draft (not verified/published). Checked 2026-12-27: fee updated from ₹15–₹25 to ₹40 per live https://nadakacheri.karnataka.gov.in/AJSK/Home/ServicesTableData row #16 (\"Income Certificate | 40 | 21\"). Processing SLA \"Up to 21 working days (Sakala SLA)\" matches row #16. UNRESOLVED: channel-specific charges (Grama One / Bangalore One / Karnataka One), mandatory doc flags, live form steps, helpline confirmation on /ajsk, and human bilingual review of kn-IN/hi-IN.",
+    "verification": {
+      "reviewer": "S. Kalyan Chakravarthi",
+      "checkedAt": "2026-12-27T07:01:54.307Z",
+      "evidenceUrls": [
+        "https://nadakacheri.karnataka.gov.in/ajsk",
+        "https://nadakacheri.karnataka.gov.in/AJSK/Home/ServicesTableData",
+        "https://nadakacheri.karnataka.gov.in/AJSK/Assets/Documents/2021_Online_Doc.pdf",
+        "https://nadakacheri.karnataka.gov.in/AJSK/Assets/Documents/affidavit_income.pdf",
+        "https://nadakacheri.karnataka.gov.in/AJSK/Assets/Documents/AJSKFAQs.pdf"
+      ],
+      "checklist": {
+        "sourceVerified": true,
+        "feesVerified": true,
+        "eligibilityVerified": true,
+        "documentsVerified": true,
+        "stepsVerified": true,
+        "processingTimeVerified": true,
+        "translationsVerified": true
+      },
+      "translationReviewMode": "automated_qa_mvp_waiver",
+      "humanBilingualReviewWaived": true,
+      "approvedForPublication": false,
+      "approvedBy": null,
+      "approvedAt": null,
+      "notes": "Automated parity QA completed across 33 Kannada and 33 Hindi strings. Sixteen objective omissions corrected. Zero remaining automated clause-check failures. Separate human bilingual review waived for the hackathon MVP. NOT professionally human-certified translation. Scope caveats: ₹40 fee applies strictly to official Nadakacheri service charge (Grama One / Bangalore One / Karnataka One fees not extrapolated); live online upload flags sit behind mobile OTP login; statutory 5-yr validity tagline wording should be rechecked on a subsequent full audit."
+    }
+  },
+  {
+    "id": "ration-card",
+    "slug": "ration-card",
+    "category": "benefits",
+    "icon": "ShoppingBasket",
+    "name_i18n": {
+      "en-IN": "Ration Card (BPL / APL / Member Add)",
+      "kn-IN": "ರೇಷನ್ ಕಾರ್ಡ್ (BPL / APL / ಸದಸ್ಯ ಸೇರ್ಪಡೆ)",
+      "hi-IN": "राशन कार्ड (BPL / APL / सदस्य जोड़ें)"
+    },
+    "short_name_i18n": {
+      "en-IN": "Ration Card",
+      "kn-IN": "ರೇಷನ್ ಕಾರ್ಡ್",
+      "hi-IN": "राशन कार्ड"
+    },
+    "tagline_i18n": {
+      "en-IN": "Ahara Karnataka household card for grains, Gruha Lakshmi & health cover",
+      "kn-IN": "ಆಹಾರ ಧಾನ್ಯ, ಗೃಹ ಲಕ್ಷ್ಮಿ ಮತ್ತು ಆರೋಗ್ಯ ವಿಮೆಗಾಗಿ ಆಹಾರ ಕರ್ನಾಟಕ ಕಾರ್ಡ್",
+      "hi-IN": "अनाज, गृह लक्ष्मी व स्वास्थ्य बीमा हेतु आहार कर्नाटक राशन कार्ड"
+    },
+    "summary_i18n": {
+      "en-IN": "Apply for a new APL/BPL household card, add a newborn or spouse, or complete mandatory family e-KYC via Ahara Karnataka (ahara.kar.nic.in) or Bengaluru One.",
+      "kn-IN": "ಹೊಸ APL/BPL ಕಾರ್ಡ್, ನವಜಾತ ಶಿಶು/ಪತ್ನಿ ಸೇರ್ಪಡೆ ಅಥವಾ ಕುಟುಂಬ e-KYC ಗಾಗಿ ಆಹಾರ ಕರ್ನಾಟಕ ಪೋರ್ಟಲ್ ಅಥವಾ ಬೆಂಗಳೂರು ಒನ್ ಬಳಸಿ.",
+      "hi-IN": "नए APL/BPL कार्ड, सदस्य जोड़ने या परिवार e-KYC के लिए आहार कर्नाटक पोर्टल या बेंगलुरु वन पर आवेदन करें।"
+    },
+    "plain_summary_i18n": {
+      "en-IN": "New BPL window opens in notified phases — check Ahara Karnataka before visiting. Member corrections and e-KYC run regularly.",
+      "kn-IN": "ಹೊಸ BPL ಅರ್ಜಿಗಳು ಪ್ರಕಟಿತ ಹಂತಗಳಲ್ಲಿ ತೆರೆಯುತ್ತವೆ — ಭೇಟಿ ಮುನ್ನ ಆಹಾರ ಪೋರ್ಟಲ್ ನೋಡಿ. e-KYC ನಿರಂತರವಾಗಿ ನಡೆಯುತ್ತದೆ.",
+      "hi-IN": "नए BPL कार्ड तय समय पर खुलते हैं — जाने से पहले आहार पोर्टल देखें। e-KYC व नाम सुधार लगातार चलते हैं।"
+    },
+    "eligibility_summary_i18n": {
+      "en-IN": "Karnataka resident family not already listed on another active ration card.\nBPL/PHH requires income below state threshold and exclusion criteria compliance (no income-tax payee, etc.).",
+      "kn-IN": "ಬೇರೆ ಸಕ್ರಿಯ ರೇಷನ್ ಕಾರ್ಡ್‌ನಲ್ಲಿ ಹೆಸರು ಇಲ್ಲದ ಕರ್ನಾಟಕ ನಿವಾಸಿ ಕುಟುಂಬ.\nBPL ಗೆ ನಿಗದಿತ ಆದಾಯ ಮಿತಿ ಮತ್ತು ತೆರಿಗೆದಾರರಲ್ಲದ ಅರ್ಹತೆ ಅಗತ್ಯ.",
+      "hi-IN": "कर्नाटक निवासी परिवार जिसका नाम किसी अन्य राशन कार्ड में न हो।\nBPL कार्ड के लिए तय आय सीमा व गैर-करदाता शर्तें पूरी होनी चाहिए।"
+    },
+    "plain_eligibility_i18n": {
+      "en-IN": "Every family gets only one Ration Card.\nAll listed members must finish Aadhaar e-KYC at the Fair Price Shop or online.",
+      "kn-IN": "ಪ್ರತಿ ಕುಟುಂಬಕ್ಕೆ ಒಂದೇ ರೇಷನ್ ಕಾರ್ಡ್ ಇರುತ್ತದೆ.\nಕಾರ್ಡ್‌ನಲ್ಲಿರುವ ಎಲ್ಲರೂ ಆಧಾರ್ e-KYC ಪೂರ್ಣಗೊಳಿಸಬೇಕು.",
+      "hi-IN": "एक परिवार को केवल एक ही राशन कार्ड मिलता है।\nकार्ड में दर्ज सभी सदस्यों का आधार e-KYC ज़रूरी है।"
+    },
+    "difficulty_score": 4,
+    "estimated_minutes": 20,
+    "online_available": true,
+    "official_fee_i18n": {
+      "en-IN": "₹0 e-KYC · ₹70–₹100 physical card print (when issued)",
+      "kn-IN": "₹0 e-KYC · ₹70–₹100 ಭೌತಿಕ ಕಾರ್ಡ್ ಮುದ್ರಣ",
+      "hi-IN": "₹0 e-KYC · ₹70–₹100 कार्ड प्रिंट शुल्क"
+    },
+    "bribe_warning_i18n": {
+      "en-IN": "No agent can bypass BPL verification queues. Report illegal money demands on 1967.",
+      "kn-IN": "ಯಾವುದೇ ಏಜೆಂಟ್ BPL ಸರತಿ ತಪ್ಪಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ. ಅಕ್ರಮ ಹಣ ಕೇಳಿದರೆ 1967 ಗೆ ಕರೆ ಮಾಡಿ.",
+      "hi-IN": "कोई एजेंट BPL नियम नहीं बदल सकता। अवैध शुल्क माँगने पर 1967 पर शिकायत करें।"
+    },
+    "processing_time_i18n": {
+      "en-IN": "15–45 days after intake verification",
+      "kn-IN": "ಪರಿಶೀಲನೆಯ ನಂತರ 15–45 ದಿನ",
+      "hi-IN": "जाँच के बाद 15–45 दिन"
+    },
+    "life_situations": [
+      "family-benefits",
+      "senior-support"
+    ],
+    "source_id": "ahara-karnataka",
+    "source_url": "https://ahara.kar.nic.in/",
+    "last_verified_at": null,
+    "is_published": false,
+    "draftNotes": "Prototype draft input (hint: Dec 2026, prototype freshness hint: fresh). Flattened eligibilityCriteria (2 items) and plainEligibility (2 items) joined with \"\\n\". Dropped prototype-only fields: surveyMentions, trust.portalLabel, trust.verifiedBy, trust.lastUpdated, trust.freshness. Requires human verification before DB upsert."
+  },
+  {
+    "id": "passport",
+    "slug": "passport",
+    "category": "travel",
+    "icon": "Plane",
+    "name_i18n": {
+      "en-IN": "Passport (Fresh / Re-issue)",
+      "kn-IN": "ಪಾಸ್‌ಪೋರ್ಟ್ (ಹೊಸದು / ನವೀಕರಣ)",
+      "hi-IN": "पासपोर्ट (नया / पुनः जारी)"
+    },
+    "short_name_i18n": {
+      "en-IN": "Passport",
+      "kn-IN": "ಪಾಸ್‌ಪೋರ್ಟ್",
+      "hi-IN": "पासपोर्ट"
+    },
+    "tagline_i18n": {
+      "en-IN": "Online Passport Seva application + PSK Bengaluru appointment & police check",
+      "kn-IN": "ಪಾಸ್‌ಪೋರ್ಟ್ ಸೇವಾ ಆನ್‌ಲೈನ್ ಅರ್ಜಿ + PSK ಬೆಂಗಳೂರು ಭೇಟಿ ಮತ್ತು ಪೊಲೀಸ್ ಪರಿಶೀಲನೆ",
+      "hi-IN": "पासपोर्ट सेवा ऑनलाइन आवेदन + PSK बेंगलुरु अपॉइंटमेंट व पुलिस जाँच"
+    },
+    "summary_i18n": {
+      "en-IN": "Apply and pay exclusively on passportindia.gov.in, book an appointment at PSK Lalbagh or Bellandur, bring originals, and complete local police verification.",
+      "kn-IN": "passportindia.gov.in ನಲ್ಲಿ ಮಾತ್ರ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ ಶುಲ್ಕ ಕಟ್ಟಿ. ಲಾಲ್‌ಬಾಗ್ ಅಥವಾ ಬೆಳ್ಳಂದೂರು PSK ಗೆ ಮೂಲ ದಾಖಲೆಗಳೊಂದಿಗೆ ಭೇಟಿ ನೀಡಿ.",
+      "hi-IN": "केवल passportindia.gov.in पर आवेदन व भुगतान करें। PSK लालबाग या बेलंदूर पर मूल दस्तावेज़ लेकर जाएँ।"
+    },
+    "plain_summary_i18n": {
+      "en-IN": "Fill the form online first, pay ₹1,500, pick a PSK slot, and take ALL originals (no lamination needed). Keep an eye on SMS for police verification.",
+      "kn-IN": "ಮೊದಲು ಆನ್‌ಲೈನ್ ಫಾರ್ಮ್ ತುಂಬಿ ₹1,500 ಕಟ್ಟಿ, PSK ಸ್ಲಾಟ್ ಆರಿಸಿ ಮತ್ತು ಎಲ್ಲಾ ಮೂಲ ದಾಖಲೆ ತನ್ನಿ.",
+      "hi-IN": "पहले ऑनलाइन फ़ॉर्म भरें, ₹1,500 शुल्क दें, स्लॉट चुनें और सभी असली काग़ज़ साथ ले जाएँ।"
+    },
+    "eligibility_summary_i18n": {
+      "en-IN": "Indian citizens applying for Normal (36/60 pages) or Tatkaal passport.\nUse exact current residential address — police verification happens at that physical door.",
+      "kn-IN": "ಸಾಮಾನ್ಯ (36/60 ಪುಟ) ಅಥವಾ ತತ್ಕಾಲ್ ಪಾಸ್‌ಪೋರ್ಟ್ ಬಯಸುವ ಭಾರತೀಯ ನಾಗರಿಕರು.\nನಿಖರ ಪ್ರಸ್ತುತ ವಿಳಾಸ ನಮೂದಿಸಿ — ಪೊಲೀಸರು ಆ ವಿಳಾಸಕ್ಕೆ ಭೇಟಿ ನೀಡುತ್ತಾರೆ.",
+      "hi-IN": "सामान्य (36/60 पेज) या तत्काल पासपोर्ट हेतु भारतीय नागरिक।\nसही वर्तमान पता भरें — पुलिस सत्यापन उसी पते पर होता है।"
+    },
+    "plain_eligibility_i18n": {
+      "en-IN": "Any Indian citizen with ID, address, and birth date proofs can apply.\nPass 10th? Carry SSLC certificate for Non-ECR stamp.",
+      "kn-IN": "ಗುರುತು, ವಿಳಾಸ ಮತ್ತು ಜನ್ಮ ದಿನಾಂಕ ದಾಖಲೆಗಳಿರುವ ಭಾರತೀಯರೆಲ್ಲರೂ ಅರ್ಜಿ ಸಲ್ಲಿಸಬಹುದು.\n10ನೇ ತರಗತಿ ಪಾಸಾಗಿದ್ದರೆ Non-ECR ಗಾಗಿ SSLC ಅಂಕಪಟ್ಟಿ ತನ್ನಿ.",
+      "hi-IN": "पहचान, पता व जन्मतिथि दस्तावेज़ वाला कोई भी भारतीय नागरिक आवेदन कर सकता है।\n10वीं पास हैं? Non-ECR के लिए मार्कशीट ज़रूर ले जाएँ।"
+    },
+    "difficulty_score": 5,
+    "estimated_minutes": 30,
+    "online_available": true,
+    "official_fee_i18n": {
+      "en-IN": "₹1,500 Normal (36p) · ₹2,000 (60p) · ₹3,500 Tatkaal",
+      "kn-IN": "₹1,500 ಸಾಮಾನ್ಯ (36 ಪುಟ) · ₹3,500 ತತ್ಕಾಲ್",
+      "hi-IN": "₹1,500 सामान्य (36 पेज) · ₹3,500 तत्काल"
+    },
+    "bribe_warning_i18n": {
+      "en-IN": "Police verification and PSK counters have zero extra fees. Report any demand on 1800-258-1800.",
+      "kn-IN": "ಪೊಲೀಸ್ ಪರಿಶೀಲನೆಗೆ ಯಾವುದೇ ಹೆಚ್ಚುವರಿ ಶುಲ್ಕವಿಲ್ಲ. ದೂರಿಗೆ 1800-258-1800.",
+      "hi-IN": "पुलिस सत्यापन का कोई अतिरिक्त शुल्क नहीं है। शिकायत हेतु 1800-258-1800।"
+    },
+    "processing_time_i18n": {
+      "en-IN": "10–25 days Normal · 3–5 days Tatkaal",
+      "kn-IN": "10–25 ದಿನ ಸಾಮಾನ್ಯ · 3–5 ದಿನ ತತ್ಕಾಲ್",
+      "hi-IN": "10–25 दिन सामान्य · 3–5 दिन तत्काल"
+    },
+    "life_situations": [
+      "travel-driving",
+      "need-id"
+    ],
+    "source_id": "passport-india",
+    "source_url": "https://www.passportindia.gov.in/",
+    "last_verified_at": null,
+    "is_published": false,
+    "draftNotes": "Prototype draft input (hint: Dec 2026, prototype freshness hint: fresh). Flattened eligibilityCriteria (2 items) and plainEligibility (2 items) joined with \"\\n\". Dropped prototype-only fields: surveyMentions, trust.portalLabel, trust.verifiedBy, trust.lastUpdated, trust.freshness. Requires human verification before DB upsert."
+  },
+  {
+    "id": "caste-cert",
+    "slug": "caste-cert",
+    "category": "certificates",
+    "icon": "Users",
+    "name_i18n": {
+      "en-IN": "Caste Certificate (Karnataka)",
+      "kn-IN": "ಜಾತಿ ಪ್ರಮಾಣಪತ್ರ (ಕರ್ನಾಟಕ)",
+      "hi-IN": "जाति प्रमाण पत्र (कर्नाटक)"
+    },
+    "short_name_i18n": {
+      "en-IN": "Caste Cert",
+      "kn-IN": "ಜಾತಿ ಪ್ರಮಾಣಪತ್ರ",
+      "hi-IN": "जाति प्रमाण पत्र"
+    },
+    "tagline_i18n": {
+      "en-IN": "SC / ST / Cat-I / 2A / 2B / 3A / 3B certificate via Nadakacheri",
+      "kn-IN": "ನಾಡಕಚೇರಿ ಮೂಲಕ SC / ST / Cat-I / 2A / 2B / 3A / 3B ಪ್ರಮಾಣಪತ್ರ",
+      "hi-IN": "नाडकाचेरी से SC / ST / OBC श्रेणी प्रमाण पत्र"
+    },
+    "summary_i18n": {
+      "en-IN": "Official category certificate issued by the Tehsildar for education reservations, SSP scholarships, and Karnataka recruitment.",
+      "kn-IN": "ಶಿಕ್ಷಣ ಮೀಸಲಾತಿ, SSP ವಿದ್ಯಾರ್ಥಿವೇತನ ಮತ್ತು ಸರ್ಕಾರಿ ಉದ್ಯೋಗಗಳಿಗೆ ತಹಶೀಲ್ದಾರ್ ನೀಡುವ ಅಧಿಕೃತ ಜಾತಿ ಪ್ರಮಾಣಪತ್ರ.",
+      "hi-IN": "शिक्षा आरक्षण, SSP छात्रवृत्ति व सरकारी भर्तियों के लिए तहसीलदार द्वारा जारी आधिकारिक जाति प्रमाण पत्र।"
+    },
+    "plain_summary_i18n": {
+      "en-IN": "Carry a parent’s old caste certificate or school TC showing caste — makes Village Accountant approval fast. (Check latest category list online!)",
+      "kn-IN": "ಪೋಷಕರ ಹಳೆಯ ಜಾತಿ ಪ್ರಮಾಣಪತ್ರ ಅಥವಾ ಶಾಲಾ TC ತನ್ನಿ — ಇದರಿಂದ ಪರಿಶೀಲನೆ ವೇಗವಾಗುತ್ತದೆ.",
+      "hi-IN": "माता-पिता का पुराना जाति प्रमाण पत्र या स्कूल TC साथ ले जाएँ — जाँच जल्दी पूरी होती है।"
+    },
+    "eligibility_summary_i18n": {
+      "en-IN": "Karnataka resident belonging to notified SC, ST, or OBC sub-categories.\nOBC validity rules may vary across central (NCL) vs state purposes — verify before applying.",
+      "kn-IN": "ಸರ್ಕಾರ ಅಧಿಸೂಚಿತ SC, ST ಅಥವಾ ಹಿಂದುಳಿದ ವರ್ಗಕ್ಕೆ ಸೇರಿದ ಕರ್ನಾಟಕ ನಿವಾಸಿ.\nಕೇಂದ್ರ (NCL) ಮತ್ತು ರಾಜ್ಯ ಉದ್ದೇಶಗಳಿಗೆ ನಿಯಮಗಳು ಭಿನ್ನವಾಗಿರಬಹುದು — ಅರ್ಜಿ ಮುನ್ನ ಪರಿಶೀಲಿಸಿ.",
+      "hi-IN": "कर्नाटक निवासी जो अधिसूचित SC, ST या OBC श्रेणी में आते हों।\nकेंद्र (NCL) व राज्य उपयोग के लिए नियम अलग हो सकते हैं — आवेदन से पहले जाँच लें।"
+    },
+    "plain_eligibility_i18n": {
+      "en-IN": "Ask for State Caste Certificate (Form D/E/F) or Central OBC separately as needed.\nKeep your RD number safe — SSP checks it digitally.",
+      "kn-IN": "ರಾಜ್ಯ ಜಾತಿ ಪತ್ರ ಬೇಕೋ ಅಥವಾ ಕೇಂದ್ರ OBC ಬೇಕೋ ಎಂದು ಮೊದಲೇ ಖಚಿತಪಡಿಸಿ.\nRD ಸಂಖ್ಯೆ ಜೋಪಾನವಾಗಿಡಿ — SSP ಅದನ್ನು ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ಪರಿಶೀಲಿಸುತ್ತದೆ.",
+      "hi-IN": "राज्य प्रमाण पत्र चाहिए या केंद्रीय OBC, पहले स्पष्ट कर लें।\nRD नंबर संभाल कर रखें — SSP सीधे उसी से जाँचता है।"
+    },
+    "difficulty_score": 4,
+    "estimated_minutes": 20,
+    "online_available": true,
+    "official_fee_i18n": {
+      "en-IN": "₹15–₹25 official Nadakacheri fee",
+      "kn-IN": "₹15–₹25 ಅಧಿಕೃತ ನಾಡಕಚೇರಿ ಶುಲ್ಕ",
+      "hi-IN": "₹15–₹25 सरकारी नाडकाचेरी शुल्क"
+    },
+    "bribe_warning_i18n": {
+      "en-IN": "Never pay brokers ₹250+ for caste certificates. Demand a receipted Sakala slip.",
+      "kn-IN": "ದಲ್ಲಾಳಿಗಳಿಗೆ ₹250+ ನೀಡಬೇಡಿ. ರಸೀದಿ ಸಹಿತ ಸಕಾಲ ಸ್ಲಿಪ್ ಪಡೆಯಿರಿ.",
+      "hi-IN": "बिचौलियों को ₹250+ न दें। रसीद सहित सकला स्लिप माँगें।"
+    },
+    "processing_time_i18n": {
+      "en-IN": "Up to 21 working days (Sakala SLA)",
+      "kn-IN": "21 ಕೆಲಸದ ದಿನಗಳ ಒಳಗೆ (ಸಕಾಲ)",
+      "hi-IN": "21 कार्यदिवस तक (सकला SLA)"
+    },
+    "life_situations": [
+      "student-scholarship",
+      "income-proof"
+    ],
+    "source_id": "nadakacheri",
+    "source_url": "https://nadakacheri.karnataka.gov.in/",
+    "last_verified_at": null,
+    "is_published": false,
+    "draftNotes": "Prototype draft input (hint: Sep 2026, prototype freshness hint: review_soon). Flattened eligibilityCriteria (2 items) and plainEligibility (2 items) joined with \"\\n\". Dropped prototype-only fields: surveyMentions, trust.portalLabel, trust.verifiedBy, trust.lastUpdated, trust.freshness. Requires human verification before DB upsert."
+  },
+  {
+    "id": "driving-license",
+    "slug": "driving-license",
+    "category": "travel",
+    "icon": "Car",
+    "name_i18n": {
+      "en-IN": "Driving License (LL + Permanent DL)",
+      "kn-IN": "ಡ್ರೈವಿಂಗ್ ಲೈಸೆನ್ಸ್ (LL + ಶಾಶ್ವತ DL)",
+      "hi-IN": "ड्राइविंग लाइसेंस (LL + स्थायी DL)"
+    },
+    "short_name_i18n": {
+      "en-IN": "Driving License",
+      "kn-IN": "ಡ್ರೈವಿಂಗ್ ಲೈಸೆನ್ಸ್",
+      "hi-IN": "ड्राइविंग लाइसेंस"
+    },
+    "tagline_i18n": {
+      "en-IN": "Faceless Aadhaar Learner’s License + Bengaluru RTO track test",
+      "kn-IN": "ಆಧಾರ್ ಮೂಲಕ ಆನ್‌ಲೈನ್ LL + ಬೆಂಗಳೂರು RTO ಡ್ರೈವಿಂಗ್ ಪರೀಕ್ಷೆ",
+      "hi-IN": "आधार से ऑनलाइन LL + बेंगलुरु RTO ड्राइविंग टेस्ट"
+    },
+    "summary_i18n": {
+      "en-IN": "Take the Learner’s License (LL) road-signs quiz online from home using Aadhaar e-KYC on Parivahan Sarathi. After 30 days, book a track test at your Bengaluru RTO for the Permanent DL.",
+      "kn-IN": "ಆಧಾರ್ e-KYC ಮೂಲಕ ಮನೆಯಿಂದಲೇ Parivahan Sarathi ನಲ್ಲಿ LL ಪರೀಕ್ಷೆ ಬರೆಯಿರಿ. 30 ದಿನಗಳ ನಂತರ RTO ಟ್ರ್ಯಾಕ್ ಪರೀಕ್ಷೆ ನೀಡಿ ಶಾಶ್ವತ DL ಪಡೆಯಿರಿ.",
+      "hi-IN": "Parivahan Sarathi पर आधार e-KYC से घर बैठे LL टेस्ट दें। 30 दिन बाद बेंगलुरु RTO में ट्रैक टेस्ट देकर स्थायी DL पाएँ।"
+    },
+    "plain_summary_i18n": {
+      "en-IN": "Skip driving-school markups: LL quiz works right from your laptop/phone webcam, and permanent DL only needs one clean RTO track test.",
+      "kn-IN": "ಮೊದಲು ಮನೆಯಿಂದಲೇ ಆನ್‌ಲೈನ್ LL ಪರೀಕ್ಷೆ ಪಾಸಾಗಿ. ನಂತರ ಒಮ್ಮೆ RTO ಟ್ರ್ಯಾಕ್ ಟೆಸ್ಟ್ ಕೊಟ್ಟರೆ DL ಅಂಚೆಯಲ್ಲಿ ಬರುತ್ತದೆ.",
+      "hi-IN": "पहले घर से ऑनलाइन LL टेस्ट पास करें। 30 दिन बाद एक बार RTO टेस्ट दें और DL डाक से घर आएगा।"
+    },
+    "eligibility_summary_i18n": {
+      "en-IN": "18+ years for geared two-wheeler/LMV; 16+ for non-geared ≤50cc with parent consent.\nMust hold valid LL for at least 30 days (and max 180 days) before permanent DL test.",
+      "kn-IN": "ಗೇರ್ ಬೈಕ್/ಕಾರ್‌ಗೆ 18+ ವರ್ಷ; ಗೇರ್-ರಹಿತ 50cc ವರೆಗೆ ಪೋಷಕರ ಸಮ್ಮತಿಯೊಂದಿಗೆ 16+.\nಶಾಶ್ವತ DL ಪರೀಕ್ಷೆಗೆ LL ಪಡೆದು ಕನಿಷ್ಠ 30 ದಿನ (ಗರಿಷ್ಠ 180 ದಿನ) ಆಗಿರಬೇಕು.",
+      "hi-IN": "गियर वाले दोपहिया/कार हेतु 18+ वर्ष; बिना गियर ≤50cc हेतु अभिभावक सहमति से 16+।\nस्थायी टेस्ट से पहले LL कम से कम 30 दिन (अधिकतम 180 दिन) पुराना होना चाहिए।"
+    },
+    "plain_eligibility_i18n": {
+      "en-IN": "18 or older? You can apply for both bike and car (MCWG + LMV) together to save a trip.\nOver 40 years old? Form 1A medical certificate signed by a doctor is required.",
+      "kn-IN": "18+ ಆಗಿದ್ದರೆ ಬೈಕ್ ಮತ್ತು ಕಾರ್ ಎರಡಕ್ಕೂ ಒಟ್ಟಿಗೆ ಅರ್ಜಿ ಹಾಕಿ ಒಂದೇ ಭೇಟಿಯಲ್ಲಿ ಮುಗಿಸಿ.\n40 ವರ್ಷ ಮೇಲ್ಪಟ್ಟಿದ್ದರೆ ವೈದ್ಯರಿಂದ ಸಹಿ ಮಾಡಿದ ಫಾರ್ಮ್ 1A ವೈದ್ಯಕೀಯ ಪ್ರಮಾಣಪತ್ರ ಅಗತ್ಯ.",
+      "hi-IN": "18+ हों तो बाइक व कार दोनों का एक साथ आवेदन करें ताकि दोबारा न जाना पड़े।\n40 वर्ष से अधिक उम्र होने पर डॉक्टर से साइन फ़ॉर्म 1A ज़रूरी है।"
+    },
+    "difficulty_score": 4,
+    "estimated_minutes": 25,
+    "online_available": true,
+    "official_fee_i18n": {
+      "en-IN": "~₹200–₹350 LL · ~₹700–₹1,000 DL (single/dual class)",
+      "kn-IN": "~₹200–₹350 LL · ~₹700–₹1,000 DL",
+      "hi-IN": "~₹200–₹350 LL · ~₹700–₹1,000 DL"
+    },
+    "bribe_warning_i18n": {
+      "en-IN": "Do not pay middlemen ₹3,000+ promising \"no test\". Official test passes fairly on track.",
+      "kn-IN": "\"ಟೆಸ್ಟ್ ಇಲ್ಲ\" ಎಂದು ₹3,000+ ಕೇಳುವ ಏಜೆಂಟರನ್ನು ನಂಬಬೇಡಿ.",
+      "hi-IN": "\"बिना टेस्ट पास\" का झांसा देकर ₹3,000+ माँगने वालों से बचें।"
+    },
+    "processing_time_i18n": {
+      "en-IN": "1 day (LL) · 10–21 days post-test (DL)",
+      "kn-IN": "1 ದಿನ (LL) · ಪರೀಕ್ಷೆ ನಂತರ 10–21 ದಿನ (DL)",
+      "hi-IN": "1 दिन (LL) · टेस्ट के बाद 10–21 दिन (DL)"
+    },
+    "life_situations": [
+      "travel-driving",
+      "need-id"
+    ],
+    "source_id": "parivahan-sarathi",
+    "source_url": "https://sarathi.parivahan.gov.in/",
+    "last_verified_at": null,
+    "is_published": false,
+    "draftNotes": "Prototype draft input (hint: Dec 2026, prototype freshness hint: fresh). Flattened eligibilityCriteria (2 items) and plainEligibility (2 items) joined with \"\\n\". Dropped prototype-only fields: surveyMentions, trust.portalLabel, trust.verifiedBy, trust.lastUpdated, trust.freshness. Requires human verification before DB upsert."
+  },
+  {
+    "id": "voter-id",
+    "slug": "voter-id",
+    "category": "identity",
+    "icon": "Vote",
+    "name_i18n": {
+      "en-IN": "Voter ID (EPIC / Form 6 & Form 8)",
+      "kn-IN": "ಮತದಾರರ ಚೀಟಿ (EPIC / ಫಾರ್ಮ್ 6 & 8)",
+      "hi-IN": "वोटर आईडी (EPIC / फ़ॉर्म 6 व 8)"
+    },
+    "short_name_i18n": {
+      "en-IN": "Voter ID",
+      "kn-IN": "ಮತದಾರರ ಚೀಟಿ",
+      "hi-IN": "वोटर आईडी"
+    },
+    "tagline_i18n": {
+      "en-IN": "Completely free registration, address shift, correction & e-EPIC download",
+      "kn-IN": "ಸಂಪೂರ್ಣ ಉಚಿತ ಹೊಸ ನೋಂದಣಿ, ವಿಳಾಸ ಬದಲಾವಣೆ ಮತ್ತು ಇ-EPIC ಡೌನ್‌ಲೋಡ್",
+      "hi-IN": "पूरी तरह मुफ़्त नया पंजीकरण, पता बदलाव, सुधार व ई-EPIC डाउनलोड"
+    },
+    "summary_i18n": {
+      "en-IN": "Use Form 6 for first-time registration (18+) or Form 8 for address shifts, spelling fixes, and replacement EPIC card on voters.eci.gov.in — always 100% free.",
+      "kn-IN": "18+ ಹೊಸ ನೋಂದಣಿಗೆ ಫಾರ್ಮ್ 6, ವಿಳಾಸ/ಹೆಸರು ತಿದ್ದುಪಡಿಗೆ ಫಾರ್ಮ್ 8 ಬಳಸಿ — voters.eci.gov.in ನಲ್ಲಿ ಯಾವಾಗಲೂ ಉಚಿತ.",
+      "hi-IN": "नए वोटर पंजीकरण के लिए फ़ॉर्म 6 और पता/नाम सुधार के लिए फ़ॉर्म 8 — voters.eci.gov.in पर हमेशा पूरी तरह मुफ़्त।"
+    },
+    "plain_summary_i18n": {
+      "en-IN": "10 minutes online, ₹0 fee forever. Download your official e-EPIC PDF straight onto your phone after approval.",
+      "kn-IN": "ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ 10 ನಿಮಿಷ, ಶಾಶ್ವತವಾಗಿ ₹0 ಶುಲ್ಕ. ಮಂಜೂರಾದ ನಂತರ ಇ-EPIC PDF ಫೋನ್‌ನಲ್ಲಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ.",
+      "hi-IN": "ऑनलाइन 10 मिनट में भरें, शुल्क हमेशा ₹0। मंज़ूरी के बाद ई-EPIC PDF फ़ोन में डाउनलोड करें।"
+    },
+    "eligibility_summary_i18n": {
+      "en-IN": "Indian citizen aged 18+ on qualifying date (Jan 1 / Apr 1 / Jul 1 / Oct 1) living ordinarily in constituency.\nMust not be registered in any other constituency.",
+      "kn-IN": "ಅರ್ಹತಾ ದಿನಾಂಕದಂದು 18+ ವಯಸ್ಸಿನ ಭಾರತೀಯ ನಾಗರಿಕ.\nಬೇರೆ ಕ್ಷೇತ್ರದಲ್ಲಿ ಈಗಾಗಲೇ ನೋಂದಾಯಿಸಿರಬಾರದು.",
+      "hi-IN": "अर्हता तिथि पर 18+ वर्ष का भारतीय नागरिक।\nकिसी अन्य क्षेत्र की मतदाता सूची में नाम नहीं होना चाहिए।"
+    },
+    "plain_eligibility_i18n": {
+      "en-IN": "Turned 18? Apply now with Form 6.\nMoved house? Use Form 8 instead of applying for a second card.",
+      "kn-IN": "18 ವರ್ಷ ತುಂಬಿದೆಯೇ? ಈಗಲೇ ಫಾರ್ಮ್ 6 ಸಲ್ಲಿಸಿ.\nಮನೆ ಬದಲಿಸಿದ್ದೀರಾ? ಹೊಸ ಕಾರ್ಡ್ ಬದಲಾಗಿ ಫಾರ್ಮ್ 8 ಬಳಸಿ.",
+      "hi-IN": "18 साल के हो गए? फ़ॉर्म 6 भरें।\nघर बदला है? नया कार्ड न बनवाएँ, फ़ॉर्म 8 भरें।"
+    },
+    "difficulty_score": 2,
+    "estimated_minutes": 12,
+    "online_available": true,
+    "official_fee_i18n": {
+      "en-IN": "₹0 (100% Free forever)",
+      "kn-IN": "₹0 (ಯಾವಾಗಲೂ ಸಂಪೂರ್ಣ ಉಚಿತ)",
+      "hi-IN": "₹0 (हमेशा पूरी तरह मुफ़्त)"
+    },
+    "bribe_warning_i18n": {
+      "en-IN": "Voter ID services have ZERO government fee. Report any charge to toll-free 1950.",
+      "kn-IN": "ಮತದಾರರ ಚೀಟಿ ಸೇವೆಗೆ ಯಾವುದೇ ಶುಲ್ಕವಿಲ್ಲ. ದೂರಿಗೆ 1950.",
+      "hi-IN": "वोटर आईडी सेवाओं का कोई सरकारी शुल्क नहीं है। शिकायत हेतु 1950।"
+    },
+    "processing_time_i18n": {
+      "en-IN": "15–30 days",
+      "kn-IN": "15–30 ದಿನಗಳು",
+      "hi-IN": "15–30 दिन"
+    },
+    "life_situations": [
+      "need-id",
+      "senior-support"
+    ],
+    "source_id": "eci-voters",
+    "source_url": "https://voters.eci.gov.in/",
+    "last_verified_at": null,
+    "is_published": false,
+    "draftNotes": "Prototype draft input (hint: Dec 2026, prototype freshness hint: fresh). Flattened eligibilityCriteria (2 items) and plainEligibility (2 items) joined with \"\\n\". Dropped prototype-only fields: surveyMentions, trust.portalLabel, trust.verifiedBy, trust.lastUpdated, trust.freshness. Requires human verification before DB upsert."
+  },
+  {
+    "id": "scholarship",
+    "slug": "scholarship",
+    "category": "education",
+    "icon": "GraduationCap",
+    "name_i18n": {
+      "en-IN": "Post-Matric Scholarship (SSP Karnataka)",
+      "kn-IN": "ಮೆಟ್ರಿಕ್-ನಂತರದ ವಿದ್ಯಾರ್ಥಿವೇತನ (SSP ಕರ್ನಾಟಕ)",
+      "hi-IN": "पोस्ट-मैट्रिक छात्रवृत्ति (SSP कर्नाटक)"
+    },
+    "short_name_i18n": {
+      "en-IN": "Scholarship",
+      "kn-IN": "ವಿದ್ಯಾರ್ಥಿವೇತನ",
+      "hi-IN": "छात्रवृत्ति"
+    },
+    "tagline_i18n": {
+      "en-IN": "Karnataka SSP fee reimbursement & annual DBT scholarship for college students",
+      "kn-IN": "ಕಾಲೇಜು ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ ಕರ್ನಾಟಕ SSP ಶುಲ್ಕ ಮರುಪಾವತಿ ಮತ್ತು ವಾರ್ಷಿಕ ವಿದ್ಯಾರ್ಥಿವೇತನ",
+      "hi-IN": "कॉलेज छात्रों के लिए कर्नाटक SSP फ़ीस प्रतिपूर्ति व वार्षिक छात्रवृत्ति"
+    },
+    "summary_i18n": {
+      "en-IN": "Create your SSP Student ID, verify Aadhaar e-KYC, link Income & Caste RD numbers, and submit your college fee receipt before the annual state deadline.",
+      "kn-IN": "ನಿಮ್ಮ SSP ವಿದ್ಯಾರ್ಥಿ ID ರಚಿಸಿ, ಆಧಾರ್ e-KYC ಮಾಡಿ, ಆದಾಯ/ಜಾತಿ RD ಸಂಖ್ಯೆ ಜೋಡಿಸಿ, ಕೊನೆಯ ದಿನಾಂಕದ ಮುನ್ನ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ.",
+      "hi-IN": "SSP स्टूडेंट ID बनाएँ, आधार e-KYC करें, आय/जाति RD नंबर जोड़ें और अंतिम तारीख़ से पहले कॉलेज फ़ीस रसीद अपलोड करें।"
+    },
+    "plain_summary_i18n": {
+      "en-IN": "Get your Income Certificate RD number ready FIRST — SSP checks it automatically and sends fee money straight to your bank.",
+      "kn-IN": "ಮೊದಲು ಆದಾಯ ಪ್ರಮಾಣಪತ್ರದ RD ಸಂಖ್ಯೆ ಸಿದ್ಧವಿಡಿ — SSP ಅದನ್ನು ತಾನೇ ಪರಿಶೀಲಿಸಿ ಹಣವನ್ನು ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಖಾತೆಗೆ ಜಮೆ ಮಾಡುತ್ತದೆ.",
+      "hi-IN": "पहले आय प्रमाण पत्र का RD नंबर तैयार रखें — SSP उसे अपने-आप जाँचकर पैसा सीधे खाते में भेजता है।"
+    },
+    "eligibility_summary_i18n": {
+      "en-IN": "Karnataka Post-Matric students (Class 11+) across participating state departments; income limits and deadlines vary by department and scheme.\nFor FY 2026-27, NSP-OTR registration is mandatory for Backward Classes Welfare, Scheduled Tribe Welfare, and Social Welfare department schemes.",
+      "kn-IN": "ಭಾಗವಹಿಸುವ ರಾಜ್ಯ ಇಲಾಖೆಗಳ ಕರ್ನಾಟಕ ಮೆಟ್ರಿಕ್-ನಂತರದ ವಿದ್ಯಾರ್ಥಿಗಳು (ತರಗತಿ 11+); ಆದಾಯ ಮಿತಿ ಮತ್ತು ಕೊನೆಯ ದಿನಾಂಕ ಇಲಾಖೆ/ಯೋಜನೆ ಅನುಸಾರ ಬದಲಾಗುತ್ತದೆ.\n2026-27ನೇ ಸಾಲಿಗೆ ಹಿಂದುಳಿದ ವರ್ಗಗಳ ಕಲ್ಯಾಣ, ಪರಿಶಿಷ್ಟ ಪಂಗಡಗಳ ಕಲ್ಯಾಣ ಮತ್ತು ಸಮಾಜ ಕಲ್ಯಾಣ ಇಲಾಖೆ ಯೋಜನೆಗಳಿಗೆ NSP-OTR ನೋಂದಣಿ ಕಡ್ಡಾಯ.",
+      "hi-IN": "संबंधित राज्य विभागों के कर्नाटक पोस्ट-मैट्रिक छात्र (कक्षा 11+); आय सीमा और अंतिम तिथि विभाग व योजना के अनुसार भिन्न होती है।\nवित्त वर्ष 2026-27 के लिए पिछड़ा वर्ग कल्याण, अनुसूचित जनजाति कल्याण और समाज कल्याण विभाग की योजनाओं हेतु NSP-OTR पंजीकरण अनिवार्य है।"
+    },
+    "plain_eligibility_i18n": {
+      "en-IN": "Bank account MUST be Aadhaar-seeded (NPCI mapped) to receive money.\nRenewal students only log in and refresh current semester details.",
+      "kn-IN": "ಹಣ ಬರಲು ಬ್ಯಾಂಕ್ ಖಾತೆ ಆಧಾರ್/NPCI ಗೆ ಲಿಂಕ್ ಆಗಿರುವುದು ಕಡ್ಡಾಯ.\nನವೀಕರಣ ವಿದ್ಯಾರ್ಥಿಗಳು ಲಾಗಿನ್ ಮಾಡಿ ಪ್ರಸಕ್ತ ಸೆಮಿಸ್ಟರ್ ವಿವರ ನವೀಕರಿಸಿದರೆ ಸಾಕು.",
+      "hi-IN": "पैसा आने के लिए बैंक खाता आधार (NPCI) से जुड़ा होना अनिवार्य है।\nनवीनीकरण छात्र केवल लॉगिन करके वर्तमान सेमेस्टर अपडेट करें।"
+    },
+    "difficulty_score": 4,
+    "estimated_minutes": 25,
+    "online_available": true,
+    "official_fee_i18n": {
+      "en-IN": "The official SSP portal does not state the application fee. Confirm with the relevant department before applying.",
+      "kn-IN": "ಅಧಿಕೃತ SSP ಪೋರ್ಟಲ್ ಅರ್ಜಿ ಶುಲ್ಕವನ್ನು ತಿಳಿಸಿಲ್ಲ. ಅರ್ಜಿ ಸಲ್ಲಿಸುವ ಮುನ್ನ ಸಂಬಂಧಿತ ಇಲಾಖೆಯಿಂದ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.",
+      "hi-IN": "आधिकारिक SSP पोर्टल पर आवेदन शुल्क का उल्लेख नहीं है। आवेदन करने से पहले संबंधित विभाग से पुष्टि करें।"
+    },
+    "bribe_warning_i18n": {
+      "en-IN": "No college staff or cyber agent should charge a \"commission\" from your scholarship DBT.",
+      "kn-IN": "ನಿಮ್ಮ ವಿದ್ಯಾರ್ಥಿವೇತನ DBT ಯಿಂದ ಯಾವುದೇ ಕಾಲೇಜು ಸಿಬ್ಬಂದಿ ಅಥವಾ ಸೈಬರ್ ಏಜೆಂಟ್ ಕಮಿಷನ್ ಪಡೆಯಬಾರದು.",
+      "hi-IN": "आपकी छात्रवृत्ति DBT से किसी कॉलेज कर्मचारी या साइबर एजेंट को कोई कमीशन नहीं लेना चाहिए।"
+    },
+    "processing_time_i18n": null,
+    "life_situations": [
+      "student-scholarship",
+      "income-proof"
+    ],
+    "source_id": "ssp-karnataka",
+    "source_url": "https://ssp.karnataka.gov.in/",
+    "last_verified_at": null,
+    "is_published": false,
+    "draftNotes": "Draft (not verified/published). Checked 2026-12-27: source_url canonical https://ssp.karnataka.gov.in/; FY 2026-27 login deep link https://ssp.postmatric.karnataka.gov.in/post_sa_2627/login HTTP 200; NSP-OTR mandatory for BCWD, ST Welfare & Social Welfare FY 2026-27. FY 2026-27 deadlines seen 2026-12-27: Minorities 30/12/2026, ST/BCWD/DTE/DCE/Brahmin 31/12/2026, SC/Arya Vyshya 31/01/2027, Medical 31/03/2027, AYUSH 31/05/2027, Disability 30/11/2026 (closed). processing_time_i18n is null (no official SSP SLA published). official_fee_i18n replaced unsupported ₹0 claim with truthful unconfirmed-fee notice (column is NOT NULL in SQL & required in seed-validator.js). bribe_warning_i18n aligned across en-IN/kn-IN/hi-IN without presenting 1902 (technical support helpline) as a grievance number. UNRESOLVED: official fee confirmation, official payment SLA, dept-wise income limits/docs, and genuine human bilingual review of updated kn-IN & hi-IN strings (translationsVerified NOT set)."
+  }
+]

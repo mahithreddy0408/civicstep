@@ -1,0 +1,455 @@
+[
+  {
+    "scheme_id": "gruha-lakshmi",
+    "rule_key": "ageYears",
+    "operator": "between",
+    "value_json": [
+      18,
+      100
+    ],
+    "description_i18n": {
+      "en-IN": "Age between 18 and 100 years (inclusive) — draft criterion pending official verification."
+    },
+    "plain_description_i18n": null,
+    "is_required": true,
+    "sort_order": 1,
+    "source_id": null,
+    "source_url": null,
+    "draftNotes": "Translated from prototype ageMin=18, ageMax=100. Reviewer may attach a rule-specific official source_id/source_url if distinct from scheme source \"sevasindhu-gs\"."
+  },
+  {
+    "scheme_id": "gruha-lakshmi",
+    "rule_key": "incomeBracket",
+    "operator": "in",
+    "value_json": [
+      "below_1l",
+      "1l_3l"
+    ],
+    "description_i18n": {
+      "en-IN": "Annual family income bracket in: below ₹1 lakh/year, ₹1–3 lakh/year — draft criterion pending official verification."
+    },
+    "plain_description_i18n": null,
+    "is_required": true,
+    "sort_order": 2,
+    "source_id": null,
+    "source_url": null,
+    "draftNotes": "Translated from prototype incomeBrackets array. Reviewer may attach a rule-specific official source_id/source_url if distinct from scheme source \"sevasindhu-gs\"."
+  },
+  {
+    "scheme_id": "gruha-jyothi",
+    "rule_key": "ageYears",
+    "operator": "between",
+    "value_json": [
+      18,
+      100
+    ],
+    "description_i18n": {
+      "en-IN": "Age between 18 and 100 years (inclusive) — draft criterion pending official verification."
+    },
+    "plain_description_i18n": null,
+    "is_required": true,
+    "sort_order": 1,
+    "source_id": null,
+    "source_url": null,
+    "draftNotes": "Translated from prototype ageMin=18, ageMax=100. Reviewer may attach a rule-specific official source_id/source_url if distinct from scheme source \"sevasindhu-gs\"."
+  },
+  {
+    "scheme_id": "gruha-jyothi",
+    "rule_key": "incomeBracket",
+    "operator": "in",
+    "value_json": [
+      "below_1l",
+      "1l_3l",
+      "above_3l"
+    ],
+    "description_i18n": {
+      "en-IN": "Annual family income bracket in: below ₹1 lakh/year, ₹1–3 lakh/year, above ₹3 lakh/year — draft criterion pending official verification."
+    },
+    "plain_description_i18n": null,
+    "is_required": true,
+    "sort_order": 2,
+    "source_id": null,
+    "source_url": null,
+    "draftNotes": "Translated from prototype incomeBrackets array. Reviewer may attach a rule-specific official source_id/source_url if distinct from scheme source \"sevasindhu-gs\"."
+  },
+  {
+    "scheme_id": "shakti-free-bus",
+    "rule_key": "ageYears",
+    "operator": "between",
+    "value_json": [
+      6,
+      100
+    ],
+    "description_i18n": {
+      "en-IN": "Age between 6 and 100 years (inclusive) — draft criterion pending official verification."
+    },
+    "plain_description_i18n": null,
+    "is_required": true,
+    "sort_order": 1,
+    "source_id": null,
+    "source_url": null,
+    "draftNotes": "Translated from prototype ageMin=6, ageMax=100. Reviewer may attach a rule-specific official source_id/source_url if distinct from scheme source \"sevasindhu-gs\"."
+  },
+  {
+    "scheme_id": "shakti-free-bus",
+    "rule_key": "incomeBracket",
+    "operator": "in",
+    "value_json": [
+      "below_1l",
+      "1l_3l",
+      "above_3l"
+    ],
+    "description_i18n": {
+      "en-IN": "Annual family income bracket in: below ₹1 lakh/year, ₹1–3 lakh/year, above ₹3 lakh/year — draft criterion pending official verification."
+    },
+    "plain_description_i18n": null,
+    "is_required": true,
+    "sort_order": 2,
+    "source_id": null,
+    "source_url": null,
+    "draftNotes": "Translated from prototype incomeBrackets array. Reviewer may attach a rule-specific official source_id/source_url if distinct from scheme source \"sevasindhu-gs\"."
+  },
+  {
+    "scheme_id": "yuva-nidhi",
+    "rule_key": "ageYears",
+    "operator": "between",
+    "value_json": [
+      18,
+      30
+    ],
+    "description_i18n": {
+      "en-IN": "Age between 18 and 30 years (inclusive) — draft criterion pending official verification."
+    },
+    "plain_description_i18n": null,
+    "is_required": true,
+    "sort_order": 1,
+    "source_id": null,
+    "source_url": null,
+    "draftNotes": "Translated from prototype ageMin=18, ageMax=30. Reviewer may attach a rule-specific official source_id/source_url if distinct from scheme source \"sevasindhu-gs\"."
+  },
+  {
+    "scheme_id": "yuva-nidhi",
+    "rule_key": "incomeBracket",
+    "operator": "in",
+    "value_json": [
+      "below_1l",
+      "1l_3l",
+      "above_3l"
+    ],
+    "description_i18n": {
+      "en-IN": "Annual family income bracket in: below ₹1 lakh/year, ₹1–3 lakh/year, above ₹3 lakh/year — draft criterion pending official verification."
+    },
+    "plain_description_i18n": null,
+    "is_required": true,
+    "sort_order": 2,
+    "source_id": null,
+    "source_url": null,
+    "draftNotes": "Translated from prototype incomeBrackets array. Reviewer may attach a rule-specific official source_id/source_url if distinct from scheme source \"sevasindhu-gs\"."
+  },
+  {
+    "scheme_id": "ssp-postmatric",
+    "rule_key": "ageYears",
+    "operator": "between",
+    "value_json": [
+      15,
+      32
+    ],
+    "description_i18n": {
+      "en-IN": "Age between 15 and 32 years (inclusive) — draft criterion pending official verification."
+    },
+    "plain_description_i18n": null,
+    "is_required": true,
+    "sort_order": 1,
+    "source_id": null,
+    "source_url": null,
+    "draftNotes": "Translated from prototype ageMin=15, ageMax=32. Reviewer may attach a rule-specific official source_id/source_url if distinct from scheme source \"ssp-karnataka\"."
+  },
+  {
+    "scheme_id": "ssp-postmatric",
+    "rule_key": "occupation",
+    "operator": "in",
+    "value_json": [
+      "student"
+    ],
+    "description_i18n": {
+      "en-IN": "Occupation in: student — draft criterion pending official verification."
+    },
+    "plain_description_i18n": null,
+    "is_required": true,
+    "sort_order": 2,
+    "source_id": null,
+    "source_url": null,
+    "draftNotes": "Translated from prototype occupations array. Reviewer may attach a rule-specific official source_id/source_url if distinct from scheme source \"ssp-karnataka\"."
+  },
+  {
+    "scheme_id": "ssp-postmatric",
+    "rule_key": "incomeBracket",
+    "operator": "in",
+    "value_json": [
+      "below_1l",
+      "1l_3l"
+    ],
+    "description_i18n": {
+      "en-IN": "Annual family income bracket in: below ₹1 lakh/year, ₹1–3 lakh/year — draft criterion pending official verification."
+    },
+    "plain_description_i18n": null,
+    "is_required": true,
+    "sort_order": 3,
+    "source_id": null,
+    "source_url": null,
+    "draftNotes": "Translated from prototype incomeBrackets array. Reviewer may attach a rule-specific official source_id/source_url if distinct from scheme source \"ssp-karnataka\"."
+  },
+  {
+    "scheme_id": "pm-kisan",
+    "rule_key": "ageYears",
+    "operator": "between",
+    "value_json": [
+      18,
+      90
+    ],
+    "description_i18n": {
+      "en-IN": "Age between 18 and 90 years (inclusive) — draft criterion pending official verification."
+    },
+    "plain_description_i18n": null,
+    "is_required": true,
+    "sort_order": 1,
+    "source_id": null,
+    "source_url": null,
+    "draftNotes": "Translated from prototype ageMin=18, ageMax=90. Reviewer may attach a rule-specific official source_id/source_url if distinct from scheme source \"pm-kisan\"."
+  },
+  {
+    "scheme_id": "pm-kisan",
+    "rule_key": "occupation",
+    "operator": "in",
+    "value_json": [
+      "farmer"
+    ],
+    "description_i18n": {
+      "en-IN": "Occupation in: farmer — draft criterion pending official verification."
+    },
+    "plain_description_i18n": null,
+    "is_required": true,
+    "sort_order": 2,
+    "source_id": null,
+    "source_url": null,
+    "draftNotes": "Translated from prototype occupations array. Reviewer may attach a rule-specific official source_id/source_url if distinct from scheme source \"pm-kisan\"."
+  },
+  {
+    "scheme_id": "pm-kisan",
+    "rule_key": "incomeBracket",
+    "operator": "in",
+    "value_json": [
+      "below_1l",
+      "1l_3l"
+    ],
+    "description_i18n": {
+      "en-IN": "Annual family income bracket in: below ₹1 lakh/year, ₹1–3 lakh/year — draft criterion pending official verification."
+    },
+    "plain_description_i18n": null,
+    "is_required": true,
+    "sort_order": 3,
+    "source_id": null,
+    "source_url": null,
+    "draftNotes": "Translated from prototype incomeBrackets array. Reviewer may attach a rule-specific official source_id/source_url if distinct from scheme source \"pm-kisan\"."
+  },
+  {
+    "scheme_id": "e-shram",
+    "rule_key": "ageYears",
+    "operator": "between",
+    "value_json": [
+      16,
+      59
+    ],
+    "description_i18n": {
+      "en-IN": "Age between 16 and 59 years (inclusive) — draft criterion pending official verification."
+    },
+    "plain_description_i18n": null,
+    "is_required": true,
+    "sort_order": 1,
+    "source_id": null,
+    "source_url": null,
+    "draftNotes": "Translated from prototype ageMin=16, ageMax=59. Reviewer may attach a rule-specific official source_id/source_url if distinct from scheme source \"eshram\"."
+  },
+  {
+    "scheme_id": "e-shram",
+    "rule_key": "occupation",
+    "operator": "in",
+    "value_json": [
+      "daily_wage",
+      "self_employed",
+      "farmer"
+    ],
+    "description_i18n": {
+      "en-IN": "Occupation in: daily wage, self employed, farmer — draft criterion pending official verification."
+    },
+    "plain_description_i18n": null,
+    "is_required": true,
+    "sort_order": 2,
+    "source_id": null,
+    "source_url": null,
+    "draftNotes": "Translated from prototype occupations array. Reviewer may attach a rule-specific official source_id/source_url if distinct from scheme source \"eshram\"."
+  },
+  {
+    "scheme_id": "e-shram",
+    "rule_key": "incomeBracket",
+    "operator": "in",
+    "value_json": [
+      "below_1l",
+      "1l_3l"
+    ],
+    "description_i18n": {
+      "en-IN": "Annual family income bracket in: below ₹1 lakh/year, ₹1–3 lakh/year — draft criterion pending official verification."
+    },
+    "plain_description_i18n": null,
+    "is_required": true,
+    "sort_order": 3,
+    "source_id": null,
+    "source_url": null,
+    "draftNotes": "Translated from prototype incomeBrackets array. Reviewer may attach a rule-specific official source_id/source_url if distinct from scheme source \"eshram\"."
+  },
+  {
+    "scheme_id": "sandhya-suraksha",
+    "rule_key": "ageYears",
+    "operator": "between",
+    "value_json": [
+      60,
+      100
+    ],
+    "description_i18n": {
+      "en-IN": "Age between 60 and 100 years (inclusive) — draft criterion pending official verification."
+    },
+    "plain_description_i18n": null,
+    "is_required": true,
+    "sort_order": 1,
+    "source_id": null,
+    "source_url": null,
+    "draftNotes": "Translated from prototype ageMin=60, ageMax=100. Reviewer may attach a rule-specific official source_id/source_url if distinct from scheme source \"nadakacheri\"."
+  },
+  {
+    "scheme_id": "sandhya-suraksha",
+    "rule_key": "occupation",
+    "operator": "in",
+    "value_json": [
+      "senior",
+      "homemaker",
+      "daily_wage",
+      "farmer"
+    ],
+    "description_i18n": {
+      "en-IN": "Occupation in: senior, homemaker, daily wage, farmer — draft criterion pending official verification."
+    },
+    "plain_description_i18n": null,
+    "is_required": true,
+    "sort_order": 2,
+    "source_id": null,
+    "source_url": null,
+    "draftNotes": "Translated from prototype occupations array. Reviewer may attach a rule-specific official source_id/source_url if distinct from scheme source \"nadakacheri\"."
+  },
+  {
+    "scheme_id": "sandhya-suraksha",
+    "rule_key": "incomeBracket",
+    "operator": "in",
+    "value_json": [
+      "below_1l"
+    ],
+    "description_i18n": {
+      "en-IN": "Annual family income bracket in: below ₹1 lakh/year — draft criterion pending official verification."
+    },
+    "plain_description_i18n": null,
+    "is_required": true,
+    "sort_order": 3,
+    "source_id": null,
+    "source_url": null,
+    "draftNotes": "Translated from prototype incomeBrackets array. Reviewer may attach a rule-specific official source_id/source_url if distinct from scheme source \"nadakacheri\"."
+  },
+  {
+    "scheme_id": "arogya-karnataka",
+    "rule_key": "ageYears",
+    "operator": "between",
+    "value_json": [
+      0,
+      100
+    ],
+    "description_i18n": {
+      "en-IN": "Age between 0 and 100 years (inclusive) — draft criterion pending official verification."
+    },
+    "plain_description_i18n": null,
+    "is_required": true,
+    "sort_order": 1,
+    "source_id": null,
+    "source_url": null,
+    "draftNotes": "Translated from prototype ageMin=0, ageMax=100. Reviewer may attach a rule-specific official source_id/source_url if distinct from scheme source \"arogya-karnataka\"."
+  },
+  {
+    "scheme_id": "arogya-karnataka",
+    "rule_key": "incomeBracket",
+    "operator": "in",
+    "value_json": [
+      "below_1l",
+      "1l_3l"
+    ],
+    "description_i18n": {
+      "en-IN": "Annual family income bracket in: below ₹1 lakh/year, ₹1–3 lakh/year — draft criterion pending official verification."
+    },
+    "plain_description_i18n": null,
+    "is_required": true,
+    "sort_order": 2,
+    "source_id": null,
+    "source_url": null,
+    "draftNotes": "Translated from prototype incomeBrackets array. Reviewer may attach a rule-specific official source_id/source_url if distinct from scheme source \"arogya-karnataka\"."
+  },
+  {
+    "scheme_id": "pm-svanidhi",
+    "rule_key": "ageYears",
+    "operator": "between",
+    "value_json": [
+      18,
+      70
+    ],
+    "description_i18n": {
+      "en-IN": "Age between 18 and 70 years (inclusive) — draft criterion pending official verification."
+    },
+    "plain_description_i18n": null,
+    "is_required": true,
+    "sort_order": 1,
+    "source_id": null,
+    "source_url": null,
+    "draftNotes": "Translated from prototype ageMin=18, ageMax=70. Reviewer may attach a rule-specific official source_id/source_url if distinct from scheme source \"pm-svanidhi\"."
+  },
+  {
+    "scheme_id": "pm-svanidhi",
+    "rule_key": "occupation",
+    "operator": "in",
+    "value_json": [
+      "self_employed",
+      "daily_wage"
+    ],
+    "description_i18n": {
+      "en-IN": "Occupation in: self employed, daily wage — draft criterion pending official verification."
+    },
+    "plain_description_i18n": null,
+    "is_required": true,
+    "sort_order": 2,
+    "source_id": null,
+    "source_url": null,
+    "draftNotes": "Translated from prototype occupations array. Reviewer may attach a rule-specific official source_id/source_url if distinct from scheme source \"pm-svanidhi\"."
+  },
+  {
+    "scheme_id": "pm-svanidhi",
+    "rule_key": "incomeBracket",
+    "operator": "in",
+    "value_json": [
+      "below_1l",
+      "1l_3l"
+    ],
+    "description_i18n": {
+      "en-IN": "Annual family income bracket in: below ₹1 lakh/year, ₹1–3 lakh/year — draft criterion pending official verification."
+    },
+    "plain_description_i18n": null,
+    "is_required": true,
+    "sort_order": 3,
+    "source_id": null,
+    "source_url": null,
+    "draftNotes": "Translated from prototype incomeBrackets array. Reviewer may attach a rule-specific official source_id/source_url if distinct from scheme source \"pm-svanidhi\"."
+  }
+]

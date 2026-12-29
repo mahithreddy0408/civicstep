@@ -1,0 +1,298 @@
+[
+  {
+    "id": "uidai",
+    "name_i18n": {
+      "en-IN": "UIDAI — Unique Identification Authority of India",
+      "kn-IN": "UIDAI — ಭಾರತೀಯ ವಿಶಿಷ್ಟ ಗುರುತು ಪ್ರಾಧಿಕಾರ",
+      "hi-IN": "UIDAI — भारतीय विशिष्ट पहचान प्राधिकरण"
+    },
+    "authority_level": "central",
+    "state_code": null,
+    "portal_url": "https://myaadhaar.uidai.gov.in/",
+    "grievance_helpline": "1947",
+    "grievance_url": "https://myaadhaar.uidai.gov.in/grievance-feedback/en",
+    "verified_by": "S. Kalyan Chakravarthi",
+    "verified_at": "2026-12-27T07:01:54.307Z",
+    "review_due_at": "2027-03-27T07:01:54.307Z",
+    "freshness_status": "fresh",
+    "is_active": false,
+    "draftNotes": "Draft (not verified/published). Browser-checked 2026-12-27 (Chrome CDP, read-only; no grievance submitted): https://myaadhaar.uidai.gov.in/grievance-feedback/en rendered the live \"Grievance and feedback\" form under UIDAI branding with Karnataka available in the State dropdown (note: cold 1st visit redirected to myaadhaarbeta.uidai.gov.in; 2nd visit rendered the form). Status tracking URL per UIDAI Citizen's Charter 2026 (p. 25): https://myaadhaar.uidai.gov.in/grievance-feedback-status/en (a separate status link was not visible directly on the rendered form screen). Helpline 1947 (Mon–Sat 07:00 am–11:00 pm, Sun 08:00 am–05:00 pm, excl. 26 Jan/15 Aug/2 Oct; 12 languages incl. en/kn/hi) and RO Bengaluru (080 22340104 / grievance 080 22340865 / roblr.complaint@uidai.net.in) confirmed in Charter 2026. Appointment portal bookappointment.uidai.gov.in renders an OTP + CAPTCHA login gate (Karnataka locations behind login).",
+    "verification": {
+      "reviewer": "S. Kalyan Chakravarthi",
+      "checkedAt": "2026-12-27T07:01:54.307Z",
+      "evidenceUrls": [
+        "https://myaadhaar.uidai.gov.in/",
+        "https://myaadhaar.uidai.gov.in/grievance-feedback/en",
+        "https://backend.uidai.gov.in/get/files/media/document/2026-11/UIDAI-Citizens-Charter-2026.pdf"
+      ],
+      "checklist": {
+        "authorityVerified": true,
+        "portalUrlVerified": true,
+        "grievanceVerified": true,
+        "cadenceSet": true
+      },
+      "approvedForPublication": false,
+      "approvedBy": null,
+      "approvedAt": null,
+      "notes": "Live browser check 2026-12-27 confirmed UIDAI grievance form renders with Karnataka in State dropdown (cold 1st visit redirected to myaadhaarbeta.uidai.gov.in; 2nd rendered legacy form). Charter 2026 confirms 1947 helpline hours and /grievance-feedback-status/en (not visibly linked on form). 90-day quarterly review cadence approved."
+    }
+  },
+  {
+    "id": "income-tax-india",
+    "name_i18n": {
+      "en-IN": "Income Tax Department (e-Filing / Protean / UTIITSL)",
+      "kn-IN": "ಆದಾಯ ತೆರಿಗೆ ಇಲಾಖೆ (e-Filing / Protean / UTI)",
+      "hi-IN": "आयकर विभाग (e-Filing / Protean / UTI)"
+    },
+    "authority_level": "central",
+    "state_code": null,
+    "portal_url": "https://www.incometax.gov.in/iec/foportal/",
+    "grievance_helpline": "1800-103-0025",
+    "grievance_url": "https://www.incometax.gov.in/iec/foportal/help",
+    "verified_by": null,
+    "verified_at": null,
+    "review_due_at": null,
+    "freshness_status": null,
+    "is_active": false,
+    "draftNotes": "Prototype draft input (hint: Dec 2026, freshness hint: fresh). Note: prototype sourceName mentions Protean/UTIITSL without separate official URLs; confirm authority_level=\"central\" and official PAN issuance URLs during human review before DB upsert."
+  },
+  {
+    "id": "nadakacheri",
+    "name_i18n": {
+      "en-IN": "Nadakacheri (Atalji Janasnehi Kendra), Revenue Dept. Karnataka",
+      "kn-IN": "ನಾಡಕಚೇರಿ (ಅಟಲ್‌ಜೀ ಜನಸ್ನೇಹಿ ಕೇಂದ್ರ), ಕರ್ನಾಟಕ ಕಂದಾಯ ಇಲಾಖೆ",
+      "hi-IN": "नाडकाचेरी, राजस्व विभाग, कर्नाटक सरकार"
+    },
+    "authority_level": "state",
+    "state_code": "KA",
+    "portal_url": "https://nadakacheri.karnataka.gov.in/",
+    "grievance_helpline": null,
+    "grievance_url": "https://sakala.kar.nic.in/",
+    "verified_by": "S. Kalyan Chakravarthi",
+    "verified_at": "2026-12-27T07:01:54.307Z",
+    "review_due_at": "2027-03-27T07:01:54.307Z",
+    "freshness_status": "fresh",
+    "is_active": false,
+    "draftNotes": "Draft (not verified/published). Browser-checked 2026-12-27 (Chrome CDP, read-only): https://sakala.kar.nic.in/ visibly renders an Online Appeal (ಆನ್‌ಲೈನ್ ಮೇಲ್ಮನವಿ) interface asking whether the citizen has a Sakala/GSC number. AJSKFAQs.pdf (pp. 4, 6) separately identifies escalation to the Assistant Commissioner (Tahsildar issuing authority) and helpdeskajsk@gmail.com; the exact grievance route depends on the nature of the complaint. Helpline 080-44554455 was cleared to null (column nullable in 0001_catalog_schema.sql) because it was NOT found on rendered /ajsk, SpandanaAddresses (31 districts incl. Bengaluru Urban 080-22211292, Bengaluru Rural 080-22867221), or AJSKFAQs.pdf; Directorate Contact Details and Feedback nav links on /ajsk had empty href=\"\". ServicesTableData row #16 confirms Income Certificate ₹40 / 21 working days (Sakala). Shared by income-cert, caste-cert, sandhya-suraksha.",
+    "verification": {
+      "reviewer": "S. Kalyan Chakravarthi",
+      "checkedAt": "2026-12-27T07:01:54.307Z",
+      "evidenceUrls": [
+        "https://nadakacheri.karnataka.gov.in/ajsk",
+        "https://nadakacheri.karnataka.gov.in/AJSK/Home/ServicesTableData",
+        "https://nadakacheri.karnataka.gov.in/AJSK/Home/SpandanaAddresses",
+        "https://nadakacheri.karnataka.gov.in/AJSK/Assets/Documents/AJSKFAQs.pdf",
+        "https://sakala.kar.nic.in/"
+      ],
+      "checklist": {
+        "authorityVerified": true,
+        "portalUrlVerified": true,
+        "grievanceVerified": true,
+        "cadenceSet": true
+      },
+      "approvedForPublication": false,
+      "approvedBy": null,
+      "approvedAt": null,
+      "notes": "Live browser check 2026-12-27 confirmed Sakala Online Appeal UI (asks for Sakala/GSC number) and Spandana directory (31 districts). AJSKFAQs.pdf lists AC appeal and helpdeskajsk@gmail.com. Unconfirmed helpline 080-44554455 intentionally kept null. 90-day quarterly review cadence approved."
+    }
+  },
+  {
+    "id": "ahara-karnataka",
+    "name_i18n": {
+      "en-IN": "Dept. of Food, Civil Supplies & Consumer Affairs, Karnataka",
+      "kn-IN": "ಆಹಾರ ಮತ್ತು ನಾಗರಿಕ ಸರಬರಾಜು ಇಲಾಖೆ, ಕರ್ನಾಟಕ",
+      "hi-IN": "खाद्य एवं नागरिक आपूर्ति विभाग, कर्नाटक"
+    },
+    "authority_level": "state",
+    "state_code": "KA",
+    "portal_url": "https://ahara.kar.nic.in/",
+    "grievance_helpline": "1967",
+    "grievance_url": "https://ahara.kar.nic.in/",
+    "verified_by": null,
+    "verified_at": null,
+    "review_due_at": null,
+    "freshness_status": null,
+    "is_active": false,
+    "draftNotes": "Prototype draft input (hint: Dec 2026, freshness hint: fresh). Confirm authority_level=\"state\" / state_code=\"KA\" and grievance endpoint during human verification before DB upsert."
+  },
+  {
+    "id": "passport-india",
+    "name_i18n": {
+      "en-IN": "Ministry of External Affairs — Passport Seva",
+      "kn-IN": "ವಿದೇಶಾಂಗ ವ್ಯವಹಾರಗಳ ಸಚಿವಾಲಯ — ಪಾಸ್‌ಪೋರ್ಟ್ ಸೇವಾ",
+      "hi-IN": "विदेश मंत्रालय — पासपोर्ट सेवा"
+    },
+    "authority_level": "central",
+    "state_code": null,
+    "portal_url": "https://www.passportindia.gov.in/",
+    "grievance_helpline": "1800-258-1800",
+    "grievance_url": "https://www.passportindia.gov.in/",
+    "verified_by": null,
+    "verified_at": null,
+    "review_due_at": null,
+    "freshness_status": null,
+    "is_active": false,
+    "draftNotes": "Prototype draft input (hint: Dec 2026, freshness hint: fresh). Confirm authority_level=\"central\" and grievance URL/helpline during human verification before DB upsert."
+  },
+  {
+    "id": "parivahan-sarathi",
+    "name_i18n": {
+      "en-IN": "MoRTH — Parivahan Sarathi / Karnataka Transport Dept.",
+      "kn-IN": "ರಸ್ತೆ ಸಾರಿಗೆ ಸಚಿವಾಲಯ — Parivahan Sarathi",
+      "hi-IN": "सड़क परिवहन मंत्रालय — Parivahan Sarathi"
+    },
+    "authority_level": "central",
+    "state_code": null,
+    "portal_url": "https://sarathi.parivahan.gov.in/",
+    "grievance_helpline": "0120-4925505",
+    "grievance_url": "https://parivahan.gov.in/",
+    "verified_by": null,
+    "verified_at": null,
+    "review_due_at": null,
+    "freshness_status": null,
+    "is_active": false,
+    "draftNotes": "Prototype draft input (hint: Dec 2026, freshness hint: fresh). Grievance URL references https://parivahan.gov.in/. Note: portal is MoRTH national Sarathi serving Karnataka Transport Dept.; confirm authority_level=\"central\" vs \"state\" and human-verify before DB upsert."
+  },
+  {
+    "id": "eci-voters",
+    "name_i18n": {
+      "en-IN": "Election Commission of India — Voters Services Portal",
+      "kn-IN": "ಭಾರತೀಯ ಚುನಾವಣಾ ಆಯೋಗ — ಮತದಾರರ ಪೋರ್ಟಲ್",
+      "hi-IN": "भारत निर्वाचन आयोग — मतदाता सेवा पोर्टल"
+    },
+    "authority_level": "central",
+    "state_code": null,
+    "portal_url": "https://voters.eci.gov.in/",
+    "grievance_helpline": "1950",
+    "grievance_url": "https://voters.eci.gov.in/",
+    "verified_by": null,
+    "verified_at": null,
+    "review_due_at": null,
+    "freshness_status": null,
+    "is_active": false,
+    "draftNotes": "Prototype draft input (hint: Dec 2026, freshness hint: fresh). Confirm authority_level=\"central\" and helpline/grievance URL during human verification before DB upsert."
+  },
+  {
+    "id": "ssp-karnataka",
+    "name_i18n": {
+      "en-IN": "Centre for e-Governance — SSP Karnataka",
+      "kn-IN": "ಇ-ಆಡಳಿತ ಕೇಂದ್ರ — SSP ಕರ್ನಾಟಕ",
+      "hi-IN": "ई-गवर्नेंस केंद्र — SSP कर्नाटक"
+    },
+    "authority_level": "state",
+    "state_code": "KA",
+    "portal_url": "https://ssp.karnataka.gov.in/",
+    "grievance_helpline": "1902",
+    "grievance_url": "https://ssp.karnataka.gov.in/FeedbackForm",
+    "verified_by": "S. Kalyan Chakravarthi",
+    "verified_at": "2026-12-27T07:01:54.307Z",
+    "review_due_at": "2027-03-27T07:01:54.307Z",
+    "freshness_status": "fresh",
+    "is_active": false,
+    "draftNotes": "Draft (not verified/published). Browser-checked 2026-12-27 (Chrome CDP, read-only; no form submitted): canonical portal_url https://ssp.karnataka.gov.in/ (FY 2026-27 login deep link https://ssp.postmatric.karnataka.gov.in/post_sa_2627/login HTTP 200). grievance_url set to https://ssp.karnataka.gov.in/FeedbackForm, which visibly renders the Student Feedback Center with all 6 categories incl. Complaint and Technical. NOTE: grievance_helpline \"1902\" is strictly the SSP TECHNICAL SUPPORT helpline per /Contactus (\"ತಾಂತ್ರಿಕ ಸಮಸ್ಯೆಗಳಿಗೆ\"), NOT a statutory grievance escalation number. Official department contacts (/Contactus): Social Welfare 9482300400 (swdcontrolroom@gmail.com); Tribal Welfare 080 22261702/03/04, WA 9036267776 (stwelfare.Helpline@gmail.com); Minority Welfare 080-22535907 / 8277799990; BCWD 8050770004; Agriculture 1800-425-3553; Kutumba 080-22371030 (kutumbasupport@karnataka.gov.in).",
+    "verification": {
+      "reviewer": "S. Kalyan Chakravarthi",
+      "checkedAt": "2026-12-27T07:01:54.307Z",
+      "evidenceUrls": [
+        "https://ssp.karnataka.gov.in/",
+        "https://ssp.karnataka.gov.in/FeedbackForm",
+        "https://ssp.karnataka.gov.in/Contactus"
+      ],
+      "checklist": {
+        "authorityVerified": true,
+        "portalUrlVerified": true,
+        "grievanceVerified": true,
+        "cadenceSet": true
+      },
+      "approvedForPublication": false,
+      "approvedBy": null,
+      "approvedAt": null,
+      "notes": "Live browser check 2026-12-27 confirmed FeedbackForm renders Student Feedback Center with Complaint & Technical categories (selected as MVP grievance route). Per /Contactus, 1902 is strictly the SSP technical support helpline, NOT a statutory grievance escalation number. 90-day quarterly review cadence approved."
+    }
+  },
+  {
+    "id": "sevasindhu-gs",
+    "name_i18n": {
+      "en-IN": "Seva Sindhu Guarantee Schemes Portal, Government of Karnataka"
+    },
+    "authority_level": "state",
+    "state_code": "KA",
+    "portal_url": "https://sevasindhugs.karnataka.gov.in/",
+    "grievance_helpline": null,
+    "grievance_url": null,
+    "verified_by": null,
+    "verified_at": null,
+    "review_due_at": null,
+    "freshness_status": null,
+    "is_active": false,
+    "draftNotes": "Prototype draft input shared by gruha-lakshmi (\"Seva Sindhu — Dept. of Women & Child Development, Karnataka\", hint: Dec 2026), gruha-jyothi (\"Seva Sindhu — Energy Department, Karnataka\", hint: Dec 2026), shakti-free-bus (\"Transport Department, Government of Karnataka\", hint: Dec 2026), and yuva-nidhi (\"Kaushalya Karnataka / Seva Sindhu\", hint: Dec 2026). Plain-string prototype names consolidated; confirm canonical kn-IN/hi-IN translations, authority_level=\"state\", and grievance details before DB upsert."
+  },
+  {
+    "id": "pm-kisan",
+    "name_i18n": {
+      "en-IN": "Ministry of Agriculture & Farmers Welfare, GoI"
+    },
+    "authority_level": "central",
+    "state_code": null,
+    "portal_url": "https://pmkisan.gov.in/",
+    "grievance_helpline": null,
+    "grievance_url": null,
+    "verified_by": null,
+    "verified_at": null,
+    "review_due_at": null,
+    "freshness_status": null,
+    "is_active": false,
+    "draftNotes": "Prototype draft input for pm-kisan (hint: Dec 2026). Plain-string sourceName only in prototype; confirm authority_level=\"central\", kn-IN/hi-IN translations, and grievance details before DB upsert."
+  },
+  {
+    "id": "eshram",
+    "name_i18n": {
+      "en-IN": "Ministry of Labour & Employment, GoI"
+    },
+    "authority_level": "central",
+    "state_code": null,
+    "portal_url": "https://eshram.gov.in/",
+    "grievance_helpline": null,
+    "grievance_url": null,
+    "verified_by": null,
+    "verified_at": null,
+    "review_due_at": null,
+    "freshness_status": null,
+    "is_active": false,
+    "draftNotes": "Prototype draft input for e-shram (hint: Dec 2026). Plain-string sourceName only in prototype; confirm authority_level=\"central\", kn-IN/hi-IN translations, and grievance details before DB upsert."
+  },
+  {
+    "id": "arogya-karnataka",
+    "name_i18n": {
+      "en-IN": "Suvarna Arogya Suraksha Trust, Karnataka"
+    },
+    "authority_level": "state",
+    "state_code": "KA",
+    "portal_url": "https://arogya.karnataka.gov.in/",
+    "grievance_helpline": null,
+    "grievance_url": null,
+    "verified_by": null,
+    "verified_at": null,
+    "review_due_at": null,
+    "freshness_status": null,
+    "is_active": false,
+    "draftNotes": "Prototype draft input for arogya-karnataka (hint: Dec 2026). Plain-string sourceName only in prototype; confirm authority_level=\"state\" / state_code=\"KA\", kn-IN/hi-IN translations, and grievance details before DB upsert."
+  },
+  {
+    "id": "pm-svanidhi",
+    "name_i18n": {
+      "en-IN": "Ministry of Housing & Urban Affairs, GoI"
+    },
+    "authority_level": "central",
+    "state_code": null,
+    "portal_url": "https://pmsvanidhi.mohua.gov.in/",
+    "grievance_helpline": null,
+    "grievance_url": null,
+    "verified_by": null,
+    "verified_at": null,
+    "review_due_at": null,
+    "freshness_status": null,
+    "is_active": false,
+    "draftNotes": "Prototype draft input for pm-svanidhi (hint: Dec 2026). Plain-string sourceName only in prototype; confirm authority_level=\"central\", kn-IN/hi-IN translations, and grievance details before DB upsert."
+  }
+]
